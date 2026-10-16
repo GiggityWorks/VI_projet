@@ -1,0 +1,7 @@
+# Données brutes (plusieurs centaines de Mo, dont des fichiers > 100 Mo refusés par GitHub).
+# Elles se re-téléchargent avec scripts/ (voir data/README.md) ; l'application n'utilise que app/data/.
+data/raw/
+
+__pycache__/
+*.pyc
+.DS_Store

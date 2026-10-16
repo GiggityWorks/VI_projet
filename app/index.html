@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fermes et autonomie alimentaire</title>
+  <meta name="description" content="Pourquoi le nombre de fermes diminue en Suisse et ce que cela signifie pour l'autonomie alimentaire du pays.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+  <nav class="topnav" aria-label="Chapitres">
+    <span class="brand">Fermes &amp; autonomie</span>
+    <a href="#constat">1. Le constat</a>
+    <a href="#pourquoi">2. Pourquoi</a>
+    <a href="#dependance">3. La dépendance</a>
+    <a href="#demain">4. Et demain ?</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">Thème</button>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="chapter-kicker">Agriculture suisse, 1975–2025</div>
+    <h1>La moitié des fermes a disparu.<br>Pas la production.</h1>
+    <p class="lead">En cinquante ans, la Suisse a perdu plus de la moitié de ses exploitations agricoles. Les terres
+      n'ont pas été abandonnées : elles ont été reprises par des fermes toujours plus grandes. Mais la population,
+      elle, a fortement augmenté, et une part croissante de notre alimentation vient de l'étranger.</p>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <!-- ============================== 1. LE CONSTAT ============================== -->
+  <section class="chapter" id="constat">
+    <div class="wrap">
+      <div class="chapter-kicker">1 · Le constat</div>
+      <h2>Partout en Suisse, les fermes disparaissent</h2>
+      <p class="intro">Aucune région n'est épargnée. Faites glisser le curseur pour voir l'évolution du nombre
+        d'exploitations par commune depuis 1975, et cliquez sur une commune pour voir son histoire.</p>
+
+      <div class="card" id="card-carte">
+        <h3>Variation du nombre de fermes depuis 1975</h3>
+        <p class="sub">Par commune (limites 2025) ou par canton. Rouge : diminution, bleu : augmentation.</p>
+        <div class="controls" id="carte-controls"></div>
+        <div class="map-layout">
+          <div><div class="chart" id="carte"></div><div id="carte-legend"></div></div>
+          <aside class="map-side" id="carte-side" aria-live="polite"></aside>
+        </div>
+        <div id="carte-table"></div>
+        <p class="source">Source : OFS, relevé des structures agricoles (STAT-TAB px-x-0702000000_104). Fond de carte : swisstopo / swiss-maps.</p>
+      </div>
+
+      <div class="card" id="card-ciseaux">
+        <h3>Moins de fermes, autant de terres, autant de production</h3>
+        <p class="sub">Indice, 1985 = 100. Production agricole en volume (prix constants 2010).</p>
+        <div class="chart" id="ciseaux"></div>
+        <p class="takeaway" id="ciseaux-takeaway"></p>
+        <p class="source">Sources : OFS, relevé des structures agricoles ; OFS, comptes économiques de l'agriculture (CEA).</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== 2. POURQUOI ============================== -->
+  <section class="chapter" id="pourquoi">
+    <div class="wrap">
+      <div class="chapter-kicker">2 · Pourquoi</div>
+      <h2>Moins de fermes, mais plus grandes</h2>
+      <p class="intro">Les petites exploitations disparaissent et leurs terres sont reprises par des voisins. Ce
+        regroupement est poussé par l'économie : des prix payés aux producteurs qui stagnent, un revenu du travail
+        nettement inférieur aux autres secteurs, et des successions incertaines.</p>
+
+      <div class="card" id="card-tailles">
+        <h3>La fin des petites fermes</h3>
+        <p class="sub">Nombre d'exploitations par classe de surface agricole utile. La baisse brusque de 1996–2000 vient en partie d'un relèvement des seuils minimaux qui définissent une exploitation : de très petites structures ont cessé d'être comptées.</p>
+        <div class="controls" id="tailles-controls"></div>
+        <div class="chart" id="tailles"></div>
+        <p class="takeaway" id="tailles-takeaway"></p>
+        <p class="source">Source : OFS, relevé des structures agricoles (px-x-0702000000_101).</p>
+      </div>
+
+      <h3 style="margin:40px 0 0;font-size:22px">L'économie de la ferme</h3>
+
+      <div class="card" id="card-prix">
+        <h3>Ce que l'agriculteur reçoit pour ses produits</h3>
+        <p class="sub">Prix payés aux producteurs (conventionnel). En francs courants et en francs de 2024 (corrigés de l'inflation).</p>
+        <div class="controls" id="prix-controls"></div>
+        <div class="chart" id="prix"></div>
+        <p class="takeaway" id="prix-takeaway"></p>
+        <p class="source">Sources : OFAG, Rapport agricole 2025 (Proviande, Agristat, Swisspatat…) ; inflation : Banque mondiale (IPC Suisse). « 1991 » = moyenne 1990/92.</p>
+      </div>
+
+      <div class="card" id="card-ecart">
+        <h3>Du champ au magasin : la part qui revient au producteur</h3>
+        <p class="sub">Prix producteur (point bleu) et prix de vente au consommateur (point orange) pour un même produit.</p>
+        <div class="controls" id="ecart-controls"></div>
+        <div class="chart" id="ecart"></div>
+        <p class="source">Source : OFAG, Rapport agricole 2025, prix producteurs et prix à la consommation (conventionnel). Légumes : prix indicatifs franco grand distributeur, donc supérieurs au prix payé à la ferme.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="card-revenus" style="margin:0">
+          <h3>Un revenu en dessous du salaire médian</h3>
+          <p class="sub">Revenu du travail par unité de main-d'œuvre familiale (CHF/an), comparé au salaire médian suisse (tous secteurs).</p>
+          <div class="chart" id="revenus"></div>
+          <p class="source">Sources : Agroscope / OFAG, dépouillement centralisé ; OFS, enquête sur la structure des salaires (médiane × 12).</p>
+        </div>
+        <div class="card" id="card-quartiles" style="margin:0">
+          <h3>Et un quart des fermes gagne très peu</h3>
+          <p class="sub">Revenu du travail par unité de main-d'œuvre familiale selon le quartile, moyenne 2022–2024.</p>
+          <div class="controls" id="quartiles-controls"></div>
+          <div class="chart" id="quartiles"></div>
+          <p class="source">Source : OFAG, Rapport agricole 2025.</p>
+        </div>
+      </div>
+
+      <div class="card" id="card-subventions">
+        <h3>Les paiements directs pèsent autant que tout le revenu du secteur</h3>
+        <p class="sub">Autres subventions sur la production (surtout les paiements directs) et revenu net d'entreprise du secteur agricole, en milliards de CHF courants.</p>
+        <div class="chart" id="subventions"></div>
+        <p class="takeaway" id="subventions-takeaway"></p>
+        <p class="source">Source : OFS, comptes économiques de l'agriculture (valorisation selon la norme Eurostat).</p>
+      </div>
+
+      <h3 style="margin:40px 0 0;font-size:22px">Qui reprendra les fermes ?</h3>
+
+      <div class="grid-2">
+        <div class="card" id="card-reprise" style="margin:0">
+          <h3>Une ferme sur cinq sans relève familiale en vue</h3>
+          <p class="sub">Exploitations dont le ou la cheffe a plus de 50 ans : la reprise par la famille est-elle vraisemblable ?</p>
+          <div class="chart" id="reprise"></div>
+          <p class="source">Source : OFS, relevé des structures agricoles, enquêtes 2010, 2013, 2016 (2020 non publié).</p>
+        </div>
+        <div class="card" id="card-reprise-carte" style="margin:0">
+          <h3>Part des successions improbables par canton, 2016</h3>
+          <p class="sub">Exploitations (chef·fe de plus de 50 ans) dont la reprise par la famille n'est pas vraisemblable.</p>
+          <div class="chart" id="reprise-carte"></div>
+          <div id="reprise-legend"></div>
+        </div>
+      </div>
+
+        <div class="card" id="card-ages">
+          <h3>Des chef·fes d'exploitation vieillissants</h3>
+          <p class="sub">Répartition des chef·fes d'exploitation par classe d'âge (ans), 2016, en % des exploitations. La Suisse comparée à ses voisins.</p>
+          <div class="controls" id="ages-controls"></div>
+          <div class="chart" id="ages"></div>
+          <p class="source">Source : Eurostat, enquête sur la structure des exploitations (ef_m_farmang).</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- ============================== 3. DÉPENDANCE ============================== -->
+  <section class="chapter" id="dependance">
+    <div class="wrap">
+      <div class="chapter-kicker">3 · La dépendance</div>
+      <h2>Près de la moitié de notre assiette vient de l'étranger</h2>
+      <p class="intro">La production indigène stagne alors que la population augmente. Pour certaines filières,
+        comme les céréales, les huiles ou la volaille, la Suisse dépend largement des importations, y compris pour
+        nourrir son bétail.</p>
+
+      <div class="card" id="card-sankey">
+        <h3>D'où vient et où va notre nourriture ?</h3>
+        <p class="sub">Bilan alimentaire par filière, en milliers de tonnes : production indigène et importations, puis usages.</p>
+        <div class="controls" id="sankey-controls"></div>
+        <div class="chart" id="sankey"></div>
+        <p class="takeaway" id="sankey-takeaway"></p>
+        <p class="source">Source : FAOSTAT, bilans alimentaires (méthode actuelle dès 2010, ancienne méthode avant ; rupture de série en 2010).</p>
+      </div>
+
+      <div class="card" id="card-taa">
+        <h3>Taux d'auto-approvisionnement par produit</h3>
+        <p class="sub">Part de la consommation couverte par la production indigène. Au-delà de 100 %, la Suisse exporte.</p>
+        <div class="kpis" id="taa-kpis" style="margin-top:12px"></div>
+        <div class="controls" id="taa-controls"></div>
+        <div class="chart" id="taa"></div>
+        <p class="source">Source : Agristat / OFAG, Rapport agricole 2025 (bilan alimentaire, part énergétique ; céréales : part en quantité).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="card-taa-evol" style="margin:0">
+          <h3>Un taux d'auto-approvisionnement en baisse</h3>
+          <p class="sub">Taux global, brut et net (net = sans la production issue d'aliments pour animaux importés).</p>
+          <div class="chart" id="taa-evol"></div>
+          <p class="source">Source : Agristat / OFAG.</p>
+        </div>
+        <div class="card" id="card-population" style="margin:0">
+          <h3>Plus de bouches à nourrir</h3>
+          <p class="sub">Indice 1985 = 100.</p>
+          <div class="chart" id="population"></div>
+          <p class="source">Sources : OFS, bilan démographique ; OFS, CEA (volume, prix constants 2010).</p>
+        </div>
+      </div>
+
+      <div class="card" id="card-sol">
+        <h3>Où partent les terres agricoles ?</h3>
+        <p class="sub">Utilisation du sol en 1979/85 et en 2013/18, en hectares (statistique de la superficie : un point d'échantillonnage = 1 ha ; les surfaces agricoles incluent les alpages).</p>
+        <div class="chart" id="sol-sankey"></div>
+        <p class="takeaway" id="sol-takeaway"></p>
+        <h3 style="margin-top:24px;font-size:16px">Variation des surfaces agricoles par commune, 1979/85 → 2013/18</h3>
+        <div class="chart" id="sol-carte"></div>
+        <div id="sol-legend"></div>
+        <p class="source">Source : OFS, statistique de la superficie (relevés 1979/85 et 2013/18), agrégée par commune.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 4. DEMAIN ============================== -->
+  <section class="chapter" id="demain">
+    <div class="wrap">
+      <div class="chapter-kicker">4 · Et demain ?</div>
+      <h2>Simulez l'autonomie alimentaire de la Suisse</h2>
+      <p class="intro">Le nombre de fermes n'est pas en soi le problème : ce qui compte, ce sont les terres, les
+        rendements et le nombre de personnes à nourrir. Modifiez les hypothèses pour voir comment pourrait évoluer
+        le taux d'auto-approvisionnement d'ici 2055.</p>
+
+      <div class="card" id="card-sim">
+        <div class="sim-layout">
+          <div class="sim-controls" id="sim-controls"></div>
+          <div>
+            <div class="sim-result" id="sim-result"></div>
+            <div class="chart" id="sim-chart"></div>
+            <div class="assumptions" id="sim-assumptions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="card-climat" style="margin:0">
+          <h3>Un climat qui se réchauffe</h3>
+          <p class="sub">Écart de la température annuelle à Berne par rapport à la normale 1961–1990, 1864–2025.</p>
+          <div class="stripes" id="stripes" role="img" aria-label="Bandes de réchauffement de Berne"></div>
+          <div class="chart" id="climat"></div>
+          <p class="source">Source : MétéoSuisse, séries homogènes NBCN (station Berne-Zollikofen).</p>
+        </div>
+        <div class="card" id="card-rendement" style="margin:0">
+          <h3>Des rendements sous pression</h3>
+          <p class="sub">Rendement du blé en Suisse (t/ha). Les années de météo extrême se voient nettement : sécheresse en 2003, pluies excessives en 2016, 2021 et 2024.</p>
+          <div class="chart" id="rendement"></div>
+          <p class="source">Source : FAOSTAT, production agricole.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Projet de visualisation d'information, MSE 2026/27</strong> : Alan Sottile, Ilan Springenfeld, Nathan Wulliamoz.</p>
+      <p>Sources de données :</p>
+      <ul>
+        <li>Office fédéral de la statistique (OFS) : relevé des structures agricoles, comptes économiques de l'agriculture, statistique de la superficie, population, salaires.</li>
+        <li>Office fédéral de l'agriculture (OFAG) : Rapport agricole 2025 (prix, revenus, auto-approvisionnement).</li>
+        <li>FAOSTAT : bilans alimentaires, production. Eurostat : structure des exploitations.</li>
+        <li>MétéoSuisse : séries climatiques homogènes. Banque mondiale : indice des prix à la consommation.</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
