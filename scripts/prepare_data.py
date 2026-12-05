@@ -7,7 +7,8 @@ import openpyxl
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
+# les données brutes ont été déplacées dans scripts/data/raw ; on accepte les deux emplacements
+RAW = next(p for p in (ROOT / "data" / "raw", ROOT / "scripts" / "data" / "raw") if p.exists())
 OUT = ROOT / "app" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 

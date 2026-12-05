@@ -1,4 +1,5 @@
-/* Briques communes : formats, infobulle, légende, tableau de données, graphique linéaire, carte, Sankey. */
+/* Briques communes : formats, infobulle, légende, tableau de données, graphique linéaire, carte, Sankey, récit défilant.
+   Reprise de la v1, avec en plus : séries de contexte (grises) dans lineChart, et scrollySteps(). */
 /* global d3, topojson */
 
 export const loc = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", " CHF"] });
@@ -127,11 +128,13 @@ export function xAxisYears(g, x, height, ticks) {
 
 /* ---------- graphique linéaire générique ---------- */
 /**
- * series: [{ id, label, color, dash?, width?, points: [{x, y}] }]
+ * series: [{ id, label, color, dash?, width?, context?, points: [{x, y}] }]
+ *   context: série d'arrière-plan (fine, grise, sans étiquette ni infobulle ni légende)
  * opts: { height, yFormat, yDomain, yZero, ref: {y, label}, xDomain, endLabels, title(x), bands: [{x0,x1,label}], valueFormat }
  */
 export function lineChart(node, series, opts = {}) {
-  const o = { height: 320, yFormat: fmtCompact, valueFormat: fmtInt, endLabels: series.length <= 4, ...opts };
+  const main = series.filter((s) => !s.context);
+  const o = { height: 320, yFormat: fmtCompact, valueFormat: fmtInt, endLabels: main.length <= 4, ...opts };
   node.replaceChildren();
   const holder = el("div");
   node.append(holder);
@@ -139,7 +142,7 @@ export function lineChart(node, series, opts = {}) {
   const allX = Array.from(new Set(series.flatMap((s) => s.points.map((p) => p.x)))).sort((a, b) => a - b);
   const render = (W) => {
     holder.replaceChildren();
-    const longest = o.endLabels ? d3.max(series, (s) => s.label.length) : 0;
+    const longest = o.endLabels ? d3.max(main, (s) => s.label.length + (o.endValue ? 6 : 0)) : 0;
     const m = { top: 16, right: o.endLabels ? Math.min(160, 12 + longest * 6.6) : 16, bottom: 28, left: o.marginLeft ?? 52 };
     if (W < 560 && o.endLabels) m.right = 16;
     const w = W - m.left - m.right, h = o.height - m.top - m.bottom;
@@ -173,7 +176,11 @@ export function lineChart(node, series, opts = {}) {
         .attr("text-anchor", right ? "end" : "start").text(a.label);
     });
     const line = d3.line().defined((p) => p.y != null).x((p) => x(p.x)).y((p) => y(p.y)).curve(d3.curveMonotoneX);
-    for (const s of series) {
+    for (const s of series.filter((c) => c.context)) {
+      g.append("path").datum(s.points).attr("d", line).style("fill", "none").style("stroke", s.color ?? "var(--neutral-2)")
+        .style("stroke-width", s.width ?? 1).style("stroke-linejoin", "round");
+    }
+    for (const s of main) {
       if (s.area) {
         g.append("path").datum(s.points).attr("d", d3.area().defined((p) => p.y != null).x((p) => x(p.x)).y0(h).y1((p) => y(p.y)).curve(d3.curveMonotoneX))
           .style("fill", s.color).style("opacity", 0.1);
@@ -211,7 +218,7 @@ export function lineChart(node, series, opts = {}) {
         const [mx] = d3.pointer(ev);
         const xv = allX[d3.minIndex(allX, (v) => Math.abs(x(v) - mx))];
         cross.attr("x1", x(xv)).attr("x2", x(xv)).style("opacity", 1);
-        const rows = series.map((s) => ({ s, p: s.points.find((p) => p.x === xv) })).filter((r) => r.p && r.p.y != null);
+        const rows = main.map((s) => ({ s, p: s.points.find((p) => p.x === xv) })).filter((r) => r.p && r.p.y != null);
         dots.selectAll("circle").data(rows).join("circle").attr("cx", (r) => x(xv)).attr("cy", (r) => y(r.p.y)).attr("r", 4)
           .style("fill", (r) => r.s.color).style("stroke", "var(--surface)").style("stroke-width", 2);
         showTip(ev, o.title ? o.title(xv) : String(xv),
@@ -221,8 +228,8 @@ export function lineChart(node, series, opts = {}) {
       .on("pointerleave", () => { cross.style("opacity", 0); dots.selectAll("circle").remove(); hideTip(); });
   };
   responsive(holder, render);
-  if (o.legend !== false && series.length > 1) {
-    legend(node, series.map((s) => ({ label: s.label, color: s.color, type: s.dash ? "dash" : "line" })));
+  if (o.legend !== false && main.length > 1) {
+    legend(node, main.map((s) => ({ label: s.label, color: s.color, type: s.dash ? "dash" : "line" })));
   }
 }
 
@@ -365,4 +372,32 @@ export function segmented(container, options, value, onChange) {
   box.append(...btns);
   container.append(box);
   return box;
+}
+
+/* ---------- récit défilant (scrollytelling) ---------- */
+/** Appelle onStep(index) quand une étape (élément .step) passe au milieu de l'écran. */
+export function scrollySteps(container, onStep) {
+  const steps = [...container.querySelectorAll(".step")];
+  let current = -1;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const i = steps.indexOf(e.target);
+      if (i !== current) {
+        current = i;
+        steps.forEach((s, k) => s.classList.toggle("is-active", k === i));
+        onStep(i);
+      }
+    }
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  steps.forEach((s) => io.observe(s));
+  return steps;
+}
+
+/** Bouton « i » : bloc dépliable « Méthode et limites » sous un graphique. */
+export function note(container, title, paragraphs) {
+  const d = el("details", { class: "method" }, [el("summary", { text: title })]);
+  for (const p of [].concat(paragraphs)) d.append(el("p", { text: p }));
+  container.append(d);
+  return d;
 }

@@ -3,216 +3,286 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fermes et autonomie alimentaire</title>
-  <meta name="description" content="Pourquoi le nombre de fermes diminue en Suisse et ce que cela signifie pour l'autonomie alimentaire du pays.">
+  <title>Nourrir la Suisse demain</title>
+  <meta name="description" content="Autosuffisance alimentaire en Suisse et avenir des métiers de l'agriculture : présentation interactive pour les parlementaires fédéraux et l'OFAG.">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Style graphique : ?style=… dans l'adresse, sinon le dernier choisi. Chargé avant le premier affichage. */
+    (() => {
+      const FONTS = {
+        journal: ["source-serif-4@5.3.1", "source-sans-3@5.3.1"],
+        rapport: ["noto-sans@5.3.0"],
+        affiche: ["archivo@5.3.0", "inter@5.3.0"],
+        champs: ["schibsted-grotesk@5.3.0", "source-sans-3@5.3.1"],
+      };
+      let s = new URLSearchParams(location.search).get("style");
+      try { s = s || localStorage.getItem("style"); } catch { /* stockage indisponible */ }
+      if (s !== "actuel" && !(s in FONTS)) s = "actuel";
+      document.documentElement.dataset.style = s;
+      const add = (href) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.append(l); };
+      for (const f of FONTS[s] ?? []) add(`https://cdn.jsdelivr.net/npm/@fontsource-variable/${f}/index.css`);
+      if (s !== "actuel") { document.documentElement.dataset.theme = "light"; add(`css/themes/${s}.css`); }
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </head>
 <body>
-  <nav class="topnav" aria-label="Chapitres">
-    <span class="brand">Fermes &amp; autonomie</span>
-    <a href="#constat">1. Le constat</a>
-    <a href="#pourquoi">2. Pourquoi</a>
-    <a href="#dependance">3. La dépendance</a>
-    <a href="#demain">4. Et demain ?</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <nav class="topnav" aria-label="Actes">
+    <a class="brand" href="#top">Nourrir la Suisse demain</a>
+    <a href="#constater">I. Constater</a>
+    <a href="#alerter">II. Alerter</a>
+    <a href="#agir">III. Agir</a>
+    <a href="#decider">IV. Décider</a>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">Thème</button>
   </nav>
 
-  <header class="hero wrap">
-    <div class="chapter-kicker">Agriculture suisse, 1975–2025</div>
-    <h1>La moitié des fermes a disparu.<br>Pas la production.</h1>
-    <p class="lead">En cinquante ans, la Suisse a perdu plus de la moitié de ses exploitations agricoles. Les terres
-      n'ont pas été abandonnées : elles ont été reprises par des fermes toujours plus grandes. Mais la population,
-      elle, a fortement augmenté, et une part croissante de notre alimentation vient de l'étranger.</p>
+  <!-- ================================ ACCROCHE : thèse centrale ================================ -->
+  <header class="hero wrap" id="top">
+    <div class="chapter-kicker">Autosuffisance alimentaire en Suisse et avenir des métiers de l'agriculture</div>
+    <h1>Nous sommes toujours plus nombreux à table.<br>Notre production, elle, stagne.</h1>
+    <p class="lead">La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance
+      alimentaire. Face au déclin des vocations agricoles, au réchauffement climatique accéléré et aux instabilités
+      géopolitiques, l'inaction n'est plus une option : il faut agir sur un horizon de quelques années.</p>
     <div class="kpis" id="kpis"></div>
+
+    <ol class="storymap" aria-label="Les quatre actes">
+      <li><a href="#constater"><span class="num">Acte I · Constater</span><strong>Démographie et topologie</strong><span>Un constat factuel sur notre vulnérabilité structurelle.</span></a></li>
+      <li><a href="#alerter"><span class="num">Acte II · Alerter</span><strong>Menaces potentielles</strong><span>Le statu quo n'est pas viable face aux chocs externes.</span></a></li>
+      <li><a href="#agir"><span class="num">Acte III · Agir</span><strong>Innovation et rendement</strong><span>Des leviers concrets et réalistes à moyen terme.</span></a></li>
+      <li><a href="#decider"><span class="num">Acte IV · Décider</span><strong>Scénarios futurs</strong><span>Testez vos choix, sans refonte brutale du système.</span></a></li>
+    </ol>
   </header>
 
-  <!-- ============================== 1. LE CONSTAT ============================== -->
-  <section class="chapter" id="constat">
+  <!-- ================================ ACTE I ================================ -->
+  <section class="chapter" id="constater">
     <div class="wrap">
-      <div class="chapter-kicker">1 · Le constat</div>
-      <h2>Partout en Suisse, les fermes disparaissent</h2>
-      <p class="intro">Aucune région n'est épargnée. Faites glisser le curseur pour voir l'évolution du nombre
-        d'exploitations par commune depuis 1975, et cliquez sur une commune pour voir son histoire.</p>
+      <header class="act-head">
+        <div class="chapter-kicker">Acte I · Constater</div>
+        <h2>Contexte : démographie et topologie</h2>
+        <p class="intro">Notre population grandit, notre production stagne, et notre dépendance aux importations augmente.</p>
+      </header>
 
-      <div class="card" id="card-carte">
-        <h3>Variation du nombre de fermes depuis 1975</h3>
-        <p class="sub">Par commune (limites 2025) ou par canton. Rouge : diminution, bleu : augmentation.</p>
-        <div class="controls" id="carte-controls"></div>
-        <div class="map-layout">
-          <div><div class="chart" id="carte"></div><div id="carte-legend"></div></div>
-          <aside class="map-side" id="carte-side" aria-live="polite"></aside>
+      <div class="card scrolly-card" id="card-ciseaux">
+        <h3>Moins de fermes, autant de terres, autant de production… et beaucoup plus d'habitants</h3>
+        <p class="sub">Indice 1985 = 100. Production agricole en volume (prix constants 2010). Faites défiler pour
+          ajouter les courbes une à une.</p>
+        <div class="scrolly" id="scrolly-ciseaux">
+          <div class="scrolly-graphic"><div class="chart" id="ciseaux"></div></div>
+          <div class="scrolly-steps" id="ciseaux-steps"></div>
         </div>
-        <div id="carte-table"></div>
-        <p class="source">Source : OFS, relevé des structures agricoles (STAT-TAB px-x-0702000000_104). Fond de carte : swisstopo / swiss-maps.</p>
-      </div>
-
-      <div class="card" id="card-ciseaux">
-        <h3>Moins de fermes, autant de terres, autant de production</h3>
-        <p class="sub">Indice, 1985 = 100. Production agricole en volume (prix constants 2010).</p>
-        <div class="chart" id="ciseaux"></div>
         <p class="takeaway" id="ciseaux-takeaway"></p>
-        <p class="source">Sources : OFS, relevé des structures agricoles ; OFS, comptes économiques de l'agriculture (CEA).</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================== 2. POURQUOI ============================== -->
-  <section class="chapter" id="pourquoi">
-    <div class="wrap">
-      <div class="chapter-kicker">2 · Pourquoi</div>
-      <h2>Moins de fermes, mais plus grandes</h2>
-      <p class="intro">Les petites exploitations disparaissent et leurs terres sont reprises par des voisins. Ce
-        regroupement est poussé par l'économie : des prix payés aux producteurs qui stagnent, un revenu du travail
-        nettement inférieur aux autres secteurs, et des successions incertaines.</p>
-
-      <div class="card" id="card-tailles">
-        <h3>La fin des petites fermes</h3>
-        <p class="sub">Nombre d'exploitations par classe de surface agricole utile. La baisse brusque de 1996–2000 vient en partie d'un relèvement des seuils minimaux qui définissent une exploitation : de très petites structures ont cessé d'être comptées.</p>
-        <div class="controls" id="tailles-controls"></div>
-        <div class="chart" id="tailles"></div>
-        <p class="takeaway" id="tailles-takeaway"></p>
-        <p class="source">Source : OFS, relevé des structures agricoles (px-x-0702000000_101).</p>
-      </div>
-
-      <h3 style="margin:40px 0 0;font-size:22px">L'économie de la ferme</h3>
-
-      <div class="card" id="card-prix">
-        <h3>Ce que l'agriculteur reçoit pour ses produits</h3>
-        <p class="sub">Prix payés aux producteurs (conventionnel). En francs courants et en francs de 2024 (corrigés de l'inflation).</p>
-        <div class="controls" id="prix-controls"></div>
-        <div class="chart" id="prix"></div>
-        <p class="takeaway" id="prix-takeaway"></p>
-        <p class="source">Sources : OFAG, Rapport agricole 2025 (Proviande, Agristat, Swisspatat…) ; inflation : Banque mondiale (IPC Suisse). « 1991 » = moyenne 1990/92.</p>
-      </div>
-
-      <div class="card" id="card-ecart">
-        <h3>Du champ au magasin : la part qui revient au producteur</h3>
-        <p class="sub">Prix producteur (point bleu) et prix de vente au consommateur (point orange) pour un même produit.</p>
-        <div class="controls" id="ecart-controls"></div>
-        <div class="chart" id="ecart"></div>
-        <p class="source">Source : OFAG, Rapport agricole 2025, prix producteurs et prix à la consommation (conventionnel). Légumes : prix indicatifs franco grand distributeur, donc supérieurs au prix payé à la ferme.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card" id="card-revenus" style="margin:0">
-          <h3>Un revenu en dessous du salaire médian</h3>
-          <p class="sub">Revenu du travail par unité de main-d'œuvre familiale (CHF/an), comparé au salaire médian suisse (tous secteurs).</p>
-          <div class="chart" id="revenus"></div>
-          <p class="source">Sources : Agroscope / OFAG, dépouillement centralisé ; OFS, enquête sur la structure des salaires (médiane × 12).</p>
-        </div>
-        <div class="card" id="card-quartiles" style="margin:0">
-          <h3>Et un quart des fermes gagne très peu</h3>
-          <p class="sub">Revenu du travail par unité de main-d'œuvre familiale selon le quartile, moyenne 2022–2024.</p>
-          <div class="controls" id="quartiles-controls"></div>
-          <div class="chart" id="quartiles"></div>
-          <p class="source">Source : OFAG, Rapport agricole 2025.</p>
-        </div>
-      </div>
-
-      <div class="card" id="card-subventions">
-        <h3>Les paiements directs pèsent autant que tout le revenu du secteur</h3>
-        <p class="sub">Autres subventions sur la production (surtout les paiements directs) et revenu net d'entreprise du secteur agricole, en milliards de CHF courants.</p>
-        <div class="chart" id="subventions"></div>
-        <p class="takeaway" id="subventions-takeaway"></p>
-        <p class="source">Source : OFS, comptes économiques de l'agriculture (valorisation selon la norme Eurostat).</p>
-      </div>
-
-      <h3 style="margin:40px 0 0;font-size:22px">Qui reprendra les fermes ?</h3>
-
-      <div class="grid-2">
-        <div class="card" id="card-reprise" style="margin:0">
-          <h3>Une ferme sur cinq sans relève familiale en vue</h3>
-          <p class="sub">Exploitations dont le ou la cheffe a plus de 50 ans : la reprise par la famille est-elle vraisemblable ?</p>
-          <div class="chart" id="reprise"></div>
-          <p class="source">Source : OFS, relevé des structures agricoles, enquêtes 2010, 2013, 2016 (2020 non publié).</p>
-        </div>
-        <div class="card" id="card-reprise-carte" style="margin:0">
-          <h3>Part des successions improbables par canton, 2016</h3>
-          <p class="sub">Exploitations (chef·fe de plus de 50 ans) dont la reprise par la famille n'est pas vraisemblable.</p>
-          <div class="chart" id="reprise-carte"></div>
-          <div id="reprise-legend"></div>
-        </div>
-      </div>
-
-        <div class="card" id="card-ages">
-          <h3>Des chef·fes d'exploitation vieillissants</h3>
-          <p class="sub">Répartition des chef·fes d'exploitation par classe d'âge (ans), 2016, en % des exploitations. La Suisse comparée à ses voisins.</p>
-          <div class="controls" id="ages-controls"></div>
-          <div class="chart" id="ages"></div>
-          <p class="source">Source : Eurostat, enquête sur la structure des exploitations (ef_m_farmang).</p>
-        </div>
-    </div>
-  </section>
-
-  <!-- ============================== 3. DÉPENDANCE ============================== -->
-  <section class="chapter" id="dependance">
-    <div class="wrap">
-      <div class="chapter-kicker">3 · La dépendance</div>
-      <h2>Près de la moitié de notre assiette vient de l'étranger</h2>
-      <p class="intro">La production indigène stagne alors que la population augmente. Pour certaines filières,
-        comme les céréales, les huiles ou la volaille, la Suisse dépend largement des importations, y compris pour
-        nourrir son bétail.</p>
-
-      <div class="card" id="card-sankey">
-        <h3>D'où vient et où va notre nourriture ?</h3>
-        <p class="sub">Bilan alimentaire par filière, en milliers de tonnes : production indigène et importations, puis usages.</p>
-        <div class="controls" id="sankey-controls"></div>
-        <div class="chart" id="sankey"></div>
-        <p class="takeaway" id="sankey-takeaway"></p>
-        <p class="source">Source : FAOSTAT, bilans alimentaires (méthode actuelle dès 2010, ancienne méthode avant ; rupture de série en 2010).</p>
-      </div>
-
-      <div class="card" id="card-taa">
-        <h3>Taux d'auto-approvisionnement par produit</h3>
-        <p class="sub">Part de la consommation couverte par la production indigène. Au-delà de 100 %, la Suisse exporte.</p>
-        <div class="kpis" id="taa-kpis" style="margin-top:12px"></div>
-        <div class="controls" id="taa-controls"></div>
-        <div class="chart" id="taa"></div>
-        <p class="source">Source : Agristat / OFAG, Rapport agricole 2025 (bilan alimentaire, part énergétique ; céréales : part en quantité).</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card" id="card-taa-evol" style="margin:0">
-          <h3>Un taux d'auto-approvisionnement en baisse</h3>
-          <p class="sub">Taux global, brut et net (net = sans la production issue d'aliments pour animaux importés).</p>
-          <div class="chart" id="taa-evol"></div>
-          <p class="source">Source : Agristat / OFAG.</p>
-        </div>
-        <div class="card" id="card-population" style="margin:0">
-          <h3>Plus de bouches à nourrir</h3>
-          <p class="sub">Indice 1985 = 100.</p>
-          <div class="chart" id="population"></div>
-          <p class="source">Sources : OFS, bilan démographique ; OFS, CEA (volume, prix constants 2010).</p>
-        </div>
+        <p class="source">Sources : OFS, relevé des structures agricoles ; OFS, comptes économiques de l'agriculture (CEA) ; OFS, bilan démographique.</p>
       </div>
 
       <div class="card" id="card-sol">
-        <h3>Où partent les terres agricoles ?</h3>
-        <p class="sub">Utilisation du sol en 1979/85 et en 2013/18, en hectares (statistique de la superficie : un point d'échantillonnage = 1 ha ; les surfaces agricoles incluent les alpages).</p>
+        <h3>Pression foncière : où partent les terres agricoles ?</h3>
+        <p class="sub">Utilisation du sol en 1979/85 et en 2013/18, en hectares (statistique de la superficie ; les surfaces agricoles comprennent ici les alpages).</p>
+        <div class="stat-row" id="sol-stats"></div>
         <div class="chart" id="sol-sankey"></div>
         <p class="takeaway" id="sol-takeaway"></p>
-        <h3 style="margin-top:24px;font-size:16px">Variation des surfaces agricoles par commune, 1979/85 → 2013/18</h3>
-        <div class="chart" id="sol-carte"></div>
-        <div id="sol-legend"></div>
-        <p class="source">Source : OFS, statistique de la superficie (relevés 1979/85 et 2013/18), agrégée par commune.</p>
+        <p class="source">Source : OFS, statistique de la superficie (relevés 1979/85 et 2013/18).</p>
+      </div>
+
+      <div class="card" id="card-taa">
+        <h3>Dépendance à l'importation : près de la moitié de nos calories viennent de l'étranger</h3>
+        <p class="sub">Taux d'auto-approvisionnement : part de la consommation (en énergie) couverte par la production
+          suisse. « Net » retire ce qui est produit en Suisse avec des aliments importés pour le bétail.</p>
+        <div class="kpis compact" id="taa-kpis"></div>
+        <div class="controls" id="taa-controls"></div>
+        <div class="grid-2 tight">
+          <div><h4 class="mini">Par produit</h4><div class="chart" id="taa"></div></div>
+          <div><h4 class="mini">Évolution du taux global</h4><div class="chart" id="taa-evol"></div></div>
+        </div>
+        <p class="source">Source : Agristat / OFAG, Rapport agricole 2025 (bilan alimentaire, part énergétique ; céréales : part en quantité).</p>
+      </div>
+
+      <h3 class="subhead">Crise de la relève</h3>
+
+      <div class="grid-2">
+        <div class="card" id="card-pyramide">
+          <h3>Pyramide des âges : des fermiers déjà âgés, et qui vieillissent</h3>
+          <p class="sub">Chef·fes d'exploitation par âge et par sexe : 2016 (barres) et 2010 (contour).</p>
+          <div class="chart" id="pyramide"></div>
+          <p class="takeaway" id="pyramide-takeaway"></p>
+          <p class="source">Source : Eurostat, enquête sur la structure des exploitations (ef_m_farmang). Dernière année complète pour la Suisse : 2016.</p>
+        </div>
+        <div class="card" id="card-attractivite">
+          <h3>Perte d'attractivité du métier</h3>
+          <p class="sub">Les chiffres clés, et l'évolution des jeunes en formation agricole comparée aux autres filières.</p>
+          <div class="tiles" id="attractivite-tiles"></div>
+          <h4 class="mini">Entrées en apprentissage, évolution 2010 → <span id="appr-last">2025</span></h4>
+          <ol class="ranklist" id="attractivite-filieres"></ol>
+          <p class="takeaway" id="attractivite-takeaway"></p>
+          <p class="source">Sources : OFS, relevé des structures agricoles (emplois, reprise) ; Agroscope / OFAG (revenu du travail) ; OFS, salaires ; OFS, formation professionnelle initiale (px-x-1502020100_103).</p>
+        </div>
+      </div>
+
+      <div class="card argumentaire" id="card-argumentaire">
+        <div class="chapter-kicker">Notre argumentaire concret</div>
+        <ol class="args" id="args"></ol>
       </div>
     </div>
   </section>
 
-  <!-- ============================== 4. DEMAIN ============================== -->
-  <section class="chapter" id="demain">
+  <!-- ================================ ACTE II ================================ -->
+  <section class="chapter" id="alerter">
     <div class="wrap">
-      <div class="chapter-kicker">4 · Et demain ?</div>
-      <h2>Simulez l'autonomie alimentaire de la Suisse</h2>
-      <p class="intro">Le nombre de fermes n'est pas en soi le problème : ce qui compte, ce sont les terres, les
-        rendements et le nombre de personnes à nourrir. Modifiez les hypothèses pour voir comment pourrait évoluer
-        le taux d'auto-approvisionnement d'ici 2055.</p>
+      <header class="act-head">
+        <div class="chapter-kicker">Acte II · Alerter</div>
+        <h2>Menaces potentielles : l'urgence d'agir</h2>
+        <p class="intro">Parler démographie et surfaces ne suffit pas. Le climat et les conflits peuvent transformer cette
+          fragilité en pénurie. Et ce sont vos fils et vos filles qui vivront pleinement ces changements.</p>
+      </header>
+
+      <article class="card article" id="card-climat">
+        <div class="chapter-kicker">Réchauffement climatique en Suisse</div>
+        <h3>La Suisse se réchauffe environ deux fois plus vite que la moyenne mondiale</h3>
+        <div class="stripes" id="stripes" role="img" aria-label="Bandes de réchauffement de la Suisse depuis 1871"></div>
+        <p class="stripes-caption" id="stripes-caption"></p>
+        <div class="article-body" id="climat-article"></div>
+        <p class="source">Sources : MétéoSuisse (comparaison avec la moyenne mondiale) ; calcul sur les séries homogènes NBCN de MétéoSuisse (21 stations, écart à 1871–1900).</p>
+      </article>
+
+      <div class="card" id="card-cultures">
+        <h3>Planter d'autres légumes : demain, des tomates et des olives sur le Plateau ?</h3>
+        <p class="sub">Température moyenne de l'été (ou d'avril à septembre) à une station MétéoSuisse, comparée à la
+          plage de température idéale de chaque culture. Faites varier le réchauffement : nos cultures, et l'image de
+          la Suisse, changeront si nous n'agissons pas.</p>
+        <div class="controls" id="cultures-controls"></div>
+        <div class="cultures-layout">
+          <div class="chart" id="cultures"></div>
+          <aside class="map-side" id="cultures-side" aria-live="polite"></aside>
+        </div>
+        <p class="source">Sources : MétéoSuisse, séries homogènes NBCN ; FAO EcoCrop (plages optimales TOPMN–TOPMX) ;
+          scénarios climatiques CH2018 (étés de +2,5 à +4,5 °C vers 2060 sans protection du climat, par rapport à 1981–2010).</p>
+      </div>
+
+      <div class="card" id="card-miroir">
+        <h3>Effet miroir : le sud de l'Italie, avant et après la sécheresse</h3>
+        <p class="sub">La Sicile vue par satellite le 2 janvier 2023 et le 2 janvier 2024. Faites glisser la poignée.</p>
+        <div class="compare" id="compare">
+          <img src="img/sicile_2024.jpg" alt="Sicile le 2 janvier 2024 : terres brunes, desséchées" loading="lazy">
+          <div class="compare-top" id="compare-top"><img src="img/sicile_2023.jpg" alt="Sicile le 2 janvier 2023 : terres vertes" loading="lazy"></div>
+          <span class="compare-tag left">Avant · 2 janv. 2023</span><span class="compare-tag right">Après · 2 janv. 2024</span>
+          <input type="range" min="0" max="100" value="50" id="compare-range" aria-label="Avant / après">
+          <div class="compare-handle" id="compare-handle" aria-hidden="true"></div>
+        </div>
+        <p class="credit">Image : European Union, Copernicus Sentinel-2 imagery (Wikimedia Commons).</p>
+        <p class="takeaway">En 2024, la Sicile a connu sa pire sécheresse depuis près de vingt ans : réservoirs presque
+          vides, rationnement de l'eau (Copernicus). Ce que vit le sud de l'Europe aujourd'hui annonce ce qui peut nous
+          toucher demain.</p>
+        <h4 class="mini" style="margin-top:22px">Écarts de résilience entre pays du Sud : pire chute du rendement des céréales, 2005–2024</h4>
+        <p class="sub">Rendement d'une année comparé à la moyenne des cinq années précédentes. Entre parenthèses : part des terres agricoles irriguées.</p>
+        <ol class="ranklist" id="miroir-sud"></ol>
+        <p class="takeaway" id="miroir-takeaway"></p>
+        <p class="source">Source : Banque mondiale, indicateurs du développement (rendement des céréales AG.YLD.CREL.KG, terres irriguées AG.LND.IRIG.AG.ZS).
+          L'été 2026 n'est pas encore couvert : ces séries s'arrêtent en 2024.</p>
+      </div>
+
+      <div class="card" id="card-assiette">
+        <h3>Risques géopolitiques : et si les importations s'arrêtaient ?</h3>
+        <p class="sub">Calories disponibles par personne et par jour, réparties selon leur origine. Un carré = 1 % de
+          l'assiette actuelle. Réduisez les importations (conflit, fermeture des frontières, rupture des flux commerciaux).</p>
+        <div class="controls" id="assiette-controls"></div>
+        <div class="assiette-grid">
+          <figure class="photo" id="photo-abondance">
+            <img src="img/abondance.jpg" alt="Étal de marché rempli de fruits et légumes" loading="lazy">
+            <figcaption><strong>Avec nos importations</strong> : l'abondance.<span class="credit">Photo : Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons.</span></figcaption>
+          </figure>
+          <div class="assiette-layout">
+            <div class="waffle" id="waffle" role="img" aria-label="Assiette suisse : part produite en Suisse et part importée"></div>
+            <div class="assiette-side" id="assiette-side" aria-live="polite"></div>
+          </div>
+          <figure class="photo" id="photo-faim">
+            <img src="img/faim_hongerwinter.jpg" alt="Deux enfants dans une rue des Pays-Bas en 1944-1945, le garçon tient un bol vide" loading="lazy">
+            <figcaption><strong>Sans importations</strong> : la faim. Pays-Bas, hiver 1944–1945, quand le blocus a coupé l'approvisionnement.<span class="credit">Photo : Emmy Andriesse, domaine public, Wikimedia Commons.</span></figcaption>
+          </figure>
+        </div>
+        <div id="assiette-legend"></div>
+        <p class="takeaway" id="assiette-takeaway"></p>
+        <figure class="photo wide">
+          <img src="img/anbauschlacht_zurich_1942.jpg" alt="La place du Sechseläuten à Zurich plantée de pommes de terre en 1942" loading="lazy">
+          <figcaption><strong>C'est déjà arrivé chez nous.</strong> Pendant la Seconde Guerre mondiale, quand les
+            importations se sont raréfiées, le plan Wahlen a transformé les places publiques en champs : la
+            Sechseläutenplatz de Zurich plantée de pommes de terre, 1942.<span class="credit">Photo : Baugeschichtliches Archiv Zürich, domaine public, Wikimedia Commons.</span></figcaption>
+        </figure>
+        <p class="source">Sources : FAOSTAT, bilans alimentaires (calories disponibles) ; Agristat / OFAG (taux
+          d'auto-approvisionnement brut et net) ; seuil de 2 100 kcal : valeur de planification des normes humanitaires Sphere et du PAM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ACTE III ================================ -->
+  <section class="chapter" id="agir">
+    <div class="wrap">
+      <header class="act-head">
+        <div class="chapter-kicker">Acte III · Agir</div>
+        <h2>Solutions : innovation et rendement</h2>
+        <p class="intro">Le problème est posé, place aux solutions. Nous pouvons équiper les fermes pour accroître leurs
+          rendements. Sans nouvel outillage, ils stagnent, voire reculent.</p>
+      </header>
+
+      <div class="card" id="card-rendements">
+        <h3>Sans évolution de l'outillage, des rendements qui stagnent</h3>
+        <p class="sub">Rendement annuel, la Suisse comparée à ses voisins. Choisissez une culture et un pays de comparaison.</p>
+        <div class="controls" id="rendements-controls"></div>
+        <div class="chart" id="rendements"></div>
+        <p class="takeaway" id="rendements-takeaway"></p>
+        <p class="source">Source : FAOSTAT, production agricole.</p>
+      </div>
+
+      <div class="card" id="card-comparaison">
+        <h3>Analyse comparative : le retard technologique rend-il plus vulnérable ?</h3>
+        <p class="sub">Chaque point est un pays. Horizontalement, un indicateur de niveau technique (au choix) ;
+          verticalement, la pire chute du rendement des céréales entre 2005 et 2024.</p>
+        <div class="controls" id="comparaison-controls"></div>
+        <div class="chart" id="comparaison"></div>
+        <p class="takeaway" id="comparaison-takeaway"></p>
+        <p class="source">Source : Banque mondiale, indicateurs du développement (NV.AGR.EMPL.KD, AG.LND.IRIG.AG.ZS, AG.CON.FERT.ZS, AG.YLD.CREL.KG).</p>
+      </div>
+
+      <div class="card" id="card-techno">
+        <h3>Technologies agricoles : état de l'art</h3>
+        <p class="sub">Les avancées qui augmentent la résilience et le rendement. Dans le simulateur, leur effet passe
+          par le levier « investissement technologique ».</p>
+        <div class="techno-grid">
+          <article class="techno"><h4>Automatisation</h4><p>Robots de traite, désherbage mécanique autonome, alimentation automatique : moins de travail pénible, des horaires plus vivables.</p><span class="tag">Rendement · attractivité</span></article>
+          <article class="techno"><h4>Détection précoce des maladies animales</h4><p>Capteurs portés par les animaux (activité, rumination, température) : repérer une maladie avant qu'elle ne coûte la production.</p><span class="tag">Résilience</span></article>
+          <article class="techno"><h4>Agriculture de précision</h4><p>Guidage GPS, capteurs, cartes de sol, apports modulés, imagerie par drone ou satellite : la bonne dose au bon endroit.</p><span class="tag">Rendement · environnement</span></article>
+          <article class="techno"><h4>Gestion de l'eau</h4><p>Irrigation au goutte-à-goutte, pilotage par sondes, retenues : traverser les étés secs sans perdre la récolte.</p><span class="tag">Résilience</span></article>
+          <article class="techno"><h4>Sélection et nouvelles cultures</h4><p>Variétés tolérantes à la chaleur et à la sécheresse, diversification vers des cultures du Sud.</p><span class="tag">Adaptation au climat</span></article>
+        </div>
+      </div>
+
+      <div class="card" id="card-normes">
+        <h3>Assouplir les normes, garder les appellations ?</h3>
+        <p class="sub">Nos normes et nos contrôles qualité font de nos produits des produits d'excellence. Les assouplir
+          de façon ciblée, sans toucher aux appellations, permettrait d'améliorer les rendements.</p>
+        <div class="tiles" id="normes-tiles"></div>
+        <p class="takeaway" id="normes-takeaway"></p>
+        <p class="note">Type de mesure possible : réduire certaines exigences de surface par animal ou d'extensivité
+          (prestations écologiques requises, programmes Extenso). Les chiffres précis sont à établir avec l'OFAG.
+          Le curseur « Normes : qualité ↔ volume » du simulateur permet d'en tester l'effet.</p>
+        <p class="source">Source : FAOSTAT, rendements moyens 2015–2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ACTE IV ================================ -->
+  <section class="chapter" id="decider">
+    <div class="wrap">
+      <header class="act-head">
+        <div class="chapter-kicker">Acte IV · Décider</div>
+        <h2>Projection : scénarios futurs et prise de décision</h2>
+        <p class="intro">Testez différents scénarios, à partir des tendances actuelles et des leviers d'investissement.
+          Aucun n'impose une refonte du système : l'équilibre entre production et qualité est un choix politique, et
+          c'est vous qui le réglez.</p>
+      </header>
 
       <div class="card" id="card-sim">
+        <div class="controls presets" id="sim-presets"></div>
         <div class="sim-layout">
           <div class="sim-controls" id="sim-controls"></div>
           <div>
@@ -223,34 +293,61 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card" id="card-climat" style="margin:0">
-          <h3>Un climat qui se réchauffe</h3>
-          <p class="sub">Écart de la température annuelle à Berne par rapport à la normale 1961–1990, 1864–2025.</p>
-          <div class="stripes" id="stripes" role="img" aria-label="Bandes de réchauffement de Berne"></div>
-          <div class="chart" id="climat"></div>
-          <p class="source">Source : MétéoSuisse, séries homogènes NBCN (station Berne-Zollikofen).</p>
+      <div class="card question" id="card-question">
+        <div class="chapter-kicker">Question de fermeture</div>
+        <h3>Investir dans l'autosuffisance implique-t-il un compromis sur les valeurs et l'image de la Suisse ?</h3>
+        <div class="grid-2 tight">
+          <div>
+            <h4 class="mini">Le volume</h4>
+            <p>Plus de rendement, moins de terres perdues, moins de dépendance : chaque point d'auto-approvisionnement
+              gagné est une assurance en cas de crise.</p>
+          </div>
+          <div>
+            <h4 class="mini">La qualité</h4>
+            <p>Bien-être animal, sols et eaux protégés, produits d'appellation : c'est aussi ce qui fait la valeur et
+              l'image de l'agriculture suisse.</p>
+          </div>
         </div>
-        <div class="card" id="card-rendement" style="margin:0">
-          <h3>Des rendements sous pression</h3>
-          <p class="sub">Rendement du blé en Suisse (t/ha). Les années de météo extrême se voient nettement : sécheresse en 2003, pluies excessives en 2016, 2021 et 2024.</p>
-          <div class="chart" id="rendement"></div>
-          <p class="source">Source : FAOSTAT, production agricole.</p>
+        <p class="takeaway">Nous l'avons vu : avec le climat, les produits que nous cultiverons changeront, et avec eux
+          l'image de la Suisse (voir <a href="#card-cultures">les cultures de demain</a>). La question n'est pas de savoir
+          si cette image changera, mais si nous choisissons ce changement ou si nous le subissons.</p>
+      </div>
+
+      <div class="card appel" id="card-appel">
+        <div class="chapter-kicker">Appel à l'action</div>
+        <h3>Inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique</h3>
+        <div class="pillars">
+          <article class="pillar"><span class="num">1</span><h4>Revaloriser les métiers de l'agriculture</h4>
+            <p>Remettre la profession au centre des priorités nationales et redonner de l'attractivité au secteur.</p>
+            <p class="proof">Preuves : <a href="#card-attractivite">attractivité</a> · <a href="#card-pyramide">âge</a></p></article>
+          <article class="pillar"><span class="num">2</span><h4>Assurer la relève et le soutien</h4>
+            <p>Créer les aides structurelles et financières pour accompagner la transition générationnelle et moderniser les exploitations.</p>
+            <p class="proof">Preuves : <a href="#card-pyramide">pyramide</a> · <a href="#card-sim">simulateur</a></p></article>
+          <article class="pillar"><span class="num">3</span><h4>Anticiper les menaces</h4>
+            <p>Préparer le pays à des scénarios concrets : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.</p>
+            <p class="proof">Preuves : <a href="#card-climat">climat</a> · <a href="#card-miroir">Sud</a> · <a href="#card-assiette">importations</a></p></article>
+          <article class="pillar"><span class="num">4</span><h4>Miser sur l'innovation pragmatique</h4>
+            <p>S'inspirer des avancées technologiques agricoles pour accroître la résilience et le rendement sans compromettre l'identité du pays.</p>
+            <p class="proof">Preuves : <a href="#card-rendements">rendements</a> · <a href="#card-techno">technologies</a> · <a href="#card-normes">normes</a></p></article>
         </div>
+        <p class="cta">Objectif : sécuriser l'approvisionnement du pays à moyen terme.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      <p><strong>Projet de visualisation d'information, MSE 2026/27</strong> : Alan Sottile, Ilan Springenfeld, Nathan Wulliamoz.</p>
+      <p><strong>Projet de visualisation d'information, MSE 2026/27</strong> : Alan Sottile, Ilan Springenfeld, Nathan Wulliamoz.
+        Public : parlementaires fédéraux (primaire) et membres de l'OFAG (secondaire).</p>
       <p>Sources de données :</p>
       <ul>
-        <li>Office fédéral de la statistique (OFS) : relevé des structures agricoles, comptes économiques de l'agriculture, statistique de la superficie, population, salaires.</li>
-        <li>Office fédéral de l'agriculture (OFAG) : Rapport agricole 2025 (prix, revenus, auto-approvisionnement).</li>
-        <li>FAOSTAT : bilans alimentaires, production. Eurostat : structure des exploitations.</li>
-        <li>MétéoSuisse : séries climatiques homogènes. Banque mondiale : indice des prix à la consommation.</li>
+        <li>Office fédéral de la statistique (OFS) : relevé des structures agricoles, comptes économiques de l'agriculture, statistique de la superficie, population et scénarios démographiques, salaires, formation professionnelle initiale.</li>
+        <li>Office fédéral de l'agriculture (OFAG) / Agristat / Agroscope : Rapport agricole 2025 (revenus, auto-approvisionnement).</li>
+        <li>FAOSTAT : bilans alimentaires, production. FAO EcoCrop : exigences climatiques des cultures. Eurostat : structure des exploitations. Banque mondiale : indicateurs du développement.</li>
+        <li>MétéoSuisse : séries climatiques homogènes NBCN ; scénarios climatiques CH2018.</li>
+        <li>Images : Wikimedia Commons (auteurs et licences sous chaque image, détail dans <code>img/CREDITS.md</code>).</li>
       </ul>
+      <p>Chaque graphique propose un tableau « Voir les données ». Les modèles (assiette, simulateur) sont illustratifs : ce ne sont pas des prévisions.</p>
     </div>
   </footer>
 

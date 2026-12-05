@@ -1,6 +1,6 @@
 # Données — « Moins de fermes en Suisse »
 
-Téléchargé le 9 octobre 2026 et complété le 16 octobre 2026. La structure de l'application et le lien entre chaque visualisation et ses données sont décrits dans `../docs/STRUCTURE.md`. Tous les fichiers sont dans `raw/`. Les scripts de téléchargement sont dans `../scripts/`.
+Téléchargé le 9 octobre 2026 et complété le 16 octobre 2026. La structure de l'application et le lien entre chaque visualisation et ses données sont décrits dans `../docs/STRUCTURE.md`. Tous les fichiers sont dans `../scripts/data/raw/` (non suivi par git, notés `raw/` ci-dessous). Les scripts de téléchargement sont dans `../scripts/`.
 
 ## 1. Inventaire
 
@@ -124,3 +124,18 @@ Couches `country`, `cantons` (26), `municipalities` (2 124, `id` = n° OFS de la
 - MeteoSwiss open data (NBCN) : https://opendatadocs.meteoswiss.ch/c-climate-data/c1-climate-stations_homogeneous
 - IPC historique de l'OFS depuis 1914 (su-f-05.02.10) : https://www.bfs.admin.ch/asset/fr/15964069
 - Cartes : https://swiss-maps.interactivethings.io
+
+## 6. Ajouts pour la version 2 (décembre 2026)
+
+Utilisés par `scripts/prepare_data_v2.py` (application `app/`, voir `../docs/STRUCTURE.md`).
+
+| Fichier | Contenu | Source |
+|---|---|---|
+| `raw/ofs/formation_entrants_domaine_2005-2025.csv` | Entrants en formation professionnelle initiale par domaine (CITE), Suisse, 2005–2025 | OFS, STAT-TAB `px-x-1502020100_103`, téléchargé avec `python3 scripts/fetch_ofs.py px-x-1502020100_103 <fichier> "Ausbildungsfeld=*"` |
+| `raw/ecocrop/EcoCrop_DB.csv` | Exigences climatiques des cultures (plages de température optimale TOPMN–TOPMX et absolue TMIN–TMAX) | FAO EcoCrop, copie publiée par le projet OpenCLIM : https://raw.githubusercontent.com/OpenCLIM/ecocrop/main/EcoCrop_DB.csv |
+
+| `raw/banque_mondiale/wb_*.json` | Indicateurs du développement, 17 pays (Suisse, voisins, pays du Sud), 1995–2024 : valeur ajoutée agricole par travailleur (NV.AGR.EMPL.KD), rendement des céréales (AG.YLD.CREL.KG), terres irriguées (AG.LND.IRIG.AG.ZS), engrais (AG.CON.FERT.ZS) | API de la Banque mondiale (https://api.worldbank.org), téléchargées par le script s'ils manquent |
+
+Images de l'acte II : `../app/img/` (Wikimedia Commons), crédits dans `../app/img/CREDITS.md`.
+
+Le script v2 lit les données brutes dans `data/raw/` ou, à défaut, dans `scripts/data/raw/` (emplacement actuel).
