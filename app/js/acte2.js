@@ -125,7 +125,7 @@ export function cultures(c) {
     c.cultures.map((cr) => [cr.nom, cr.latin, `${cr.opt[0]}–${cr.opt[1]}`, cr.suisse ? "oui" : "non"]));
 }
 
-/* ---------------- 3. effet miroir : avant / après en Sicile + rendements de l'Italie en 2023 et 2024 ---------------- */
+/* ---------------- 3. effet miroir : avant / après en Sicile + rendements 2023 → 2024, Sicile et Italie (ISTAT) ---------------- */
 export function miroir(r) {
   // comparateur avant / après
   const range = document.getElementById("compare-range"), top = document.getElementById("compare-top"), handle = document.getElementById("compare-handle");
@@ -133,47 +133,59 @@ export function miroir(r) {
   range.addEventListener("input", set);
   set();
 
+  // évolution du rendement 2023 → 2024, Sicile et Italie entière (ISTAT)
   const A0 = "2023", A1 = "2024";
-  const rows = ["ble", "orge", "mais", "olives", "tomates", "raisin"].filter((k) => r.produits[k]?.pays.Italie)
-    .map((k) => { const P = r.produits[k], it = P.pays.Italie.rendement; return { lib: P.libelle, unite: P.unite, a: it[A0], b: it[A1], d: pct(it[A0], it[A1]) }; })
-    .filter((d) => d.a != null && d.b != null);
-  const COL = { [A0]: "var(--neutral)", [A1]: "var(--s2)" };
+  const ev = (z) => (z[A0] && z[A1] ? pct(z[A0], z[A1]) : null);
+  const rows = r.cultures.map((c) => ({ lib: c.libelle, s: c.sicile, i: c.italie, ds: ev(c.sicile), di: ev(c.italie) }))
+    .filter((d) => d.ds != null && d.di != null).sort((a, b) => a.ds - b.ds);
+  const COL = { sicile: "var(--s2)", italie: "var(--neutral)" };
   const node = document.getElementById("miroir-italie");
   const holder = el("div");
   node.append(holder);
-  legend(node, [{ label: A0, color: COL[A0] }, { label: A1, color: COL[A1] }]);
-  // unités différentes : chaque culture est rapportée à son rendement 2023 (= 100)
+  legend(node, [{ label: "Sicile", color: COL.sicile }, { label: "Italie entière", color: COL.italie }]);
   responsive(holder, (W) => {
     holder.replaceChildren();
-    const rowH = 40, m = { top: 6, right: 70, bottom: 22, left: 120 };
+    const narrow = W < 520;
+    const rowH = 42, m = { top: 6, right: 46, bottom: 24, left: narrow ? 150 : 170 };
     const H = m.top + m.bottom + rowH * rows.length, w = W - m.left - m.right;
-    const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => Math.max(100, (100 * d.b) / d.a))]).nice().range([0, w]);
+    const ext = d3.max(rows, (d) => Math.max(Math.abs(d.ds), Math.abs(d.di)));
+    const x = d3.scaleLinear().domain([-ext, ext]).nice().range([0, w]);
     const y = d3.scaleBand().domain(rows.map((d) => d.lib)).range([0, rowH * rows.length]).padding(0.2);
     const bh = y.bandwidth() / 2;
-    const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", `Rendements en Italie, ${A0} et ${A1}`);
+    const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `Évolution des rendements entre ${A0} et ${A1}, Sicile et Italie`);
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
     g.append("g").attr("class", "axis").attr("transform", `translate(0,${rowH * rows.length})`)
-      .call(d3.axisBottom(x).ticks(4).tickFormat((v) => (v === 100 ? `${A0} = 100` : v)).tickSize(-rowH * rows.length))
+      .call(d3.axisBottom(x).ticks(narrow ? 4 : 6).tickFormat((v) => `${fmtSigned(v)} %`).tickSize(-rowH * rows.length))
       .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll(".tick line").attr("class", "grid"));
+    g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", rowH * rows.length).style("stroke", "var(--ink)").style("stroke-width", 1.5);
+    const bar = (v, yy, col) => g.append("rect").attr("x", Math.min(x(0), x(v))).attr("y", yy).attr("width", Math.abs(x(v) - x(0))).attr("height", bh).style("fill", col);
+    const val = (v, yy, cls) => g.append("text").attr("x", x(v) + (v < 0 ? -4 : 4)).attr("y", yy + bh / 2).attr("dy", "0.35em")
+      .attr("text-anchor", v < 0 ? "end" : "start").attr("class", cls).style("font-size", "11px").text(`${fmtSigned(v, 1)} %`);
     for (const d of rows) {
-      const f = (v) => `${fmt1(v)} ${d.unite}`;
-      const tip = (ev) => showTip(ev, `${d.lib}, Italie`, [{ label: A0, value: f(d.a), color: COL[A0] }, { label: A1, value: f(d.b), color: COL[A1] },
-        { label: "Évolution", value: `${fmtSigned(d.d, 1)} %` }]);
-      g.append("rect").attr("x", 0).attr("y", y(d.lib)).attr("width", x(100)).attr("height", bh).style("fill", COL[A0]);
-      g.append("rect").attr("x", 0).attr("y", y(d.lib) + bh).attr("width", x((100 * d.b) / d.a)).attr("height", bh).style("fill", COL[A1]);
-      g.append("text").attr("x", -8).attr("y", y(d.lib) + bh).attr("dy", "0.35em").attr("text-anchor", "end").attr("class", "label-ink").style("font-size", "12px").text(d.lib);
-      g.append("text").attr("x", Math.max(x(100), x((100 * d.b) / d.a)) + 6).attr("y", y(d.lib) + bh).attr("dy", "0.35em")
-        .attr("class", d.d < 0 ? "label-ink" : "label-2").style("font-size", "12px").text(`${fmtSigned(d.d, 1)} %`);
-      g.append("rect").attr("x", -m.left).attr("y", y(d.lib)).attr("width", W).attr("height", y.bandwidth()).style("fill", "transparent")
-        .on("pointermove", tip).on("pointerleave", hideTip);
+      const y0 = y(d.lib);
+      bar(d.ds, y0, COL.sicile); bar(d.di, y0 + bh, COL.italie);
+      val(d.ds, y0, "label-ink"); val(d.di, y0 + bh, "label-2");
+      g.append("text").attr("x", -m.left).attr("y", y0 + bh).attr("dy", "0.35em").attr("class", "label-ink").style("font-size", "12px").text(d.lib);
+      g.append("rect").attr("x", -m.left).attr("y", y0).attr("width", W).attr("height", y.bandwidth()).style("fill", "transparent")
+        .on("pointermove", (ev) => showTip(ev, `${d.lib} (t/ha)`, [
+          { label: `Sicile ${A0} → ${A1}`, value: `${fmt1(d.s[A0])} → ${fmt1(d.s[A1])}`, color: COL.sicile },
+          { label: `Italie ${A0} → ${A1}`, value: `${fmt1(d.i[A0])} → ${fmt1(d.i[A1])}`, color: COL.italie }]))
+        .on("pointerleave", hideTip);
     }
   });
-  const baisses = rows.filter((d) => d.d < 0);
-  const pire = rows.reduce((a, b) => (b.d < a.d ? b : a));
+  const pire = rows[0];
+  const mieuxIt = rows.filter((d) => d.ds < d.di).length;
   document.getElementById("miroir-takeaway").textContent =
-    `En ${A1}, le rendement a baissé pour ${baisses.length} cultures sur ${rows.length} dans toute l'Italie, jusqu'à ${fmtSigned(pire.d, 1)} % (${pire.lib.toLowerCase()}).`;
-  dataTable(document.getElementById("card-miroir"), ["Culture", "Unité", A0, A1, "Évolution (%)"],
-    rows.map((d) => [d.lib, d.unite, fmt1(d.a), fmt1(d.b), fmtSigned(d.d, 1)]));
+    `En ${A1}, la Sicile fait moins bien que l'Italie entière pour ${mieuxIt} cultures sur ${rows.length}, jusqu'à ${fmtSigned(pire.ds, 1)} % (${pire.lib.toLowerCase()}). ` +
+    (() => {
+      // cultures qui progressent dans le reste de l'Italie mais reculent en Sicile
+      const inv = rows.filter((d) => d.ds < 0 && d.di > 0).map((d) => d.lib.toLowerCase());
+      const liste = inv.length > 1 ? `${inv.slice(0, -1).join(", ")} et ${inv.at(-1)}` : inv[0];
+      return inv.length ? `Sur l'ensemble du pays, ${liste} progressent ; en Sicile, ils reculent.` : "";
+    })();
+  dataTable(document.getElementById("card-miroir"), ["Culture", `Sicile ${A0}`, `Sicile ${A1}`, `Italie ${A0}`, `Italie ${A1}`, "Sicile (%)", "Italie (%)"],
+    rows.map((d) => [d.lib, fmt1(d.s[A0]), fmt1(d.s[A1]), fmt1(d.i[A0]), fmt1(d.i[A1]), fmtSigned(d.ds, 1), fmtSigned(d.di, 1)]), "Voir les données (t/ha)");
 }
 
 /* ---------------- 4. risques géopolitiques : l'assiette sans importations ---------------- */

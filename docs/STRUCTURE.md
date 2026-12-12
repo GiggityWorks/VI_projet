@@ -26,7 +26,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | Réchauffement climatique | [article] | Article court + bandes de réchauffement avec échelle (écart à 1871–1900) ; comparaison au monde citée de MétéoSuisse |
 | Planter d'autres légumes, image de la Suisse | idée | « Demain, des tomates et des olives sur le Plateau ? » (FAO EcoCrop), été seulement, un curseur, plages optimales seules |
 | Effet miroir, sud de l'Italie | [avant-après?] | Avant / après satellite de la Sicile (2023 / 2024), comparateur à poignée |
-| Rendements en Italie | — | Rendements 2023 et 2024 de 6 cultures (FAOSTAT, toute l'Italie) |
+| Rendements en Sicile | — | Évolution 2023 → 2024 des rendements de 7 cultures, Sicile contre Italie entière (ISTAT, `scripts/prepare_istat_sicile.py`) |
 | Risques géopolitiques, scénario actuel vs imports amoindris | [graphique] | Assiette (disque partagé selon l'origine des calories), kcal traduites en repas (1 repas = 700 kcal) ; photos retirées |
 | Vos fils et vos filles | texte | Introduction de l'acte |
 | **III. Solutions : innovation et rendement** | | |
@@ -43,9 +43,10 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 1. **Apprentis** : +13 % d'entrants en agriculture depuis 2010, contre +2 % toutes filières. L'argument « métier pas
    attrayant » reste, porté par les emplois (−57 % depuis 1975) et le revenu (70 % du salaire médian).
 2. **Âge** : 37,8 % de chef·fes de 55 ans et plus en 2016 (33,4 % en 2010), un niveau proche de nos voisins.
-3. **Italie** : en 2024, le rendement baisse pour 5 cultures sur 6, mais de −7 % au plus sur toute l'Italie (la Sicile
-   seule n'est pas dans FAOSTAT) ; le raisin monte de +14 %.
-4. **Été 2026** : les séries (FAOSTAT) s'arrêtent en 2024. L'effet miroir utilise la sécheresse sicilienne de 2023–2024.
+3. **Sicile** : en 2024, la Sicile fait moins bien que l'Italie entière sur 7 cultures sur 7 (olives −14 %, primeurs
+   −13 %, blé dur −6 % alors qu'il progresse de +2 % au niveau national). Les baisses restent modérées : les chiffres
+   régionaux de l'ISTAT sont en partie estimés et peuvent sous-estimer les pertes locales.
+4. **Été 2026** : les séries (FAOSTAT, ISTAT) s'arrêtent en 2024–2025. L'effet miroir utilise la sécheresse sicilienne de 2023–2024.
 
 ## Modèle du simulateur
 
