@@ -18,8 +18,8 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | **I. Contexte : démographie et topologie** | | |
 | Tension production / population | [graphique] | Un seul graphique : surface, production et population (indice 1985 = 100), sans les fermes |
 | Pression foncière | [graphique] | Sankey du sol (années 1985 et 2018 en tête de colonne) + 9,5 ha perdus par jour ; l'habitat prend aux terres agricoles et aux forêts |
-| Dépendance à l'importation | [graphique] | Taux par produit + évolution du produit choisi (liste ou clic sur une barre), taux global en gris dessous |
-| Pyramide des âges | [graphique?] | Histogramme par classe d'âge, hommes et femmes ensemble, 2016 (contour 2010) |
+| Dépendance à l'importation | [graphique] | Taux net uniquement : par produit + évolution du produit choisi (liste ou clic sur une barre), point sur l'année choisie, taux global net en gris dessous |
+| Pyramide des âges | [graphique?] | Histogramme des parts par classe d'âge, 2025 (contour 2000), OFS (`scripts/prepare_age_ofs.py`) |
 | Perte d'attractivité, jeunes vs autres filières | [chiffres] | « Un métier toujours pas attractif » : 2 chiffres (emplois, revenu) + barres des entrées en apprentissage par métier |
 | Argumentaire concret (4 points) | texte | Conclusion courte en deux phrases, sans chiffres |
 | **II. Menaces potentielles : l'urgence d'agir** | surtout des images | Un seul vrai graphique (les importations), le reste en article, chiffres et images |
@@ -42,7 +42,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 
 1. **Apprentis** : +13 % d'entrants en agriculture depuis 2010, contre +2 % toutes filières. L'argument « métier pas
    attrayant » reste, porté par les emplois (−57 % depuis 1975) et le revenu (70 % du salaire médian).
-2. **Âge** : 37,8 % de chef·fes de 55 ans et plus en 2016 (33,4 % en 2010), un niveau proche de nos voisins.
+2. **Âge** : 56 % des chef·fes ont 50 ans ou plus en 2025 (44 % en 2000), 25 % ont 60 ans ou plus (OFS).
 3. **Sicile** : en 2024, la Sicile fait moins bien que l'Italie entière sur 7 cultures sur 7 (olives −14 %, primeurs
    −13 %, blé dur −6 % alors qu'il progresse de +2 % au niveau national). Les baisses restent modérées : les chiffres
    régionaux de l'ISTAT sont en partie estimés et peuvent sous-estimer les pertes locales.

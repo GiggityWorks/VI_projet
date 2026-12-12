@@ -19,7 +19,7 @@ export function ciseaux(s) {
     { id: "pop", label: "Population", color: "var(--s2)", width: 3, points: idxObj(pop) },
   ], {
     height: 380, yDomain: [80, 150], yFormat: d3.format("d"), valueFormat: fmt1, endValue: true, endLabels: true,
-    ref: { y: 100 }, xDomain: [B, yL], title: String,
+    ref: { y: 100 }, xDomain: [B, yL], title: String, yTicks: 4,
     ariaLabel: "Indice de la surface agricole, de la production et de la population",
   });
   document.getElementById("ciseaux-takeaway").textContent =
@@ -48,14 +48,16 @@ export function sol(s) {
   const parJour = (ag85 - ag18) / ANS / 365;
   const stats = document.getElementById("sol-stats");
   for (const [big, lbl] of [[`${fmt1(parJour)} ha`, "de surfaces agricoles perdues chaque jour, en moyenne"],
-    [`${fmtInt(parJour / 0.714)}`, "terrains de football par jour (0,714 ha chacun)"],
     [fmtInt(ag("Surfaces d'habitat et d'infrastructure")) + " ha", "de terres agricoles devenues habitat ou infrastructures"]]) {
     stats.append(el("div", {}, [el("div", { class: "big", text: big }), el("div", { class: "lbl", text: lbl })]));
   }
   const forHab = s.transitions.find((t) => t.de === "Surfaces boisées" && t.vers === "Surfaces d'habitat et d'infrastructure")?.ha ?? 0;
-  document.getElementById("sol-takeaway").textContent =
-    `Il faut de la place pour loger une population qui grandit : l'habitat et les infrastructures ont pris ${fmtInt(ag("Surfaces d'habitat et d'infrastructure"))} ha aux terres agricoles et ${fmtInt(forHab)} ha aux forêts. ` +
-    `Bilan : ${fmtPct(pct(ag85, ag18), 1)} de surfaces agricoles en une génération, et la croissance démographique continue.`;
+  // le bilan sur sa propre ligne, pour le mettre en avant
+  document.getElementById("sol-takeaway").replaceChildren(
+    document.createTextNode(`Il faut de la place pour loger une population qui grandit : l'habitat et les infrastructures ont pris ${fmtInt(ag("Surfaces d'habitat et d'infrastructure"))} ha aux terres agricoles et ${fmtInt(forHab)} ha aux forêts.`),
+    el("br"),
+    el("strong", { text: `Bilan : ${fmtPct(pct(ag85, ag18), 1)} de surfaces agricoles en une génération, et la croissance démographique continue.` }),
+  );
   dataTable(document.getElementById("card-sol"), ["De (1979/85)", "Vers (2013/18)", "Hectares"],
     s.transitions.map((t) => [SOL[t.de][0], SOL[t.vers][0], fmtInt(t.ha)]));
 }
@@ -68,10 +70,11 @@ export function taa(t) {
   const years = Object.keys(prods[0].valeurs).map(Number);
   const state = { year: years.at(-1) };
   const sel = el("select", { "aria-label": "Année" }, years.slice().reverse().map((y) => el("option", { value: y, text: y })));
-  sel.addEventListener("change", () => { state.year = +sel.value; rerender(); drawKpis(); });
+  sel.addEventListener("change", () => { state.year = +sel.value; rerender(); drawKpis(); drawEvol(); });
+  const pick0 = (lib) => t.produits.find((x) => x.libelle === lib);
   // produit montré à droite : choisi dans la liste ou en cliquant sur une barre
-  state.prod = "Total (brut)";
-  const PRODS = [...t.produits.filter((p) => p.libelle.startsWith("Total")), ...prods];
+  state.prod = "Total (net)";
+  const PRODS = [pick0("Total (net)"), ...prods];
   const selP = el("select", { "aria-label": "Produit" }, PRODS.map((p) => el("option", { value: p.libelle, text: p.libelle })));
   selP.addEventListener("change", () => { state.prod = selP.value; rerender(); drawEvol(); });
   document.getElementById("taa-evol-controls").append(el("label", {}, [document.createTextNode("Produit"), selP]));
@@ -84,7 +87,7 @@ export function taa(t) {
   const drawKpis = () => {
     const box = document.getElementById("taa-kpis");
     box.replaceChildren();
-    for (const [lib, label] of [["Total (brut)", "Global (brut)"], ["Total (net)", "Global (net)"], ["Aliments végétaux", "Produits végétaux"], ["Aliments animaux (net)", "Produits animaux (net)"]]) {
+    for (const [lib, label] of [["Total (net)", "Global"], ["Aliments végétaux", "Produits végétaux"], ["Aliments animaux (net)", "Produits animaux"]]) {
       const p = pick(lib), v = p.valeurs[state.year], v0 = p.valeurs[years[0]];
       box.append(el("div", { class: "kpi" }, [el("div", { class: "label", text: label }), el("div", { class: "value", text: fmtPct(v) }),
         el("div", { class: "delta", text: `${fmtSigned(v - v0)} pts depuis ${years[0]}` })]));
@@ -111,7 +114,7 @@ export function taa(t) {
     const by = (r) => y(r.lib) + (narrow ? y.bandwidth() - bw - 4 : (y.bandwidth() - bw) / 2);
     g.selectAll("rect.bar").data(rows).join("rect").attr("class", "bar").attr("x", 0).attr("y", by).attr("height", bw)
       .attr("width", (r) => x(r.v)).attr("rx", 3).style("fill", (r) => (VEGETAL.has(r.lib) ? "var(--s3)" : "var(--s1)"))
-      .style("cursor", "pointer").style("stroke", (r) => (r.lib === state.prod ? "var(--ink)" : null)).style("stroke-width", 2)
+      .style("cursor", "pointer").style("filter", (r) => (r.lib === state.prod ? "brightness(1.45) saturate(0.85)" : null))
       .on("click", (ev, r) => { state.prod = r.lib; selP.value = r.lib; rerender(); drawEvol(); })
       .on("pointermove", (ev, r) => showTip(ev, `${r.lib}, ${state.year}`, [{ label: "Auto-approvisionnement", value: fmtPct(r.v, 1) },
         { label: `Évolution depuis ${years[0]}`, value: `${fmtSigned(r.v - r.v0, 1)} pts` }]))
@@ -131,54 +134,52 @@ export function taa(t) {
     const p = pick(state.prod);
     const coul = VEGETAL.has(p.libelle) ? "var(--s3)" : p.libelle.startsWith("Total") ? "var(--ink)" : "var(--s1)";
     const ser = [{ id: "p", label: p.libelle, color: coul, width: 2.5, points: pts(p) }];
-    // repère gris : le taux global brut, dessiné sous la courbe du produit
-    if (p.libelle !== "Total (brut)") ser.unshift({ id: "tot", label: "Global (brut)", context: true, color: "var(--neutral)", width: 1.5, points: pts(pick("Total (brut)")) });
+    // repère gris : le taux global (net), dessiné sous la courbe du produit
+    if (p.libelle !== "Total (net)") ser.unshift({ id: "tot", label: "Global (net)", context: true, color: "var(--neutral)", width: 1.5, points: pts(pick("Total (net)")) });
     const vmax = d3.max(Object.values(p.valeurs).filter((v) => v != null));
     lineChart(evol, ser, { height: 300, yDomain: [0, Math.max(110, vmax * 1.05)], yFormat: (v) => `${v} %`, valueFormat: (v) => fmtPct(v, 1),
-      endLabels: false, legend: false, ref: { y: 100, label: "100 % = autosuffisance" }, ariaLabel: `Taux d'auto-approvisionnement : ${p.libelle}` });
-    if (p.libelle !== "Total (brut)") legend(evol, [{ label: p.libelle, color: coul, type: "line" }, { label: "Global (brut)", color: "var(--neutral)", type: "line" }]);
+      endLabels: false, legend: false, highlightX: state.year, ref: { y: 100, label: "100 % = autosuffisance" }, ariaLabel: `Taux d'auto-approvisionnement : ${p.libelle}` });
+    if (p.libelle !== "Total (net)") legend(evol, [{ label: p.libelle, color: coul, type: "line" }, { label: "Global (net)", color: "var(--neutral)", type: "line" }]);
   };
   drawEvol();
 }
 
-/* ---------------- 4a. âge des chef·fes d'exploitation : histogramme (hommes et femmes ensemble) ---------------- */
+/* ---------------- 4a. âge des chef·fes d'exploitation : histogramme 2025, contour 2000 (OFS) ---------------- */
 export function pyramide(p) {
   const node = document.getElementById("pyramide");
   const holder = el("div");
   node.append(holder);
-  legend(node, [{ label: "2016", color: "var(--s1)" }, { label: "2010 (contour)", color: "var(--ink-2)", type: "dash" }]);
-  const A = p.annees, C = p.classes;
-  const n = (a, i) => A[a].M[i] + A[a].F[i];
+  const [A0, A1] = Object.keys(p.parts).sort();   // ex. 2000, 2025
+  const P0 = p.parts[A0], P1 = p.parts[A1], C = p.classes;
+  legend(node, [{ label: A1, color: "var(--s1)" }, { label: `${A0} (contour)`, color: "var(--ink-2)", type: "dash" }]);
   responsive(holder, (W) => {
     holder.replaceChildren();
-    const H = 260, m = { top: 18, right: 8, bottom: 30, left: 48 };
+    const H = 260, m = { top: 18, right: 8, bottom: 30, left: 40 };
     const w = W - m.left - m.right, h = H - m.top - m.bottom;
-    const x = d3.scaleBand().domain(C).range([0, w]).padding(0.22);
-    const y = d3.scaleLinear().domain([0, d3.max(C, (_, i) => Math.max(n(2010, i), n(2016, i)))]).nice().range([h, 0]);
-    const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Chef·fes d'exploitation par classe d'âge, 2010 et 2016");
+    const x = d3.scaleBand().domain(C).range([0, w]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max([...P0, ...P1])]).nice().range([h, 0]);
+    const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `Part des chef·fes d'exploitation par classe d'âge, ${A0} et ${A1}`);
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
-    g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(fmtInt).tickSize(-w))
+    g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat((v) => `${v} %`).tickSize(-w))
       .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll(".tick line").attr("class", "grid"));
     g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).tickSize(0).tickPadding(8))
-      .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll("text").attr("class", "label-ink").style("font-size", "12px"));
+      .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll("text").attr("class", "label-ink").style("font-size", W < 480 ? "10px" : "12px"));
     C.forEach((c, i) => {
-      g.append("rect").attr("x", x(c)).attr("y", y(n(2016, i))).attr("width", x.bandwidth()).attr("height", h - y(n(2016, i))).style("fill", "var(--s1)");
-      g.append("rect").attr("x", x(c)).attr("y", y(n(2010, i))).attr("width", x.bandwidth()).attr("height", h - y(n(2010, i)))
+      g.append("rect").attr("x", x(c)).attr("y", y(P1[i])).attr("width", x.bandwidth()).attr("height", h - y(P1[i])).style("fill", "var(--s1)");
+      g.append("rect").attr("x", x(c)).attr("y", y(P0[i])).attr("width", x.bandwidth()).attr("height", h - y(P0[i]))
         .style("fill", "none").style("stroke", "var(--ink-2)").style("stroke-width", 1.5).style("stroke-dasharray", "4 3");
       g.append("rect").attr("x", x(c) - (x.step() * x.paddingInner()) / 2).attr("y", 0).attr("width", x.step()).attr("height", h).style("fill", "transparent")
-        .on("pointermove", (ev) => showTip(ev, `${c} ans`, [
-          { label: "2016", value: fmtInt(n(2016, i)), color: "var(--s1)" }, { label: "2010", value: fmtInt(n(2010, i)) },
-          { label: "Part 2016", value: fmtPct((100 * n(2016, i)) / A[2016].total, 1) }]))
+        .on("pointermove", (ev) => showTip(ev, `${c} ans`, [{ label: A1, value: fmtPct(P1[i], 1), color: "var(--s1)" }, { label: A0, value: fmtPct(P0[i], 1) }]))
         .on("pointerleave", hideTip);
     });
   });
-  const share = (a, from) => (100 * C.slice(from).reduce((s, _, k) => s + n(a, from + k), 0)) / A[a].total;
-  const v = p.voisins_2016;
+  const part = (P, from) => d3.sum(P.slice(from));
+  const i50 = C.indexOf("50–54"), i60 = C.indexOf("60–64"), i35 = C.indexOf("35–39");
   document.getElementById("pyramide-takeaway").textContent =
-    `En 2016, ${fmtPct(share(2016, 3), 1)} des chef·fes avaient 55 ans ou plus (${fmtPct(share(2010, 3), 1)} en 2010) : ils atteignent 65 ans d'ici 2026. ` +
-    `Moins d'un sur dix (${fmtPct((100 * n(2016, 0)) / A[2016].total, 1)}) a moins de 35 ans. ` +
-    `Un vieillissement comparable à nos voisins (Allemagne ${fmtPct(v.Allemagne.plus55, 1)}, France ${fmtPct(v.France.plus55, 1)}, Italie ${fmtPct(v.Italie.plus55, 1)} de 55 ans et plus).`;
-  dataTable(document.getElementById("card-pyramide"), ["Âge", "2010", "2016"], C.map((c, i) => [c, fmtInt(n(2010, i)), fmtInt(n(2016, i))]));
+    `En ${A1}, ${fmtPct(part(P1, i50))} des chef·fes d'exploitation ont 50 ans ou plus (${fmtPct(part(P0, i50))} en ${A0}) ` +
+    `et un sur quatre a 60 ans ou plus (${fmtPct(part(P1, i60))}). Seuls ${fmtPct(d3.sum(P1.slice(0, i35)))} ont moins de 35 ans.`;
+  dataTable(document.getElementById("card-pyramide"), ["Âge", `${A0} (%)`, `${A1} (%)`], C.map((c, i) => [c, fmt1(P0[i]), fmt1(P1[i])]));
 }
 
 /* ---------------- 4b. un métier toujours pas attractif : emplois, revenu + entrées en apprentissage par métier ---------------- */

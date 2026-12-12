@@ -159,7 +159,7 @@ export function lineChart(node, series, opts = {}) {
         .style("fill", "var(--grid)").style("opacity", 0.5);
       if (b.label) g.append("text").attr("x", x(b.x0) + 4).attr("y", 12).text(b.label);
     }
-    g.append("g").call(yAxisGrid, y, w, o.yFormat);
+    g.append("g").call(yAxisGrid, y, w, o.yFormat, o.yTicks ?? 5);
     g.append("g").call(xAxisYears, x, h, Math.max(2, Math.floor(w / 80)));
     if (o.yLabel) g.append("text").attr("x", -m.left).attr("y", -4).text(o.yLabel);
     if (o.ref) {
@@ -197,6 +197,12 @@ export function lineChart(node, series, opts = {}) {
       if (!s.markers) {
         g.selectAll(null).data(iso).join("circle").attr("cx", (p) => x(p.x)).attr("cy", (p) => y(p.y)).attr("r", 3.5)
           .style("fill", s.color);
+      }
+      // point sur l'année choisie ailleurs (ex. liste « Année »)
+      const hp = o.highlightX != null ? s.points.find((p) => p.x === o.highlightX && p.y != null) : null;
+      if (hp) {
+        g.append("circle").attr("cx", x(hp.x)).attr("cy", y(hp.y)).attr("r", 6).style("fill", s.color).style("stroke", "var(--surface)").style("stroke-width", 2);
+        g.append("text").attr("x", x(hp.x)).attr("y", y(hp.y) - 12).attr("text-anchor", "middle").attr("class", "label-ink").text(`${hp.x} : ${o.valueFormat(hp.y)}`);
       }
       const last = [...s.points].reverse().find((p) => p.y != null);
       if (last) {
