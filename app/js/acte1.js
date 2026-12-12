@@ -37,10 +37,10 @@ const SOL = {
   "Surfaces improductives": ["Improductif", "var(--neutral-2)"],
 };
 export function sol(s) {
-  const nodes = [" 1985", " 2018"].flatMap((suf) => Object.values(SOL).map(([n, c]) => ({ name: n + suf, color: c })));
+  const nodes = [" 1985", " 2018"].flatMap((suf) => Object.values(SOL).map(([n, c]) => ({ name: n + suf, label: n, color: c })));
   const links = s.transitions.map((t) => ({ source: SOL[t.de][0] + " 1985", target: SOL[t.vers][0] + " 2018", value: t.ha, color: SOL[t.de][1] }));
   sankeyChart(document.getElementById("sol-sankey"), nodes, links, { height: 360, unit: "hectares", format: (v) => `${fmtInt(v)} ha`,
-    marginLeft: 280, marginRight: 290, ariaLabel: "Transitions d'utilisation du sol entre 1985 et 2018" });
+    marginLeft: 280, marginRight: 290, columns: ["1985", "2018"], ariaLabel: "Transitions d'utilisation du sol entre 1985 et 2018" });
   const ag = (vers) => s.transitions.find((t) => t.de === "Surfaces agricoles" && t.vers === vers)?.ha ?? 0;
   const ag85 = d3.sum(s.transitions.filter((t) => t.de === "Surfaces agricoles"), (t) => t.ha);
   const ag18 = d3.sum(s.transitions.filter((t) => t.vers === "Surfaces agricoles"), (t) => t.ha);
@@ -119,8 +119,6 @@ export function taa(t) {
     g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").style("font-weight", 500).style("font-size", "12px")
       .attr("x", narrow ? 0 : -8).attr("y", (r) => (narrow ? by(r) - 5 : y(r.lib) + y.bandwidth() / 2))
       .attr("dy", narrow ? 0 : "0.35em").attr("text-anchor", narrow ? "start" : "end").text((r) => r.lib);
-    g.selectAll("text.val").data(rows).join("text").attr("class", "label-2 val").attr("x", (r) => x(r.v) + 5)
-      .attr("y", (r) => by(r) + bw / 2).attr("dy", "0.35em").text((r) => fmtPct(r.v));
   });
   dataTable(document.getElementById("card-taa"), ["Produit", ...years.map(String)], t.produits.map((p) => [p.libelle, ...years.map((yy) => fmt1(p.valeurs[yy]))]));
 

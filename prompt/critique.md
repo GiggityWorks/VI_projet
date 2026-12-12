@@ -10,7 +10,11 @@
 - N'écrire « 1985 » qu'une seule fois.
 - Rendre les sources cliquables.
 
+### Pression foncière
+- N'afficher les années (1985 et 2018) qu'une seule fois.
+
 ### Dépendance à l'importation
+- Supprimer les pourcentages à droite de chaque barre.
 - Ajouter à droite un graphique où l'on choisit un produit pour voir son évolution.
 - Dans le graphique de droite, faire passer la courbe par-dessus le trait gris et enlever les % affichés.
 
@@ -32,10 +36,12 @@ Remplacer les quatre points (population +40 % / production +2,6 %, terres prises
 - Supprimer les boutons +2,5 °C et +4,5 °C.
 - Enlever la « plage tolérée ».
 - Enlever une bonne partie du texte à droite.
+- Les étiquettes « Aujourd'hui » et « Demain » ne doivent pas se superposer.
 
 ### Effet miroir : le sud de l'Italie
 - Montrer le rendement des deux années.
 - Supprimer le graphique avec les autres pays.
+- Utiliser Google Earth Engine pour obtenir une image sans nuages.
 
 ### Risques géopolitiques (assiette)
 - Transformer le carré en assiette.
@@ -46,8 +52,11 @@ Remplacer les quatre points (population +40 % / production +2,6 %, terres prises
 
 - « Sans évolution de l'outillage » : à enlever.
 - « Analyse comparative » : à enlever.
-- Technologies agricoles : rendre la partie plus parlante au premier coup d'œil, dans la même idée.
 - « Assouplir les normes, garder les appellations ? » : à enlever.
+
+### Technologies agricoles
+- Rendre la partie plus parlante au premier coup d'œil, dans la même idée.
+- Supprimer les schémas à droite de chaque fiche : garder uniquement un texte épuré et clair.
 
 ## Acte IV : décider
 

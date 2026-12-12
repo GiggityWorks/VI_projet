@@ -63,7 +63,7 @@ export function cultures(c) {
     holder.replaceChildren();
     const tNow = T(NOW), tFut = T(REF) + state.delta;
     const narrow = W < 520;
-    const rowH = 22, gap = 30, m = { top: 30, right: narrow ? 10 : 90, bottom: 26, left: narrow ? 118 : 160 };
+    const rowH = 22, gap = 30, m = { top: 46, right: narrow ? 10 : 90, bottom: 26, left: narrow ? 118 : 160 };
     const n = groups.reduce((s, [, l]) => s + l.length, 0);
     const H = m.top + m.bottom + n * rowH + groups.length * gap, w = W - m.left - m.right;
     const x = d3.scaleLinear().domain([5, 36]).range([0, w]).clamp(true);
@@ -92,9 +92,13 @@ export function cultures(c) {
         yy += rowH;
       }
     }
-    for (const [t, lab, dash, anchor] of [[tNow, `Aujourd'hui ${fmt1(tNow)} °C`, null, "end"], [tFut, `Demain ${fmt1(tFut)} °C`, "5 4", "start"]]) {
-      g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", -6).attr("y2", plotH).style("stroke", "var(--ink)").style("stroke-width", 1.5).style("stroke-dasharray", dash);
-      g.append("text").attr("x", x(t) + (anchor === "end" ? -4 : 4)).attr("y", -12).attr("text-anchor", anchor).attr("class", "label-ink").style("font-size", "12px").text(lab);
+    // deux lignes d'étiquettes : elles ne se superposent jamais, même quand les deux températures sont proches
+    for (const [t, lab, dash, yT] of [[tNow, `Aujourd'hui ${fmt1(tNow)} °C`, null, -28], [tFut, `Demain ${fmt1(tFut)} °C`, "5 4", -12]]) {
+      g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", yT + 4).attr("y2", plotH).style("stroke", "var(--ink)").style("stroke-width", 1.5).style("stroke-dasharray", dash);
+      // texte du côté opposé à l'autre ligne, pour ne pas la croiser
+      const other = t === tNow ? tFut : tNow;
+      const right = t < other || x(t) > w - 110;
+      g.append("text").attr("x", x(t) + (right ? -4 : 4)).attr("y", yT).attr("text-anchor", right ? "end" : "start").attr("class", "label-ink").style("font-size", "12px").text(lab);
     }
   });
 

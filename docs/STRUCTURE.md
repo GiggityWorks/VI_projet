@@ -17,7 +17,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 |---|---|---|
 | **I. Contexte : démographie et topologie** | | |
 | Tension production / population | [graphique] | Un seul graphique : surface, production et population (indice 1985 = 100), sans les fermes |
-| Pression foncière | [graphique] | Sankey du sol 1985–2018 + 9,5 ha perdus par jour ; l'habitat prend aux terres agricoles et aux forêts |
+| Pression foncière | [graphique] | Sankey du sol (années 1985 et 2018 en tête de colonne) + 9,5 ha perdus par jour ; l'habitat prend aux terres agricoles et aux forêts |
 | Dépendance à l'importation | [graphique] | Taux par produit + évolution du produit choisi (liste ou clic sur une barre), taux global en gris dessous |
 | Pyramide des âges | [graphique?] | Histogramme par classe d'âge, hommes et femmes ensemble, 2016 (contour 2010) |
 | Perte d'attractivité, jeunes vs autres filières | [chiffres] | « Un métier toujours pas attractif » : 3 chiffres (emplois, revenu, reprise) + barres des entrées en apprentissage par métier |
@@ -32,7 +32,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | **III. Solutions : innovation et rendement** | | |
 | Rendements qui stagnent sans outillage | texte | Retiré (critique du 12.12) |
 | Analyse comparative retard technologique / vulnérabilité | [graphique] | Retirée (critique du 12.12) |
-| Technologies agricoles | [État de l'art] | Carte menaces → technologies → effets, avec le chiffre clé de chaque technologie, puis une fiche par technologie |
+| Technologies agricoles | [État de l'art] | Carte menaces → technologies → effets, avec le chiffre clé de chaque technologie, puis une fiche texte par technologie (schémas retirés) |
 | Assouplir les normes, garder les appellations | texte | Retiré (critique du 12.12) |
 | **IV. Projection : scénarios et décision** | | |
 | Simulateur (tendances actuelles + leviers d'investissement) | [graphique] | 4 scénarios préréglés ; 3 curseurs (effet du climat, aliments pour bétail importables, investissement technologique) + population de référence |
