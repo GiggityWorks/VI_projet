@@ -27,7 +27,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | Planter d'autres légumes, image de la Suisse | idée | « Demain, des tomates et des olives sur le Plateau ? » (FAO EcoCrop), été seulement, un curseur, plages optimales seules |
 | Effet miroir, sud de l'Italie | [avant-après?] | Avant / après satellite de la Sicile (2023 / 2024), comparateur à poignée |
 | Rendements en Sicile | — | Évolution 2023 → 2024 des rendements de 7 cultures, Sicile contre Italie entière (ISTAT, `scripts/prepare_istat_sicile.py`) |
-| Risques géopolitiques, scénario actuel vs imports amoindris | [graphique] | Assiette (disque partagé selon l'origine des calories), kcal traduites en repas (1 repas = 700 kcal) ; photos retirées |
+| Risques géopolitiques, scénario actuel vs imports amoindris | [graphique] | Assiette (disque partagé selon l'origine des calories), kcal traduites en repas (1 repas = 700 kcal) ; photos abondance / faim retirées, Zurich 1942 (plan Wahlen) gardée |
 | Vos fils et vos filles | texte | Introduction de l'acte |
 | **III. Solutions : innovation et rendement** | | |
 | Rendements qui stagnent sans outillage | texte | Retiré (critique du 12.12) |

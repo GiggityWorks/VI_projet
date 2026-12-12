@@ -47,7 +47,7 @@ Remplacer les quatre points (population +40 % / production +2,6 %, terres prises
 
 ### Risques géopolitiques (assiette)
 - Transformer le carré en assiette.
-- Supprimer les images.
+- Supprimer les photos d'abondance et de famine ; garder la photo de Zurich en 1942 (plan Wahlen).
 - Proposer des équivalents aux kcal pour que ce soit plus parlant.
 
 ## Acte III : agir
