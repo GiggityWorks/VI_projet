@@ -27,15 +27,14 @@ function kpis(s, t, c) {
   const box = document.getElementById("kpis");
   const pop = s.population, vol = s.production_volume;
   const yP = Math.max(...Object.keys(pop).map(Number)), yV = Math.max(...Object.keys(vol).map(Number));
-  const brut = t.produits.find((x) => x.libelle === "Total (brut)").valeurs;
   const net = t.produits.find((x) => x.libelle === "Total (net)").valeurs;
-  const yT = Math.max(...Object.keys(brut).filter((k) => brut[k] != null).map(Number));
+  const yT = Math.max(...Object.keys(net).filter((k) => net[k] != null).map(Number));
   const an = c.anomalie_suisse, recent = d3.mean(Object.keys(an).map(Number).filter((y) => y >= 2015), (y) => an[y]);
   const i75 = s.annees.indexOf(1975), iL = s.annees.length - 1;
   const items = [
     ["Population", `${fmt1(pop[yP] / 1e6)} M`, `+${fmtPct((100 * (pop[yP] - pop[1985])) / pop[1985])} depuis 1985`],
     ["Production agricole", `+${fmtPct((100 * (vol[yV] - vol[1985])) / vol[1985])}`, "en volume, sur la même période : elle stagne"],
-    ["Auto-approvisionnement", fmtPct(brut[yT], 1), `brut, en ${yT} ; ${fmtPct(net[yT], 1)} net, sans les aliments importés pour le bétail`],
+    ["Auto-approvisionnement", fmtPct(net[yT], 1), `en ${yT}, sans compter ce que le bétail mange d'importé`],
     ["Emplois agricoles", `${fmtPct((100 * (s.emplois[iL] - s.emplois[i75])) / s.emplois[i75])}`.replace(/^-/, "−"), `depuis 1975 : le déclin des vocations agricoles`],
     ["Réchauffement en Suisse", `+${fmt1(recent)} °C`, "2015–2025 par rapport à 1871–1900"],
   ];
@@ -52,7 +51,7 @@ async function safe(name, fn) {
   }
 }
 
-const NOMS = ["structure_suisse", "taa", "sol", "revenus", "simulateur", "pyramide", "apprentissage", "climat", "sicile", "assiette"];
+const NOMS = ["structure_suisse", "taa", "sol", "revenus", "simulateur", "age_exploitants", "apprentissage", "climat", "sicile", "assiette"];
 const D = {};
 (await Promise.all(NOMS.map(loadJSON))).forEach((d, i) => { D[NOMS[i]] = d; });
 
@@ -61,7 +60,7 @@ await safe("kpis", () => kpis(D.structure_suisse, D.taa, D.climat));
 await safe("ciseaux", () => ciseaux(D.structure_suisse));
 await safe("sol", () => sol(D.sol));
 await safe("taa", () => taa(D.taa));
-await safe("pyramide", () => pyramide(D.pyramide));
+await safe("pyramide", () => pyramide(D.age_exploitants));
 await safe("attractivite", () => attractivite(D.structure_suisse, D.revenus, D.apprentissage));
 // acte II · alerter
 await safe("climat", () => climat(D.climat));
