@@ -19,14 +19,14 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | Tension production / population | [graphique] | Un seul graphique : surface, production et population (indice 1985 = 100), sans les fermes |
 | Pression foncière | [graphique] | Sankey du sol (années 1985 et 2018 en tête de colonne) + 9,5 ha perdus par jour ; l'habitat prend aux terres agricoles et aux forêts |
 | Dépendance à l'importation | [graphique] | Taux net uniquement : par produit + évolution du produit choisi (liste ou clic sur une barre), point sur l'année choisie, taux global net en gris dessous |
-| Pyramide des âges | [graphique?] | Histogramme des parts par classe d'âge, 2025 (contour 2000), OFS (`scripts/prepare_age_ofs.py`) |
+| Pyramide des âges | [graphique?] | Histogramme par tranche de 10 ans, 2025 (contour 2000), OFS (`scripts/prepare_age_ofs.py`), un seul chiffre dessous (56 % ont 50 ans ou plus) |
 | Perte d'attractivité, jeunes vs autres filières | [chiffres] | « Un métier toujours pas attractif » : 2 chiffres (emplois, revenu) + barres des entrées en apprentissage par métier |
 | Argumentaire concret (4 points) | texte | Conclusion courte en deux phrases, sans chiffres |
 | **II. Menaces potentielles : l'urgence d'agir** | surtout des images | Un seul vrai graphique (les importations), le reste en article, chiffres et images |
 | Réchauffement climatique | [article] | Article court + bandes de réchauffement avec échelle (écart à 1871–1900) ; comparaison au monde citée de MétéoSuisse |
-| Planter d'autres légumes, image de la Suisse | idée | « Demain, des tomates et des olives sur le Plateau ? » (FAO EcoCrop), été seulement, un curseur, plages optimales seules |
+| Planter d'autres légumes, image de la Suisse | idée | « Demain, des tomates et des olives sur le Plateau ? » (FAO EcoCrop), été seulement, réchauffement par rapport à 1871–1900 (6 stations, Payerne retirée faute de mesures anciennes) |
 | Effet miroir, sud de l'Italie | [avant-après?] | Avant / après satellite de la Sicile (2023 / 2024), comparateur à poignée |
-| Rendements en Sicile | — | Évolution 2023 → 2024 des rendements de 7 cultures, Sicile contre Italie entière (ISTAT, `scripts/prepare_istat_sicile.py`) |
+| Rendements en Sicile | — | Évolution 2023 → 2024 des rendements de 7 cultures en Sicile (ISTAT, `scripts/prepare_istat_sicile.py`) |
 | Risques géopolitiques, scénario actuel vs imports amoindris | [graphique] | Assiette (disque partagé selon l'origine des calories), kcal traduites en repas (1 repas = 700 kcal) ; photos abondance / faim retirées, Zurich 1942 (plan Wahlen) gardée |
 | Vos fils et vos filles | texte | Introduction de l'acte |
 | **III. Solutions : innovation et rendement** | | |

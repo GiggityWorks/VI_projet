@@ -83,9 +83,9 @@
       <div class="grid-2">
         <div class="card" id="card-pyramide">
           <h3>Âge des chef·fes d'exploitation : des fermiers déjà âgés, et qui vieillissent</h3>
-          <p class="sub">Part des chef·fes d'exploitation par classe d'âge : 2025 (barres) et 2000 (contour). Âge connu pour 86 % d'entre eux.</p>
+          <p class="sub">Part des chef·fes d'exploitation par tranche d'âge de 10 ans : 2025 (barres) et 2000 (contour). Âge connu pour 86 % d'entre eux.</p>
           <div class="chart" id="pyramide"></div>
-          <p class="takeaway" id="pyramide-takeaway"></p>
+          <div class="stat-row" id="pyramide-stat"></div>
           <p class="source">Source : <a href="https://www.bfs.admin.ch/bfs/fr/home/statistiques/agriculture-sylviculture.html" target="_blank" rel="noopener">OFS, relevé des structures agricoles</a> (graphique gr-f-07.02.04.02.01, données 2025).</p>
         </div>
         <div class="card" id="card-attractivite">
@@ -113,14 +113,13 @@
         <div class="chapter-kicker">Acte II · Alerter</div>
         <h2>Menaces potentielles : l'urgence d'agir</h2>
         <p class="intro">Parler démographie et surfaces ne suffit pas. Le climat et les conflits peuvent transformer cette
-          fragilité en pénurie. Et ce sont vos fils et vos filles qui vivront pleinement ces changements.</p>
+          fragilité en pénurie. Et ce sont nos fils et nos filles qui vivront pleinement ces changements.</p>
       </header>
 
       <article class="card article" id="card-climat">
         <div class="chapter-kicker">Réchauffement climatique en Suisse</div>
         <h3>La Suisse se réchauffe environ deux fois plus vite que la moyenne mondiale</h3>
         <div class="stripes" id="stripes" role="img" aria-label="Bandes de réchauffement de la Suisse depuis 1871"></div>
-        <div id="stripes-legend"></div>
         <p class="stripes-caption" id="stripes-caption"></p>
         <div class="article-body" id="climat-article"></div>
         <p class="source">Sources : <a href="https://www.meteosuisse.admin.ch/climat/changement-climatique.html" target="_blank" rel="noopener">MétéoSuisse</a> (comparaison avec la moyenne mondiale) ; calcul sur les séries homogènes NBCN de MétéoSuisse (21 stations, écart à 1871–1900).</p>
@@ -129,7 +128,7 @@
       <div class="card" id="card-cultures">
         <h3>Planter d'autres légumes : demain, des tomates et des olives sur le Plateau ?</h3>
         <p class="sub">Température moyenne de l'été (juin–août) à une station MétéoSuisse, comparée à la plage idéale de
-          chaque culture. Faites varier le réchauffement.</p>
+          chaque culture. Faites varier le réchauffement par rapport à 1871–1900.</p>
         <div class="controls" id="cultures-controls"></div>
         <div class="cultures-layout">
           <div class="chart" id="cultures"></div>
@@ -153,7 +152,7 @@
         <p class="takeaway">En 2024, la Sicile a connu sa pire sécheresse depuis près de vingt ans : réservoirs presque
           vides, rationnement de l'eau (Copernicus). Ce que vit le sud de l'Europe aujourd'hui annonce ce qui peut nous
           toucher demain.</p>
-        <h4 class="mini" style="margin-top:22px">Évolution des rendements entre 2023 et 2024 : la Sicile et l'Italie entière</h4>
+        <h4 class="mini" style="margin-top:22px">Évolution des rendements en Sicile entre 2023 et 2024</h4>
         <div class="chart" id="miroir-italie"></div>
         <p class="takeaway" id="miroir-takeaway"></p>
         <p class="source">Source : <a href="https://esploradati.istat.it/" target="_blank" rel="noopener">ISTAT, cultures : surfaces et production</a> (rendement = production récoltée / surface). Chiffres régionaux souvent estimés : ils peuvent sous-estimer les pertes locales.</p>
@@ -177,7 +176,7 @@
             Sechseläutenplatz de Zurich plantée de pommes de terre, 1942.<span class="credit">Photo : Baugeschichtliches Archiv Zürich, domaine public, Wikimedia Commons.</span></figcaption>
         </figure>
         <p class="source">Sources : <a href="https://www.fao.org/faostat/fr/#data/FBS" target="_blank" rel="noopener">FAOSTAT, bilans alimentaires</a> (calories disponibles) ; <a href="https://www.agrarbericht.ch/fr" target="_blank" rel="noopener">Agristat / OFAG</a> (taux
-          d'auto-approvisionnement brut et net) ; seuil de 2 100 kcal : valeur de planification des <a href="https://spherestandards.org/" target="_blank" rel="noopener">normes humanitaires Sphere</a> et du PAM.
+          d'auto-approvisionnement) ; seuil de 2 100 kcal : valeur de planification des <a href="https://spherestandards.org/" target="_blank" rel="noopener">normes humanitaires Sphere</a> et du PAM.
           Un repas = 700 kcal, un tiers de ce seuil.</p>
       </div>
     </div>
@@ -334,27 +333,21 @@
         <h3>Inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique</h3>
         <div class="pillars">
           <article class="pillar"><span class="num">1</span><h4>Revaloriser les métiers de l'agriculture</h4>
-            <p>Remettre la profession au centre des priorités nationales et redonner de l'attractivité au secteur.</p>
-            <p class="proof">Preuves : <a href="#card-attractivite">attractivité</a> · <a href="#card-pyramide">âge</a></p></article>
+            <p>Remettre la profession au centre des priorités nationales et redonner de l'attractivité au secteur.</p></article>
           <article class="pillar"><span class="num">2</span><h4>Assurer la relève et le soutien</h4>
-            <p>Créer les aides structurelles et financières pour accompagner la transition générationnelle et moderniser les exploitations.</p>
-            <p class="proof">Preuves : <a href="#card-pyramide">pyramide</a> · <a href="#card-sim">simulateur</a></p></article>
+            <p>Créer les aides structurelles et financières pour accompagner la transition générationnelle et moderniser les exploitations.</p></article>
           <article class="pillar"><span class="num">3</span><h4>Anticiper les menaces</h4>
-            <p>Préparer le pays à des scénarios concrets : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.</p>
-            <p class="proof">Preuves : <a href="#card-climat">climat</a> · <a href="#card-miroir">Sud</a> · <a href="#card-assiette">importations</a></p></article>
+            <p>Préparer le pays à des scénarios concrets : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.</p></article>
           <article class="pillar"><span class="num">4</span><h4>Miser sur l'innovation pragmatique</h4>
-            <p>S'inspirer des avancées technologiques agricoles pour accroître la résilience et le rendement sans compromettre l'identité du pays.</p>
-            <p class="proof">Preuves : <a href="#card-techno">technologies</a> · <a href="#card-sim">simulateur</a></p></article>
+            <p>S'inspirer des avancées technologiques agricoles pour accroître la résilience et le rendement sans compromettre l'identité du pays.</p></article>
         </div>
-        <p class="cta">Objectif : sécuriser l'approvisionnement du pays à moyen terme.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      <p><strong>Projet de visualisation d'information, MSE 2026/27</strong> : Alan Sottile, Ilan Springenfeld, Nathan Wulliamoz.
-        Public : parlementaires fédéraux (primaire) et membres de l'OFAG (secondaire).</p>
+      <p><strong>Projet de visualisation d'information, MSE 2026/27</strong> : Alan Sottile, Ilan Springenfeld, Nathan Wulliamoz.</p>
       <p>Sources de données :</p>
       <ul>
         <li>Office fédéral de la statistique (OFS) : relevé des structures agricoles, comptes économiques de l'agriculture, statistique de la superficie, population et scénarios démographiques, salaires, formation professionnelle initiale.</li>
@@ -364,7 +357,7 @@
         <li>MétéoSuisse : séries climatiques homogènes NBCN ; scénarios climatiques CH2018.</li>
         <li>Images : Wikimedia Commons (auteurs et licences sous chaque image, détail dans <code>img/CREDITS.md</code>).</li>
       </ul>
-      <p>Chaque graphique propose un tableau « Voir les données ». Les modèles (assiette, simulateur) sont illustratifs : ce ne sont pas des prévisions.</p>
+      <p>Les modèles (assiette, simulateur) sont illustratifs : ce ne sont pas des prévisions.</p>
     </div>
   </footer>
 

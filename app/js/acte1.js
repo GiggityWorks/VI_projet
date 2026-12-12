@@ -58,7 +58,7 @@ export function sol(s) {
     el("br"),
     el("strong", { text: `Bilan : ${fmtPct(pct(ag85, ag18), 1)} de surfaces agricoles en une génération, et la croissance démographique continue.` }),
   );
-  dataTable(document.getElementById("card-sol"), ["De (1979/85)", "Vers (2013/18)", "Hectares"],
+  dataTable(document.getElementById("card-sol"), ["De (1985)", "Vers (2018)", "Hectares"],
     s.transitions.map((t) => [SOL[t.de][0], SOL[t.vers][0], fmtInt(t.ha)]));
 }
 
@@ -144,27 +144,30 @@ export function taa(t) {
   drawEvol();
 }
 
-/* ---------------- 4a. âge des chef·fes d'exploitation : histogramme 2025, contour 2000 (OFS) ---------------- */
+/* ---------------- 4a. âge des chef·fes d'exploitation : tranches de 10 ans, 2025 (barres) et 2000 (contour), OFS ---------------- */
+const TRANCHES = [["< 30", ["< 25", "25–29"]], ["30–39", ["30–34", "35–39"]], ["40–49", ["40–44", "45–49"]],
+  ["50–59", ["50–54", "55–59"]], ["60 +", ["60–64", "65 +"]]];
 export function pyramide(p) {
   const node = document.getElementById("pyramide");
   const holder = el("div");
   node.append(holder);
   const [A0, A1] = Object.keys(p.parts).sort();   // ex. 2000, 2025
-  const P0 = p.parts[A0], P1 = p.parts[A1], C = p.classes;
+  const regroupe = (P) => TRANCHES.map(([, cl]) => d3.sum(cl, (c) => P[p.classes.indexOf(c)]));
+  const P0 = regroupe(p.parts[A0]), P1 = regroupe(p.parts[A1]), C = TRANCHES.map(([t]) => t);
   legend(node, [{ label: A1, color: "var(--s1)" }, { label: `${A0} (contour)`, color: "var(--ink-2)", type: "dash" }]);
   responsive(holder, (W) => {
     holder.replaceChildren();
     const H = 260, m = { top: 18, right: 8, bottom: 30, left: 40 };
     const w = W - m.left - m.right, h = H - m.top - m.bottom;
-    const x = d3.scaleBand().domain(C).range([0, w]).padding(0.18);
+    const x = d3.scaleBand().domain(C).range([0, w]).padding(0.2);
     const y = d3.scaleLinear().domain([0, d3.max([...P0, ...P1])]).nice().range([h, 0]);
     const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-      .attr("aria-label", `Part des chef·fes d'exploitation par classe d'âge, ${A0} et ${A1}`);
+      .attr("aria-label", `Part des chef·fes d'exploitation par tranche d'âge de 10 ans, ${A0} et ${A1}`);
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
     g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat((v) => `${v} %`).tickSize(-w))
       .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll(".tick line").attr("class", "grid"));
     g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).tickSize(0).tickPadding(8))
-      .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll("text").attr("class", "label-ink").style("font-size", W < 480 ? "10px" : "12px"));
+      .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll("text").attr("class", "label-ink").style("font-size", "12px"));
     C.forEach((c, i) => {
       g.append("rect").attr("x", x(c)).attr("y", y(P1[i])).attr("width", x.bandwidth()).attr("height", h - y(P1[i])).style("fill", "var(--s1)");
       g.append("rect").attr("x", x(c)).attr("y", y(P0[i])).attr("width", x.bandwidth()).attr("height", h - y(P0[i]))
@@ -174,11 +177,10 @@ export function pyramide(p) {
         .on("pointerleave", hideTip);
     });
   });
-  const part = (P, from) => d3.sum(P.slice(from));
-  const i50 = C.indexOf("50–54"), i60 = C.indexOf("60–64"), i35 = C.indexOf("35–39");
-  document.getElementById("pyramide-takeaway").textContent =
-    `En ${A1}, ${fmtPct(part(P1, i50))} des chef·fes d'exploitation ont 50 ans ou plus (${fmtPct(part(P0, i50))} en ${A0}) ` +
-    `et un sur quatre a 60 ans ou plus (${fmtPct(part(P1, i60))}). Seuls ${fmtPct(d3.sum(P1.slice(0, i35)))} ont moins de 35 ans.`;
+  // un seul chiffre sous le graphique
+  const plus50 = (P) => P[3] + P[4];
+  document.getElementById("pyramide-stat").append(el("div", {}, [el("div", { class: "big", text: fmtPct(plus50(P1)) }),
+    el("div", { class: "lbl", text: `des chef·fes d'exploitation ont 50 ans ou plus en ${A1} (${fmtPct(plus50(P0))} en ${A0})` })]));
   dataTable(document.getElementById("card-pyramide"), ["Âge", `${A0} (%)`, `${A1} (%)`], C.map((c, i) => [c, fmt1(P0[i]), fmt1(P1[i])]));
 }
 
@@ -218,22 +220,18 @@ export function attractivite(s, rev, ap) {
     const y = d3.scaleBand().domain(rows.map((r) => r.lib)).range([0, rowH * rows.length]).padding(0.25);
     const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Entrées en apprentissage par métier");
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
-    const isAg = (r) => r.d === ap.agriculture;
     g.selectAll("rect").data(rows).join("rect").attr("x", 0).attr("y", (r) => y(r.lib)).attr("height", y.bandwidth()).attr("width", (r) => x(r.n))
-      .style("fill", (r) => (isAg(r) ? "var(--s2)" : "var(--neutral)"))
+      .style("fill", "var(--s1)")
       .on("pointermove", (ev, r) => showTip(ev, r.lib, [{ label: `Entrées ${ya[L]}`, value: fmtInt(r.n) }, { label: `Évolution depuis ${B}`, value: `${fmtSigned(r.v)} %` }]))
       .on("pointerleave", hideTip);
-    g.selectAll("text.lib").data(rows).join("text").attr("class", (r) => (isAg(r) ? "label-ink lib" : "label-2 lib")).attr("x", -8)
+    g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").attr("x", -8)
       .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").style("font-size", "12px").text((r) => r.lib);
-    g.selectAll("text.val").data(rows).join("text").attr("class", (r) => (isAg(r) ? "label-ink val" : "label-2 val")).attr("x", (r) => x(r.n) + 5)
+    g.selectAll("text.val").data(rows).join("text").attr("class", "label-2 val").attr("x", (r) => x(r.n) + 5)
       .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").style("font-size", "12px").text((r) => fmtInt(r.n));
   });
-  // rang parmi tous les domaines de formation (pas seulement ceux du graphique)
-  const tous = Object.keys(ap.domaines).filter((d) => d !== ap.total).sort((a, b) => ap.domaines[b][L] - ap.domaines[a][L]);
-  const rang = tous.indexOf(ap.agriculture) + 1;
   document.getElementById("attractivite-takeaway").textContent =
-    `${fmtInt(ag[L])} jeunes ont commencé un apprentissage agricole en ${ya[L]}, ${fmtPct((100 * ag[L]) / tot[L], 1)} des apprentis : ${rang}e domaine sur ${tous.length}. ` +
-    `Le revenu reste à ${fmtPct((100 * T[yR]) / med)} du salaire médian : former ne suffit pas, il faut que le métier fasse vivre.`;
+    "Peu de jeunes choisissent l'agriculture, bien moins que la plupart des autres métiers. Et le revenu reste bas : " +
+    "former ne suffit pas, il faut que le métier fasse vivre.";
   dataTable(document.getElementById("card-attractivite"), ["Filière", ...ya.map(String)],
     Object.keys(ap.domaines).map((d) => [d, ...ap.domaines[d].map(fmtInt)]), "Voir les données (entrants par filière)");
 }

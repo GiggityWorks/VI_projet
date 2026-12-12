@@ -40,7 +40,7 @@ export function el(tag, attrs = {}, children = []) {
 const tip = el("div", { class: "tooltip", role: "status" });
 document.body.append(tip);
 
-export function showTip(event, title, rows = [], note) {
+export function showTip(event, title, rows = [], note, noteStrong = false) {
   tip.replaceChildren();
   if (title) tip.append(el("div", { class: "tt-title", text: title }));
   for (const r of rows) {
@@ -50,7 +50,7 @@ export function showTip(event, title, rows = [], note) {
     ]);
     tip.append(el("div", { class: "tt-row" }, [key, el("strong", { text: r.value })]));
   }
-  if (note) tip.append(el("div", { class: "tt-title", style: "margin:6px 0 0", text: note }));
+  if (note) tip.append(el("div", { class: "tt-title", style: `margin:6px 0 0${noteStrong ? ";font-weight:700;color:var(--ink)" : ""}`, text: note }));
   tip.classList.add("show");
   moveTip(event);
 }
