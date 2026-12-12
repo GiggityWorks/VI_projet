@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nourrir la Suisse demain</title>
+  <meta name="description" content="Autosuffisance alimentaire en Suisse et avenir des métiers de l'agriculture : présentation interactive pour les parlementaires fédéraux et l'OFAG.">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Style graphique : ?style=… dans l'adresse, sinon le dernier choisi. Chargé avant le premier affichage. */
+    (() => {
+      const FONTS = {
+        journal: ["source-serif-4@5.3.1", "source-sans-3@5.3.1"],
+        rapport: ["noto-sans@5.3.0"],
+        affiche: ["archivo@5.3.0", "inter@5.3.0"],
+        champs: ["schibsted-grotesk@5.3.0", "source-sans-3@5.3.1"],
+      };
+      let s = new URLSearchParams(location.search).get("style");
+      try { s = s || localStorage.getItem("style"); } catch { /* stockage indisponible */ }
+      if (s !== "actuel" && !(s in FONTS)) s = "actuel";
+      document.documentElement.dataset.style = s;
+      const add = (href) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.append(l); };
+      for (const f of FONTS[s] ?? []) add(`https://cdn.jsdelivr.net/npm/@fontsource-variable/${f}/index.css`);
+      if (s !== "actuel") { document.documentElement.dataset.theme = "light"; add(`css/themes/${s}.css`); }
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <nav class="topnav" aria-label="Actes">
+    <a class="brand" href="#top">Nourrir la Suisse demain</a>
+    <a href="#constater">I. Constater</a>
+    <a href="#alerter">II. Alerter</a>
+    <a href="#agir">III. Agir</a>
+    <a href="#decider">IV. Décider</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème">Thème</button>
+  </nav>
+
+  <!-- ================================ ACCROCHE : thèse centrale ================================ -->
+  <header class="hero wrap" id="top">
+    <div class="chapter-kicker">Autosuffisance alimentaire en Suisse et avenir des métiers de l'agriculture</div>
+    <h1>Nous sommes toujours plus nombreux à table.<br>Notre production, elle, stagne.</h1>
+    <p class="lead">La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance
+      alimentaire. Face au déclin des vocations agricoles, au réchauffement climatique accéléré et aux instabilités
+      géopolitiques, l'inaction n'est plus une option : il faut agir sur un horizon de quelques années.</p>
+    <div class="kpis" id="kpis"></div>
+
+    <ol class="storymap" aria-label="Les quatre actes">
+      <li><a href="#constater"><span class="num">Acte I · Constater</span><strong>Démographie et topologie</strong><span>Un constat factuel sur notre vulnérabilité structurelle.</span></a></li>
+      <li><a href="#alerter"><span class="num">Acte II · Alerter</span><strong>Menaces potentielles</strong><span>Le statu quo n'est pas viable face aux chocs externes.</span></a></li>
+      <li><a href="#agir"><span class="num">Acte III · Agir</span><strong>Innovation et rendement</strong><span>Des leviers concrets et réalistes à moyen terme.</span></a></li>
+      <li><a href="#decider"><span class="num">Acte IV · Décider</span><strong>Scénarios futurs</strong><span>Testez vos choix, sans refonte brutale du système.</span></a></li>
+    </ol>
+  </header>
+
+  <!-- ================================ ACTE I ================================ -->
+  <section class="chapter" id="constater">
+    <div class="wrap">
+      <header class="act-head">
+        <div class="chapter-kicker">Acte I · Constater</div>
+        <h2>Contexte : démographie et topologie</h2>
+        <p class="intro">Notre population grandit, notre production stagne, et notre dépendance aux importations augmente.</p>
+      </header>
+
+      <div class="card scrolly-card" id="card-ciseaux">
+        <h3>Moins de fermes, autant de terres, autant de production… et beaucoup plus d'habitants</h3>
+        <p class="sub">Indice 1985 = 100. Production agricole en volume (prix constants 2010). Faites défiler pour
+          ajouter les courbes une à une.</p>
+        <div class="scrolly" id="scrolly-ciseaux">
+          <div class="scrolly-graphic"><div class="chart" id="ciseaux"></div></div>
+          <div class="scrolly-steps" id="ciseaux-steps"></div>
+        </div>
+        <p class="takeaway" id="ciseaux-takeaway"></p>
+        <p class="source">Sources : OFS, relevé des structures agricoles ; OFS, comptes économiques de l'agriculture (CEA) ; OFS, bilan démographique.</p>
+      </div>
+
+      <div class="card" id="card-sol">
+        <h3>Pression foncière : où partent les terres agricoles ?</h3>
+        <p class="sub">Utilisation du sol en 1979/85 et en 2013/18, en hectares (statistique de la superficie ; les surfaces agricoles comprennent ici les alpages).</p>
+        <div class="stat-row" id="sol-stats"></div>
+        <div class="chart" id="sol-sankey"></div>
+        <p class="takeaway" id="sol-takeaway"></p>
+        <p class="source">Source : OFS, statistique de la superficie (relevés 1979/85 et 2013/18).</p>
+      </div>
+
+      <div class="card" id="card-taa">
+        <h3>Dépendance à l'importation : près de la moitié de nos calories viennent de l'étranger</h3>
+        <p class="sub">Taux d'auto-approvisionnement : part de la consommation (en énergie) couverte par la production
+          suisse. « Net » retire ce qui est produit en Suisse avec des aliments importés pour le bétail.</p>
+        <div class="kpis compact" id="taa-kpis"></div>
+        <div class="controls" id="taa-controls"></div>
+        <div class="grid-2 tight">
+          <div><h4 class="mini">Par produit</h4><div class="chart" id="taa"></div></div>
+          <div><h4 class="mini">Évolution du taux global</h4><div class="chart" id="taa-evol"></div></div>
+        </div>
+        <p class="source">Source : Agristat / OFAG, Rapport agricole 2025 (bilan alimentaire, part énergétique ; céréales : part en quantité).</p>
+      </div>
+
+      <h3 class="subhead">Crise de la relève</h3>
+
+      <div class="grid-2">
+        <div class="card" id="card-pyramide">
+          <h3>Pyramide des âges : des fermiers déjà âgés, et qui vieillissent</h3>
+          <p class="sub">Chef·fes d'exploitation par âge et par sexe : 2016 (barres) et 2010 (contour).</p>
+          <div class="chart" id="pyramide"></div>
+          <p class="takeaway" id="pyramide-takeaway"></p>
+          <p class="source">Source : Eurostat, enquête sur la structure des exploitations (ef_m_farmang). Dernière année complète pour la Suisse : 2016.</p>
+        </div>
+        <div class="card" id="card-attractivite">
+          <h3>Perte d'attractivité du métier</h3>
+          <p class="sub">Les chiffres clés, et l'évolution des jeunes en formation agricole comparée aux autres filières.</p>
+          <div class="tiles" id="attractivite-tiles"></div>
+          <h4 class="mini">Entrées en apprentissage, évolution 2010 → <span id="appr-last">2025</span></h4>
+          <ol class="ranklist" id="attractivite-filieres"></ol>
+          <p class="takeaway" id="attractivite-takeaway"></p>
+          <p class="source">Sources : OFS, relevé des structures agricoles (emplois, reprise) ; Agroscope / OFAG (revenu du travail) ; OFS, salaires ; OFS, formation professionnelle initiale (px-x-1502020100_103).</p>
+        </div>
+      </div>
+
+      <div class="card argumentaire" id="card-argumentaire">
+        <div class="chapter-kicker">Notre argumentaire concret</div>
+        <ol class="args" id="args"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ACTE II ================================ -->
+  <section class="chapter" id="alerter">
+    <div class="wrap">
+      <header class="act-head">
+        <div class="chapter-kicker">Acte II · Alerter</div>
+        <h2>Menaces potentielles : l'urgence d'agir</h2>
+        <p class="intro">Parler démographie et surfaces ne suffit pas. Le climat et les conflits peuvent transformer cette
+          fragilité en pénurie. Et ce sont vos fils et vos filles qui vivront pleinement ces changements.</p>
+      </header>
+
+      <article class="card article" id="card-climat">
+        <div class="chapter-kicker">Réchauffement climatique en Suisse</div>
+        <h3>La Suisse se réchauffe environ deux fois plus vite que la moyenne mondiale</h3>
+        <div class="stripes" id="stripes" role="img" aria-label="Bandes de réchauffement de la Suisse depuis 1871"></div>
+        <p class="stripes-caption" id="stripes-caption"></p>
+        <div class="article-body" id="climat-article"></div>
+        <p class="source">Sources : MétéoSuisse (comparaison avec la moyenne mondiale) ; calcul sur les séries homogènes NBCN de MétéoSuisse (21 stations, écart à 1871–1900).</p>
+      </article>
+
+      <div class="card" id="card-cultures">
+        <h3>Planter d'autres légumes : demain, des tomates et des olives sur le Plateau ?</h3>
+        <p class="sub">Température moyenne de l'été (ou d'avril à septembre) à une station MétéoSuisse, comparée à la
+          plage de température idéale de chaque culture. Faites varier le réchauffement : nos cultures, et l'image de
+          la Suisse, changeront si nous n'agissons pas.</p>
+        <div class="controls" id="cultures-controls"></div>
+        <div class="cultures-layout">
+          <div class="chart" id="cultures"></div>
+          <aside class="map-side" id="cultures-side" aria-live="polite"></aside>
+        </div>
+        <p class="source">Sources : MétéoSuisse, séries homogènes NBCN ; FAO EcoCrop (plages optimales TOPMN–TOPMX) ;
+          scénarios climatiques CH2018 (étés de +2,5 à +4,5 °C vers 2060 sans protection du climat, par rapport à 1981–2010).</p>
+      </div>
+
+      <div class="card" id="card-miroir">
+        <h3>Effet miroir : le sud de l'Italie, avant et après la sécheresse</h3>
+        <p class="sub">La Sicile vue par satellite le 2 janvier 2023 et le 2 janvier 2024. Faites glisser la poignée.</p>
+        <div class="compare" id="compare">
+          <img src="img/sicile_2024.jpg" alt="Sicile le 2 janvier 2024 : terres brunes, desséchées" loading="lazy">
+          <div class="compare-top" id="compare-top"><img src="img/sicile_2023.jpg" alt="Sicile le 2 janvier 2023 : terres vertes" loading="lazy"></div>
+          <span class="compare-tag left">Avant · 2 janv. 2023</span><span class="compare-tag right">Après · 2 janv. 2024</span>
+          <input type="range" min="0" max="100" value="50" id="compare-range" aria-label="Avant / après">
+          <div class="compare-handle" id="compare-handle" aria-hidden="true"></div>
+        </div>
+        <p class="credit">Image : European Union, Copernicus Sentinel-2 imagery (Wikimedia Commons).</p>
+        <p class="takeaway">En 2024, la Sicile a connu sa pire sécheresse depuis près de vingt ans : réservoirs presque
+          vides, rationnement de l'eau (Copernicus). Ce que vit le sud de l'Europe aujourd'hui annonce ce qui peut nous
+          toucher demain.</p>
+        <h4 class="mini" style="margin-top:22px">Écarts de résilience entre pays du Sud : pire chute du rendement des céréales, 2005–2024</h4>
+        <p class="sub">Rendement d'une année comparé à la moyenne des cinq années précédentes. Entre parenthèses : part des terres agricoles irriguées.</p>
+        <ol class="ranklist" id="miroir-sud"></ol>
+        <p class="takeaway" id="miroir-takeaway"></p>
+        <p class="source">Source : Banque mondiale, indicateurs du développement (rendement des céréales AG.YLD.CREL.KG, terres irriguées AG.LND.IRIG.AG.ZS).
+          L'été 2026 n'est pas encore couvert : ces séries s'arrêtent en 2024.</p>
+      </div>
+
+      <div class="card" id="card-assiette">
+        <h3>Risques géopolitiques : et si les importations s'arrêtaient ?</h3>
+        <p class="sub">Calories disponibles par personne et par jour, réparties selon leur origine. Un carré = 1 % de
+          l'assiette actuelle. Réduisez les importations (conflit, fermeture des frontières, rupture des flux commerciaux).</p>
+        <div class="controls" id="assiette-controls"></div>
+        <div class="assiette-grid">
+          <figure class="photo" id="photo-abondance">
+            <img src="img/abondance.jpg" alt="Étal de marché rempli de fruits et légumes" loading="lazy">
+            <figcaption><strong>Avec nos importations</strong> : l'abondance.<span class="credit">Photo : Dietmar Rabich, CC BY-SA 4.0, Wikimedia Commons.</span></figcaption>
+          </figure>
+          <div class="assiette-layout">
+            <div class="waffle" id="waffle" role="img" aria-label="Assiette suisse : part produite en Suisse et part importée"></div>
+            <div class="assiette-side" id="assiette-side" aria-live="polite"></div>
+          </div>
+          <figure class="photo" id="photo-faim">
+            <img src="img/faim_hongerwinter.jpg" alt="Deux enfants dans une rue des Pays-Bas en 1944-1945, le garçon tient un bol vide" loading="lazy">
+            <figcaption><strong>Sans importations</strong> : la faim. Pays-Bas, hiver 1944–1945, quand le blocus a coupé l'approvisionnement.<span class="credit">Photo : Emmy Andriesse, domaine public, Wikimedia Commons.</span></figcaption>
+          </figure>
+        </div>
+        <div id="assiette-legend"></div>
+        <p class="takeaway" id="assiette-takeaway"></p>
+        <figure class="photo wide">
+          <img src="img/anbauschlacht_zurich_1942.jpg" alt="La place du Sechseläuten à Zurich plantée de pommes de terre en 1942" loading="lazy">
+          <figcaption><strong>C'est déjà arrivé chez nous.</strong> Pendant la Seconde Guerre mondiale, quand les
+            importations se sont raréfiées, le plan Wahlen a transformé les places publiques en champs : la
+            Sechseläutenplatz de Zurich plantée de pommes de terre, 1942.<span class="credit">Photo : Baugeschichtliches Archiv Zürich, domaine public, Wikimedia Commons.</span></figcaption>
+        </figure>
+        <p class="source">Sources : FAOSTAT, bilans alimentaires (calories disponibles) ; Agristat / OFAG (taux
+          d'auto-approvisionnement brut et net) ; seuil de 2 100 kcal : valeur de planification des normes humanitaires Sphere et du PAM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ACTE III ================================ -->
+  <section class="chapter" id="agir">
+    <div class="wrap">
+      <header class="act-head">
+        <div class="chapter-kicker">Acte III · Agir</div>
+        <h2>Solutions : innovation et rendement</h2>
+        <p class="intro">Le problème est posé, place aux solutions. Nous pouvons équiper les fermes pour accroître leurs
+          rendements. Sans nouvel outillage, ils stagnent, voire reculent.</p>
+      </header>
+
+      <div class="card" id="card-rendements">
+        <h3>Sans évolution de l'outillage, des rendements qui stagnent</h3>
+        <p class="sub">Rendement annuel, la Suisse comparée à ses voisins. Choisissez une culture et un pays de comparaison.</p>
+        <div class="controls" id="rendements-controls"></div>
+        <div class="chart" id="rendements"></div>
+        <p class="takeaway" id="rendements-takeaway"></p>
+        <p class="source">Source : FAOSTAT, production agricole.</p>
+      </div>
+
+      <div class="card" id="card-comparaison">
+        <h3>Analyse comparative : le retard technologique rend-il plus vulnérable ?</h3>
+        <p class="sub">Chaque point est un pays. Horizontalement, un indicateur de niveau technique (au choix) ;
+          verticalement, la pire chute du rendement des céréales entre 2005 et 2024.</p>
+        <div class="controls" id="comparaison-controls"></div>
+        <div class="chart" id="comparaison"></div>
+        <p class="takeaway" id="comparaison-takeaway"></p>
+        <p class="source">Source : Banque mondiale, indicateurs du développement (NV.AGR.EMPL.KD, AG.LND.IRIG.AG.ZS, AG.CON.FERT.ZS, AG.YLD.CREL.KG).</p>
+      </div>
+
+      <div class="card" id="card-techno">
+        <h3>Technologies agricoles : état de l'art</h3>
+        <p class="sub">Cinq familles de technologies, chacune reliée aux menaces vues dans les actes I et II. Survolez une
+          technologie pour suivre ses liens. Dans le simulateur, leur effet passe par le levier « investissement technologique ».</p>
+        <div class="chart" id="techno-carte"></div>
+
+        <article class="techno-fiche" id="techno-auto">
+          <div class="techno-texte">
+            <span class="tag">Attractivité · rendement</span>
+            <h4>Automatisation : la traite ne dicte plus l'horaire</h4>
+            <p>Avec un robot de traite, la vache vient se faire traire d'elle-même, jour et nuit. L'éleveur ne subit plus deux
+              astreintes fixes par jour : il surveille et intervient sur alerte. Une enquête bretonne sur 32 exploitations
+              mesure <strong>21 h d'astreinte en moins par semaine</strong> (7 h par travailleur). En Suisse, Lely annonce
+              à lui seul plus de 1 000 robots de traite installés.</p>
+            <p class="techno-limite">Limites : coût d'investissement élevé, nouvelles tâches de gestion des données ; le gain
+              de temps n'est pas automatique.</p>
+            <ul class="refs">
+              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1016/j.jrurstud.2015.08.004" target="_blank" rel="noopener">Hansen (2015), Robotic milking: farmer experiences and adoption rate in Jæren, Norway, <em>Journal of Rural Studies</em> 41</a></li>
+              <li><span class="ref-type inst">Institution</span> <a href="https://www.agrarforschungschweiz.ch/wp-content/uploads/pdf_archive/2013_06_f_1887.pdf" target="_blank" rel="noopener">Agroscope (2013), Qualité du lait de fromagerie avec robot de traite, <em>Recherche Agronomique Suisse</em></a></li>
+              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.reussir.fr/lait%2F/enquete-en-bretagne-des-marges-pour-reduire-son-temps-dastreinte" target="_blank" rel="noopener">Réussir Lait, Enquête en Bretagne : des marges pour réduire son temps d'astreinte</a></li>
+              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.pleinchamp.com/elevage/actualites/le-robot-contribue-t-il-a-la-qualite-de-vie-au-travail-des-eleveurs-laitiers" target="_blank" rel="noopener">Pleinchamp, Le robot contribue-t-il à la qualité de vie au travail des éleveurs laitiers ?</a></li>
+            </ul>
+          </div>
+          <div class="chart techno-schema" id="schema-auto"></div>
+        </article>
+
+        <article class="techno-fiche" id="techno-sante">
+          <div class="techno-texte">
+            <span class="tag">Résilience</span>
+            <h4>Détection précoce : la vache « parle » avant d'être malade</h4>
+            <p>Un collier mesure en continu la rumination et l'activité. Chez 403 vaches malades (cétose, métrite), ces
+              deux signaux baissent <strong>dès 5 jours avant le diagnostic</strong>, avec l'écart maximal 3 jours avant
+              pour la rumination. Ces jours gagnés permettent de traiter plus tôt, et moins lourdement.</p>
+            <p class="techno-limite">Limites : sur 129 capteurs vendus pour le bien-être des vaches laitières, seuls 18 ont
+              été validés de façon indépendante (Stygar et al., 2021).</p>
+            <ul class="refs">
+              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1017/S0022029917000176" target="_blank" rel="noopener">Steensels et al. (2017), Towards practical application of sensors for monitoring animal health, <em>Journal of Dairy Research</em> 84(2), p. 132–138</a></li>
+              <li><span class="ref-type sci">Article</span> <a href="https://ecommons.cornell.edu/entities/publication/c3807987-3330-4522-8683-3e4bc85329ae" target="_blank" rel="noopener">Stangaferro et al. (2016), Use of rumination and activity monitoring for the identification of dairy cows with health disorders, <em>Journal of Dairy Science</em> 99</a></li>
+              <li><span class="ref-type sci">Revue</span> <a href="https://doi.org/10.3389/fvets.2021.634338" target="_blank" rel="noopener">Stygar et al. (2021), A systematic review on commercially available and validated sensor technologies for welfare assessment of dairy cattle, <em>Frontiers in Veterinary Science</em> 8</a></li>
+            </ul>
+          </div>
+          <div class="chart techno-schema" id="schema-sante"></div>
+        </article>
+
+        <article class="techno-fiche" id="techno-precision">
+          <div class="techno-texte">
+            <span class="tag">Rendement · environnement</span>
+            <h4>Agriculture de précision : traiter la plante, pas le champ</h4>
+            <p>Caméras et algorithmes repèrent chaque adventice et ne pulvérisent que là où il le faut. Le pulvérisateur ARA
+              de l'entreprise vaudoise Ecorobotix, testé sur 40 ha de haricots, a réduit les matières actives de
+              <strong>70 %</strong> et la surface traitée de jusqu'à 85 %, avec une efficacité de désherbage comparable.
+              Selon une étude publiée en 2026 dans <em>PNAS</em>, le smart farming est déjà rentable sur 42 % des terres
+              cultivées du monde, surtout là où les règles environnementales sont strictes, comme en Suisse.</p>
+            <p class="techno-limite">Limites : le gain dépend de la densité de mauvaises herbes ; la rentabilité est plus
+              faible sur les petites parcelles.</p>
+            <ul class="refs">
+              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1073/pnas.1707462114" target="_blank" rel="noopener">Walter, Finger, Huber, Buchmann (2017), Smart farming is key to developing sustainable agriculture, <em>PNAS</em> 114(24) (ETH Zurich)</a></li>
+              <li><span class="ref-type sci">Revue</span> <a href="https://doi.org/10.1146/annurev-resource-100518-093929" target="_blank" rel="noopener">Finger, Swinton, El Benni, Walter (2019), Precision farming at the nexus of agricultural production and the environment, <em>Annual Review of Resource Economics</em> 11</a></li>
+              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1073/pnas.2530081123" target="_blank" rel="noopener">Roman et al. (2026), Modeling the global potential of smart farming innovations, <em>PNAS</em> 123(43)</a></li>
+              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/agroscope/en/home/themen/wirtschaft-technik/smart-farming/swiss-future-farm.html" target="_blank" rel="noopener">Agroscope, Swiss Future Farm (Tänikon) : ferme de démonstration du smart farming</a></li>
+              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.pleinchamp.com/actualite/ecorobotix-permet-de-reduire-de-70-l-apport-d-herbicides-sur-haricots" target="_blank" rel="noopener">Pleinchamp, Ecorobotix permet de réduire de 70 % l'apport d'herbicides sur haricots</a></li>
+            </ul>
+          </div>
+          <div class="chart techno-schema" id="schema-precision"></div>
+        </article>
+
+        <article class="techno-fiche" id="techno-eau">
+          <div class="techno-texte">
+            <span class="tag">Résilience</span>
+            <h4>Gestion de l'eau : chaque goutte au pied de la plante</h4>
+            <p>Le goutte-à-goutte, piloté par des sondes d'humidité du sol, apporte l'eau directement aux racines et limite
+              évaporation et ruissellement. Une méta-analyse mondiale montre qu'à apport égal, il <strong>augmente le
+              rendement</strong> par rapport à toutes les autres méthodes d'irrigation. En Suisse, les besoins
+              d'irrigation pourraient croître de 35 à 40 % d'ici 2050 sans mesures pour le climat.</p>
+            <p class="techno-limite">Limites : coût d'installation, et aucune méthode ne garantit à elle seule une bonne
+              efficacité : le pilotage compte autant que le matériel (FAO).</p>
+            <ul class="refs">
+              <li><span class="ref-type sci">Revue</span> <a href="https://doi.org/10.3390/w15091733" target="_blank" rel="noopener">Yang et al. (2023), Review on drip irrigation: impact on crop yield, quality, and water productivity in China, <em>Water</em> 15(9)</a></li>
+              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/agroscope/en/home/themen/umwelt-ressourcen/klima-lufthygiene/landwirtschaft-im-klimawandel/swissirrigationinfo.html" target="_blank" rel="noopener">Agroscope, How much water does Swiss agriculture need now and in the future? (SwissIrrigationInfo)</a></li>
+              <li><span class="ref-type inst">Institution</span> <a href="https://www.blw.admin.ch/dam/fr/sd-web/bFFrHxh6EErQ/Guide%20de%20l'irrigation_20241105.pdf" target="_blank" rel="noopener">OFAG (2024), Guide de l'irrigation</a></li>
+              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.bfh.ch/hafl/fr/actualites/news/2024/ouvrir-les-vannes-mais-durablement/" target="_blank" rel="noopener">BFH-HAFL (2024), Ouvrir les vannes, mais durablement</a></li>
+            </ul>
+          </div>
+          <div class="chart techno-schema" id="schema-eau"></div>
+        </article>
+
+        <article class="techno-fiche" id="techno-selection">
+          <div class="techno-texte">
+            <span class="tag">Adaptation au climat</span>
+            <h4>Sélection : des variétés prêtes plus vite</h4>
+            <p>Créer une variété adaptée à la chaleur prend du temps, car il faut enchaîner les générations de plantes. Le
+              <em>speed breeding</em> (éclairage LED prolongé en serre) permet jusqu'à <strong>6 générations par an</strong>
+              pour le blé, l'orge ou le pois, contre 2 à 3 en serre classique. Agroscope sélectionne déjà du soja tolérant
+              au froid et des blés robustes, et sa feuille de route 2035 fait des variétés résistantes à la sécheresse et à
+              la chaleur un pilier des grandes cultures.</p>
+            <p class="techno-limite">Limites : ces chiffres valent pour les variétés à cycle court ; la tolérance à la
+              sécheresse n'est pas encore évaluée dans les essais variétaux suisses.</p>
+            <ul class="refs">
+              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1038/s41477-017-0083-8" target="_blank" rel="noopener">Watson et al. (2018), Speed breeding is a powerful tool to accelerate crop research and breeding, <em>Nature Plants</em> 4</a></li>
+              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/dam/agroscope/fr/dokumente/aktuell/kurznews/2024/flyer-studie-klimaresilienter-ackerbau-2035.pdf.download.pdf/A5-Wickelfalz-Flyer-Klimaresilienter_Ackerbau-F-7_2_24-DD.pdf" target="_blank" rel="noopener">Agroscope (2024), Grandes cultures résilientes au climat à l'horizon 2035</a></li>
+              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/agroscope/en/home/themen/pflanzenbau/pflanzenzuechtung/ackerpflanzen/selection_soja.html" target="_blank" rel="noopener">Agroscope, Sélection du soja (tolérance au froid, depuis 1981)</a></li>
+              <li><span class="ref-type blog">Presse</span> <a href="https://www.swissinfo.ch/fre/sci-tech/sant%c3%a9-des-plantes_nous-avons-tout-int%c3%a9r%c3%aat-%c3%a0-en-savoir-plus-sur-le-bl%c3%a9-et-vite/45770360" target="_blank" rel="noopener">Swissinfo, Santé des plantes : « Nous avons tout intérêt à en savoir plus sur le blé, et vite »</a></li>
+            </ul>
+          </div>
+          <div class="chart techno-schema" id="schema-selection"></div>
+        </article>
+
+        <p class="takeaway">Aucune de ces technologies ne remplace les autres : l'automatisation répond surtout à la relève,
+          l'eau et la sélection au climat, la détection et la précision aux pertes. C'est leur combinaison qui fait la résilience.</p>
+        <p class="note">Pour la stratégie fédérale : <a href="https://www.blw.admin.ch/dam/fr/sd-web/iouTWN01Jjew/20240220_Digitalisierungsstrategie%20BLW_FR.pdf" target="_blank" rel="noopener">stratégie de numérisation de l'OFAG (2024)</a>
+          et <a href="https://agrarforschungschweiz.ch/en/2026/04/the-digital-transformation-of-the-swiss-agrifood-sector/" target="_blank" rel="noopener">Agrarforschung Schweiz (2026), The digital transformation of the Swiss agrifood sector</a>.</p>
+        <p class="source">Les schémas sont des illustrations construites à partir des chiffres publiés dans les sources citées
+          sous chaque technologie ; les courbes de la détection précoce sont schématiques.</p>
+      </div>
+
+      <div class="card" id="card-normes">
+        <h3>Assouplir les normes, garder les appellations ?</h3>
+        <p class="sub">Nos normes et nos contrôles qualité font de nos produits des produits d'excellence. Les assouplir
+          de façon ciblée, sans toucher aux appellations, permettrait d'améliorer les rendements.</p>
+        <div class="tiles" id="normes-tiles"></div>
+        <p class="takeaway" id="normes-takeaway"></p>
+        <p class="note">Type de mesure possible : réduire certaines exigences de surface par animal ou d'extensivité
+          (prestations écologiques requises, programmes Extenso). Les chiffres précis sont à établir avec l'OFAG.
+          Le curseur « Normes : qualité ↔ volume » du simulateur permet d'en tester l'effet.</p>
+        <p class="source">Source : FAOSTAT, rendements moyens 2015–2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ ACTE IV ================================ -->
+  <section class="chapter" id="decider">
+    <div class="wrap">
+      <header class="act-head">
+        <div class="chapter-kicker">Acte IV · Décider</div>
+        <h2>Projection : scénarios futurs et prise de décision</h2>
+        <p class="intro">Testez différents scénarios, à partir des tendances actuelles et des leviers d'investissement.
+          Aucun n'impose une refonte du système : l'équilibre entre production et qualité est un choix politique, et
+          c'est vous qui le réglez.</p>
+      </header>
+
+      <div class="card" id="card-sim">
+        <div class="controls presets" id="sim-presets"></div>
+        <div class="sim-layout">
+          <div class="sim-controls" id="sim-controls"></div>
+          <div>
+            <div class="sim-result" id="sim-result"></div>
+            <div class="chart" id="sim-chart"></div>
+            <div class="assumptions" id="sim-assumptions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card question" id="card-question">
+        <div class="chapter-kicker">Question de fermeture</div>
+        <h3>Investir dans l'autosuffisance implique-t-il un compromis sur les valeurs et l'image de la Suisse ?</h3>
+        <div class="grid-2 tight">
+          <div>
+            <h4 class="mini">Le volume</h4>
+            <p>Plus de rendement, moins de terres perdues, moins de dépendance : chaque point d'auto-approvisionnement
+              gagné est une assurance en cas de crise.</p>
+          </div>
+          <div>
+            <h4 class="mini">La qualité</h4>
+            <p>Bien-être animal, sols et eaux protégés, produits d'appellation : c'est aussi ce qui fait la valeur et
+              l'image de l'agriculture suisse.</p>
+          </div>
+        </div>
+        <p class="takeaway">Nous l'avons vu : avec le climat, les produits que nous cultiverons changeront, et avec eux
+          l'image de la Suisse (voir <a href="#card-cultures">les cultures de demain</a>). La question n'est pas de savoir
+          si cette image changera, mais si nous choisissons ce changement ou si nous le subissons.</p>
+      </div>
+
+      <div class="card appel" id="card-appel">
+        <div class="chapter-kicker">Appel à l'action</div>
+        <h3>Inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique</h3>
+        <div class="pillars">
+          <article class="pillar"><span class="num">1</span><h4>Revaloriser les métiers de l'agriculture</h4>
+            <p>Remettre la profession au centre des priorités nationales et redonner de l'attractivité au secteur.</p>
+            <p class="proof">Preuves : <a href="#card-attractivite">attractivité</a> · <a href="#card-pyramide">âge</a></p></article>
+          <article class="pillar"><span class="num">2</span><h4>Assurer la relève et le soutien</h4>
+            <p>Créer les aides structurelles et financières pour accompagner la transition générationnelle et moderniser les exploitations.</p>
+            <p class="proof">Preuves : <a href="#card-pyramide">pyramide</a> · <a href="#card-sim">simulateur</a></p></article>
+          <article class="pillar"><span class="num">3</span><h4>Anticiper les menaces</h4>
+            <p>Préparer le pays à des scénarios concrets : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.</p>
+            <p class="proof">Preuves : <a href="#card-climat">climat</a> · <a href="#card-miroir">Sud</a> · <a href="#card-assiette">importations</a></p></article>
+          <article class="pillar"><span class="num">4</span><h4>Miser sur l'innovation pragmatique</h4>
+            <p>S'inspirer des avancées technologiques agricoles pour accroître la résilience et le rendement sans compromettre l'identité du pays.</p>
+            <p class="proof">Preuves : <a href="#card-rendements">rendements</a> · <a href="#card-techno">technologies</a> · <a href="#card-normes">normes</a></p></article>
+        </div>
+        <p class="cta">Objectif : sécuriser l'approvisionnement du pays à moyen terme.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Projet de visualisation d'information, MSE 2026/27</strong> : Alan Sottile, Ilan Springenfeld, Nathan Wulliamoz.
+        Public : parlementaires fédéraux (primaire) et membres de l'OFAG (secondaire).</p>
+      <p>Sources de données :</p>
+      <ul>
+        <li>Office fédéral de la statistique (OFS) : relevé des structures agricoles, comptes économiques de l'agriculture, statistique de la superficie, population et scénarios démographiques, salaires, formation professionnelle initiale.</li>
+        <li>Office fédéral de l'agriculture (OFAG) / Agristat / Agroscope : Rapport agricole 2025 (revenus, auto-approvisionnement).</li>
+        <li>FAOSTAT : bilans alimentaires, production. FAO EcoCrop : exigences climatiques des cultures. Eurostat : structure des exploitations. Banque mondiale : indicateurs du développement.</li>
+        <li>MétéoSuisse : séries climatiques homogènes NBCN ; scénarios climatiques CH2018.</li>
+        <li>Images : Wikimedia Commons (auteurs et licences sous chaque image, détail dans <code>img/CREDITS.md</code>).</li>
+      </ul>
+      <p>Chaque graphique propose un tableau « Voir les données ». Les modèles (assiette, simulateur) sont illustratifs : ce ne sont pas des prévisions.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

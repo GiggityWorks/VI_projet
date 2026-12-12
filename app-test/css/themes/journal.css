@@ -1,0 +1,110 @@
+/* VOICE   travail : un long format de quotidien (pages « Hintergrund » de la NZZ, Le Temps)
+   IDEA    la page imprimée : colonnes, filets, titres à empattements, graphiques de la rédaction
+   PICTURE les graphiques eux-mêmes, en pleine largeur de colonne, sans cadre
+   COLOUR  blanc pur, encre noire, un bleu qui mène les données, un rouge pour ce qui alerte
+   TYPE    Source Serif 4 (titres et texte) + Source Sans 3 (graphiques, légendes, commandes)
+   LAYOUT  une colonne de lecture de 680 px, graphiques en 1080 px, filets fins entre les blocs */
+:root {
+  --font-body: "Source Serif 4 Variable", Georgia, serif;
+  --font-head: "Source Serif 4 Variable", Georgia, serif;
+  --font-ui: "Source Sans 3 Variable", "Helvetica Neue", Arial, sans-serif;
+  --head-weight: 650;
+  --page: #ffffff; --surface: #ffffff; --ink: #121212; --ink-2: #3c3c3c; --muted: #6e6e6e;
+  --grid: #e7e7e7; --axis: #b9b9b9; --border: #d6d6d6;
+  --s1: #1f5b99; --s2: #d1432c; --s3: #2f8f6b; --s4: #d9a21b; --s5: #8a5bb5;
+  --neutral: #a9a9a9; --neutral-2: #d4d4d4; --wash: #f2f2f2; --accent-bg: transparent;
+  --accent: #121212; --on-accent: #fff; --bad: #c62828;
+}
+body { font-size: 17px; line-height: 1.6; }
+a { color: var(--s1); text-underline-offset: 2px; }
+
+/* bandeau de navigation : une ligne de titre de journal */
+.topnav { background: #fff; border-bottom: 1px solid var(--ink); font-family: var(--font-ui); backdrop-filter: none; }
+.topnav .brand { font-family: var(--font-head); font-size: 19px; font-weight: 700; }
+.topnav a { border-radius: 0; color: var(--ink-2); }
+.topnav a:hover, .topnav a.active { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.progress { background: var(--s2); height: 2px; }
+
+/* accroche */
+header.hero { padding-top: 56px; }
+.hero .chapter-kicker { color: var(--s2); }
+.hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; max-width: 17ch; font-weight: 650; }
+.hero p.lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 640px; }
+.kpis { gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--border); margin-top: 36px; }
+.kpi { background: none; border: 0; border-radius: 0; padding: 14px 16px 16px; }
+.kpi + .kpi { border-left: 1px solid var(--border); }
+.kpi .label { font-family: var(--font-ui); font-weight: 600; color: var(--ink); }
+.kpi .value { font-size: 38px; font-weight: 600; letter-spacing: -0.01em; }
+.kpi .delta { font-family: var(--font-ui); color: var(--ink-2); }
+.kpis.compact .kpi .value { font-size: 28px; }
+.storymap { gap: 0; margin-top: 28px; }
+.storymap a { background: none; border: 0; border-radius: 0; border-top: 3px solid var(--ink); padding: 10px 16px 10px 0; font-family: var(--font-ui); }
+.storymap li + li a { padding-left: 16px; }
+.storymap a:hover { border-color: var(--s2); }
+.storymap .num { color: var(--s2); letter-spacing: 0; }
+.storymap strong { font-family: var(--font-head); font-size: 20px; }
+
+/* chapitres */
+section.chapter { border-top: 0; padding-top: 72px; }
+.chapter-kicker { font-family: var(--font-ui); font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--s2); }
+.chapter h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.015em; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.act-head p.intro { font-size: 20px; color: var(--ink); max-width: 680px; }
+.subhead { font-size: 30px; border-top: 1px solid var(--ink); padding-top: 14px; }
+
+/* blocs : plus de cartes, des filets */
+.card { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--border); padding: 22px 0 0; margin: 44px 0; }
+.card h3 { font-family: var(--font-ui); font-size: 21px; font-weight: 700; letter-spacing: -0.005em; }
+.card .sub { font-family: var(--font-ui); font-size: 15px; }
+.card .takeaway { background: none; border-left: 3px solid var(--ink); border-radius: 0; padding: 2px 0 2px 18px; font-size: 19px; line-height: 1.5; font-style: italic; max-width: 760px; }
+.card .note { border-left-width: 1px; }
+.card .source, .credit, .stripes-caption { font-family: var(--font-ui); }
+.grid-2 { gap: 40px; }
+.grid-2 > .card { margin: 0; }
+h4.mini { font-family: var(--font-ui); color: var(--ink); }
+.tiles .kpi { border-top: 1px solid var(--border); }
+.tiles { gap: 0 24px; }
+.tiles .kpi + .kpi { border-left: 0; }
+.tiles .kpi { padding: 12px 0; }
+
+/* commandes : sobres, carrées */
+.controls, .seg button, select, .play, .reset, .theme-toggle { font-family: var(--font-ui); }
+.seg { border-radius: 0; border-color: var(--ink); }
+.seg button { border-radius: 0; }
+.seg button + button { border-left-color: var(--ink); }
+select, .reset, .play { border-radius: 0; border-color: var(--ink); }
+
+/* listes, encadrés */
+.ranklist { font-family: var(--font-ui); }
+.ranklist li { border-radius: 0; border-bottom: 1px solid var(--grid); }
+.ranklist li.hl { background: none; box-shadow: inset 3px 0 0 var(--s1); }
+.card.argumentaire, .card.question, .card.appel { border-width: 0; border-top: 3px solid var(--ink); }
+.args { font-size: 18px; }
+.techno-grid, .pillars { gap: 0 28px; }
+.techno, .pillar { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--ink); padding: 12px 0 4px; }
+.techno h4, .pillar h4 { font-size: 19px; }
+.techno p, .pillar p { font-size: 16px; }
+.techno .tag { background: none; padding: 0; font-family: var(--font-ui); color: var(--s1); }
+.pillar .num { border-radius: 0; background: none; color: var(--s2); font-family: var(--font-head); font-size: 30px; width: auto; height: auto; }
+.step { border-radius: 0; border: 0; border-left: 2px solid var(--ink); background: #fff; font-size: 17px; }
+.article-body { color: var(--ink); font-size: 18px; }
+.article-body .lede::first-letter { float: left; font-size: 64px; line-height: 0.85; padding: 6px 8px 0 0; font-weight: 700; }
+.card.article h3 { font-family: var(--font-head); font-size: 34px; font-weight: 650; }
+.photo img, .compare { border-radius: 0; }
+.waffle { border-radius: 0; background: none; border: 0; padding: 0; }
+.waffle i { border-radius: 1px; }
+.tooltip { border-radius: 0; font-family: var(--font-ui); }
+details.data-table, details.method { font-family: var(--font-ui); }
+footer { border-top: 1px solid var(--ink); font-family: var(--font-ui); }
+
+/* accroche en deux colonnes : le titre à gauche, « en chiffres » à droite */
+@media (min-width: 900px) {
+  header.hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .hero > .chapter-kicker, .hero > h1, .hero > p.lead { grid-column: 1; }
+  .hero > .kpis { grid-column: 2; grid-row: 1 / span 3; grid-template-columns: 1fr; margin-top: 4px; border-bottom: 0; }
+  .hero > .kpis .kpi + .kpi { border-left: 0; border-top: 1px solid var(--border); }
+  .hero > .kpis .kpi { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; padding: 12px 0; }
+  .hero > .kpis .kpi .label { grid-column: 1 / -1; }
+  .hero > .kpis .kpi .value { font-size: 36px; }
+  .hero > .storymap { grid-column: 1 / -1; }
+}
+.seg.wrap-seg button, .seg.wrap-seg button + button { border-color: var(--ink); border-radius: 0; }
