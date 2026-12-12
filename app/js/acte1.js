@@ -178,20 +178,18 @@ export function pyramide(p) {
   dataTable(document.getElementById("card-pyramide"), ["Âge", "2010", "2016"], C.map((c, i) => [c, fmtInt(n(2010, i)), fmtInt(n(2016, i))]));
 }
 
-/* ---------------- 4b. un métier toujours pas attractif : chiffres clés + entrées en apprentissage par métier ---------------- */
-export function attractivite(s, rev, rp, ap) {
+/* ---------------- 4b. un métier toujours pas attractif : emplois, revenu + entrées en apprentissage par métier ---------------- */
+export function attractivite(s, rev, ap) {
   const i75 = s.annees.indexOf(1975), iL = s.annees.length - 1;
   const e75 = s.emplois[i75], eL = s.emplois[iL];
   const T = rev.regions["Toutes les régions"].travail_par_uta, M = rev.regions["Région de montagne"].travail_par_uta;
   const yR = Math.max(...Object.keys(T).map(Number).filter((k) => rev.salaire_median_annuel[k]));
   const med = rev.salaire_median_annuel[yR];
-  const r16 = rp.cantons.Suisse[2016], totR = r16.vraisemblable + r16.incertaine + r16.pas_vraisemblable;
   const ya = ap.annees, B = 2010, iB = ya.indexOf(B), L = ya.length - 1;
   const ag = ap.domaines[ap.agriculture], tot = ap.domaines[ap.total];
   const tiles = [
     ["Emplois agricoles", fmtInt(eL), `en ${s.annees[iL]}, ${fmtSigned(pct(e75, eL))} % depuis 1975 (${fmtInt(e75)})`],
     ["Revenu du travail agricole", fmtPct((100 * T[yR]) / med), `du salaire médian suisse en ${yR} ; ${fmtPct((100 * M[yR]) / med)} en montagne`],
-    ["Reprise familiale improbable", `1 sur ${Math.round(totR / r16.pas_vraisemblable)}`, `exploitations dont le ou la cheffe a plus de 50 ans (2016, ${fmtPct((100 * r16.pas_vraisemblable) / totR)})`],
   ];
   const box = document.getElementById("attractivite-tiles");
   for (const [l, v, d] of tiles) box.append(el("div", { class: "kpi" }, [el("div", { class: "label", text: l }), el("div", { class: "value", text: v }), el("div", { class: "delta", text: d })]));

@@ -52,7 +52,7 @@ async function safe(name, fn) {
   }
 }
 
-const NOMS = ["structure_suisse", "taa", "sol", "reprise", "revenus", "simulateur", "pyramide", "apprentissage", "climat", "rendements", "assiette"];
+const NOMS = ["structure_suisse", "taa", "sol", "revenus", "simulateur", "pyramide", "apprentissage", "climat", "rendements", "assiette"];
 const D = {};
 (await Promise.all(NOMS.map(loadJSON))).forEach((d, i) => { D[NOMS[i]] = d; });
 
@@ -62,7 +62,7 @@ await safe("ciseaux", () => ciseaux(D.structure_suisse));
 await safe("sol", () => sol(D.sol));
 await safe("taa", () => taa(D.taa));
 await safe("pyramide", () => pyramide(D.pyramide));
-await safe("attractivite", () => attractivite(D.structure_suisse, D.revenus, D.reprise, D.apprentissage));
+await safe("attractivite", () => attractivite(D.structure_suisse, D.revenus, D.apprentissage));
 // acte II · alerter
 await safe("climat", () => climat(D.climat));
 await safe("cultures", () => cultures(D.climat));

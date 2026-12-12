@@ -20,7 +20,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | Pression foncière | [graphique] | Sankey du sol (années 1985 et 2018 en tête de colonne) + 9,5 ha perdus par jour ; l'habitat prend aux terres agricoles et aux forêts |
 | Dépendance à l'importation | [graphique] | Taux par produit + évolution du produit choisi (liste ou clic sur une barre), taux global en gris dessous |
 | Pyramide des âges | [graphique?] | Histogramme par classe d'âge, hommes et femmes ensemble, 2016 (contour 2010) |
-| Perte d'attractivité, jeunes vs autres filières | [chiffres] | « Un métier toujours pas attractif » : 3 chiffres (emplois, revenu, reprise) + barres des entrées en apprentissage par métier |
+| Perte d'attractivité, jeunes vs autres filières | [chiffres] | « Un métier toujours pas attractif » : 2 chiffres (emplois, revenu) + barres des entrées en apprentissage par métier |
 | Argumentaire concret (4 points) | texte | Conclusion courte en deux phrases, sans chiffres |
 | **II. Menaces potentielles : l'urgence d'agir** | surtout des images | Un seul vrai graphique (les importations), le reste en article, chiffres et images |
 | Réchauffement climatique | [article] | Article court + bandes de réchauffement avec échelle (écart à 1871–1900) ; comparaison au monde citée de MétéoSuisse |
@@ -41,8 +41,7 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 ## Ce que disent les données (montré tel quel, à assumer à l'oral)
 
 1. **Apprentis** : +13 % d'entrants en agriculture depuis 2010, contre +2 % toutes filières. L'argument « métier pas
-   attrayant » reste, porté par les emplois (−57 % depuis 1975), le revenu (70 % du salaire médian) et la reprise
-   familiale (1 sur 5 improbable).
+   attrayant » reste, porté par les emplois (−57 % depuis 1975) et le revenu (70 % du salaire médian).
 2. **Âge** : 37,8 % de chef·fes de 55 ans et plus en 2016 (33,4 % en 2010), un niveau proche de nos voisins.
 3. **Italie** : en 2024, le rendement baisse pour 5 cultures sur 6, mais de −7 % au plus sur toute l'Italie (la Sicile
    seule n'est pas dans FAOSTAT) ; le raisin monte de +14 %.

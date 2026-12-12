@@ -22,6 +22,7 @@
 - Pyramide des âges : fusionner hommes et femmes (la distinction n'apporte rien) et faire un histogramme classique.
 - Enlever la phrase : « Peu de 65 ans et plus en Suisse : les paiements directs ne sont plus versés aux exploitant·es qui ont atteint l'âge de référence AVS, ce qui pousse à remettre la ferme. »
 - Partie droite : changer le titre en « Un métier toujours pas attractif » et comparer les entrées en apprentissage à celles des autres métiers.
+- Supprimer le chiffre « Reprise familiale improbable ».
 
 ### Notre argumentaire concret
 Remplacer les quatre points (population +40 % / production +2,6 %, terres prises par l'habitat, âge des fermiers, métier peu attrayant) par une conclusion courte de deux phrases, sans trop de chiffres.
