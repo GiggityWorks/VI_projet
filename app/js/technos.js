@@ -22,15 +22,15 @@ const draw = (id, render) => {
 const MENACES = [
   { id: "releve", l: ["Manque de relève,", "travail pénible"], acte: "Acte I", href: "#card-pyramide" },
   { id: "chaleur", l: ["Chaleur", "et sécheresse"], acte: "Acte II", href: "#card-climat" },
-  { id: "pertes", l: ["Maladies et", "pertes de récolte"], acte: "Actes II–III", href: "#card-comparaison" },
+  { id: "pertes", l: ["Maladies et", "pertes de récolte"], acte: "Acte II", href: "#card-miroir" },
   { id: "import", l: ["Dépendance", "aux importations"], acte: "Acte II", href: "#card-assiette" },
 ];
 const TECHNOS = [
-  { id: "auto", l: ["Automatisation"], fiche: "techno-auto", m: ["releve"], e: ["attract", "rendement"] },
-  { id: "sante", l: ["Détection précoce", "des maladies"], fiche: "techno-sante", m: ["pertes"], e: ["resil", "rendement"] },
-  { id: "precision", l: ["Agriculture", "de précision"], fiche: "techno-precision", m: ["pertes", "import"], e: ["rendement", "intrants"] },
-  { id: "eau", l: ["Gestion de l'eau"], fiche: "techno-eau", m: ["chaleur"], e: ["resil", "rendement"] },
-  { id: "selection", l: ["Sélection", "variétale"], fiche: "techno-selection", m: ["chaleur", "pertes", "import"], e: ["resil", "rendement"] },
+  { id: "auto", l: ["Automatisation"], chiffre: "−21 h d'astreinte / sem.", fiche: "techno-auto", m: ["releve"], e: ["attract", "rendement"] },
+  { id: "sante", l: ["Détection précoce"], chiffre: "alerte 5 jours avant", fiche: "techno-sante", m: ["pertes"], e: ["resil", "rendement"] },
+  { id: "precision", l: ["Agriculture de précision"], chiffre: "−70 % d'herbicides", fiche: "techno-precision", m: ["pertes", "import"], e: ["rendement", "intrants"] },
+  { id: "eau", l: ["Goutte-à-goutte"], chiffre: "+ rendement, même eau", fiche: "techno-eau", m: ["chaleur"], e: ["resil", "rendement"] },
+  { id: "selection", l: ["Sélection rapide"], chiffre: "6 générations / an", fiche: "techno-selection", m: ["chaleur", "pertes", "import"], e: ["resil", "rendement"] },
 ];
 const EFFETS = [
   { id: "rendement", l: ["Rendement"] },
@@ -42,8 +42,9 @@ const EFFETS = [
 function carte() {
   draw("techno-carte", (holder, W) => {
     const narrow = W < 640;
-    const H = narrow ? 430 : 350, top = 28;
+    const H = narrow ? 470 : 400, top = 28;
     const bw = narrow ? (W - 12) / 3 - 4 : Math.min(190, W / 4.6), bh = narrow ? 50 : 46;
+    const btw = narrow ? bw : Math.min(240, W / 3.6), bth = narrow ? 64 : 58; // boîtes des technologies
     const xs = [bw / 2 + 2, W / 2, W - bw / 2 - 2];
     const col = (arr, i) => arr.map((d, k) => ({ ...d, x: xs[i], y: top + (k + 0.5) * ((H - top) / arr.length) }));
     const M = col(MENACES, 0), T = col(TECHNOS, 1), E = col(EFFETS, 2);
@@ -59,24 +60,27 @@ function carte() {
       for (const m of t.m) links.push({ t: t.id, a: byId[m], b: t, kind: "m" });
       for (const e of t.e) links.push({ t: t.id, a: t, b: byId[e], kind: "e" });
     }
+    const half = (d) => (T.includes(d) ? btw : bw) / 2;
     const path = (l) => {
-      const x0 = l.a.x + bw / 2, x1 = l.b.x - bw / 2, mx = (x0 + x1) / 2;
+      const x0 = l.a.x + half(l.a), x1 = l.b.x - half(l.b), mx = (x0 + x1) / 2;
       return `M${x0},${l.a.y} C${mx},${l.a.y} ${mx},${l.b.y} ${x1},${l.b.y}`;
     };
     const lk = svg.append("g").selectAll("path").data(links).join("path").attr("d", path)
       .style("fill", "none").style("stroke", (l) => (l.kind === "m" ? "var(--s2)" : "var(--s3)"))
       .style("stroke-width", 2).style("stroke-opacity", 0.35);
 
-    const box = (data, cls, fill, stroke) => {
+    const box = (data, cls, fill, stroke, w = bw, h = bh) => {
       const g = svg.append("g").selectAll("g").data(data).join("g").attr("class", cls).attr("transform", (d) => `translate(${d.x},${d.y})`);
-      g.append("rect").attr("x", -bw / 2).attr("y", -bh / 2).attr("width", bw).attr("height", bh).attr("rx", 8)
+      g.append("rect").attr("x", -w / 2).attr("y", -h / 2).attr("width", w).attr("height", h).attr("rx", 8)
         .style("fill", fill).style("stroke", stroke).style("stroke-width", 1.5);
-      g.append("text").attr("x", 0).attr("y", 0).attr("text-anchor", "middle").attr("class", "label-ink")
+      g.append("text").attr("x", 0).attr("y", (d) => (d.chiffre ? -9 : 0)).attr("text-anchor", "middle").attr("class", "label-ink")
         .style("font-size", `${fs}px`).each(function (d) { lines(d3.select(this), d.l, fs + 2); });
+      g.filter((d) => d.chiffre).append("text").attr("x", 0).attr("y", 13).attr("text-anchor", "middle").attr("class", "label-ink")
+        .style("font-size", `${narrow ? fs - 1 : fs + 3}px`).style("font-weight", 800).style("fill", "var(--accent)").text((d) => d.chiffre);
       return g;
     };
     const gm = box(M, "n-m", "var(--surface)", "var(--s2)");
-    const gt = box(T, "n-t", "var(--accent-bg)", "var(--accent)");
+    const gt = box(T, "n-t", "var(--accent-bg)", "var(--accent)", btw, bth);
     const ge = box(E, "n-e", "var(--surface)", "var(--s3)");
     gm.append("title").text((d) => `${d.l.join(" ")} : voir ${d.acte}`);
     gt.append("title").text((d) => `${d.l.join(" ")} : voir la fiche`);
