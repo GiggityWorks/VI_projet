@@ -1,9 +1,8 @@
-/* Acte II · Alerter (menaces potentielles) : réchauffement (article), cultures de demain, effet miroir (Sud), assiette sans importations. */
+/* Acte II · Alerter (menaces potentielles) : réchauffement (article), cultures de demain, effet miroir (Italie), assiette sans importations. */
 /* global d3 */
-import { el, fmtInt, fmt1, fmtPct, fmtSigned, showTip, hideTip, legend, dataTable, responsive, segmented, divergingScale } from "./lib.js";
+import { el, fmtInt, fmt1, fmtPct, fmtSigned, showTip, hideTip, legend, rampLegend, dataTable, responsive, divergingScale } from "./lib.js";
 
 const pct = (a, b) => (100 * (b - a)) / a;
-export const COULEUR_PAYS = { Suisse: "var(--s1)", Italie: "var(--s2)", Allemagne: "var(--s3)", France: "var(--s4)", Autriche: "var(--s5)" };
 
 /* ---------------- 1. réchauffement : un article, illustré par les bandes de réchauffement ---------------- */
 export function climat(c) {
@@ -18,13 +17,14 @@ export function climat(c) {
     d.addEventListener("pointerleave", hideTip);
     stripes.append(d);
   }
-  document.getElementById("stripes-caption").textContent = `Une bande par année, de ${ys[0]} à ${ys.at(-1)} : du bleu (plus froid) au rouge (plus chaud).`;
+  rampLegend(document.getElementById("stripes-legend"), { colors: [color(3), color(0), color(-3)], left: "−3 °C", right: "+3 °C" });
+  document.getElementById("stripes-caption").textContent =
+    `Une bande par année, de ${ys[0]} à ${ys.at(-1)}. La couleur donne l'écart de température de la Suisse à la moyenne de 1871–1900, avant le gros du réchauffement : bleu = plus froid, rouge = plus chaud.`;
   const recent = d3.mean(ys.filter((y) => y >= 2015), (y) => an[y]);
   const record = ys.reduce((a, b) => (an[b] > an[a] ? b : a));
   document.getElementById("climat-article").append(
-    el("p", { class: "lede", text: `+${fmt1(recent)} °C : c'est l'écart moyen entre les années 2015–${ys.at(-1)} et la fin du XIXe siècle (1871–1900), mesuré sur les 21 stations de MétéoSuisse qui relèvent la température depuis cette époque.` }),
-    el("p", { text: "Selon MétéoSuisse, la Suisse se réchauffe environ deux fois plus vite que la moyenne mondiale. Comme toutes les terres émergées, elle se réchauffe plus que les océans, qui pèsent dans la moyenne du globe." }),
-    el("p", { text: `L'année la plus chaude de la série est ${record} (${fmtSigned(an[record], 1)} °C). Les étés chauds et secs, comme 2003, 2018 ou 2022, deviennent la norme : pour l'agriculture, c'est moins d'eau, plus de stress pour les cultures et le bétail, et des récoltes plus irrégulières.` }),
+    el("p", { class: "lede", text: `+${fmt1(recent)} °C en Suisse sur 2015–${ys.at(-1)} par rapport à 1871–1900. Sur la même période, la moyenne mondiale a monté environ deux fois moins (MétéoSuisse) : les terres se réchauffent plus vite que les océans.` }),
+    el("p", { text: `Année record : ${record} (${fmtSigned(an[record], 1)} °C). Pour l'agriculture : moins d'eau, plus de stress pour les cultures et le bétail, des récoltes plus irrégulières.` }),
   );
   dataTable(document.getElementById("card-climat"), ["Année", `Écart à ${c.reference} (°C)`], ys.slice().reverse().map((y) => [y, fmtSigned(an[y], 2)]));
 }
@@ -35,23 +35,15 @@ export function cultures(c) {
   const side = document.getElementById("cultures-side");
   const ctl = document.getElementById("cultures-controls");
   const REF = "1981-2010", NOW = "2015-2025";
-  // été par défaut : les valeurs CH2018 citées (+2,5 à +4,5 °C) sont estivales
+  // été (juin–août) : les valeurs CH2018 citées (+2,5 à +4,5 °C) sont estivales
   const state = { station: "Berne", saison: "jun_aou", delta: 2.5 };
   const sel = el("select", { "aria-label": "Station" }, Object.keys(c.saisons).map((s) => el("option", { value: s, text: s })));
   sel.addEventListener("change", () => { state.station = sel.value; update(); });
   ctl.append(el("label", {}, [document.createTextNode("Station"), sel]));
-  segmented(ctl, [["jun_aou", "Été (juin–août)"], ["avr_sep", "Avril–septembre"]], state.saison, (v) => { state.saison = v; update(); });
   const out = el("span", { class: "yearbadge", style: "min-width:4.6em" });
   const slider = el("input", { type: "range", min: 0, max: 5, step: 0.1, value: state.delta, "aria-label": `Réchauffement par rapport à ${REF}` });
   slider.addEventListener("input", () => { state.delta = +slider.value; update(); });
-  ctl.append(el("label", {}, [document.createTextNode(`Réchauffement vs ${REF.replace("-", "–")}`), slider, out]));
-  const quick = el("span", { class: "seg" });
-  for (const [v, l] of [[null, "Aujourd'hui"], [2.5, "+2,5 °C"], [4.5, "+4,5 °C"]]) {
-    quick.append(el("button", { type: "button", text: l, onclick: () => {
-      state.delta = v ?? +(T(NOW) - T(REF)).toFixed(1); slider.value = state.delta; update();
-    } }));
-  }
-  ctl.append(quick);
+  ctl.append(el("label", {}, [document.createTextNode(`Réchauffement de l'été par rapport à ${REF.replace("-", "–")}`), slider, out]));
 
   const T = (periode, st = state.station) => c.saisons[st][state.saison][periode];
   const bilan = (liste, sg, pl, vSg, vPl) => (liste.length === 0
@@ -63,8 +55,7 @@ export function cultures(c) {
   const LIB = { froid: "trop frais", ok: "optimal", chaud: "trop chaud" };
   const groups = [["Cultivées en Suisse aujourd'hui", c.cultures.filter((x) => x.suisse)], ["Cultures du Sud", c.cultures.filter((x) => !x.suisse)]]
     .map(([t, l]) => [t, l.slice().sort((a, b) => a.opt[0] + a.opt[1] - b.opt[0] - b.opt[1])]);
-  legend(node.parentElement, [{ label: "Trop frais", color: COL.froid }, { label: "Plage optimale", color: COL.ok }, { label: "Trop chaud", color: COL.chaud },
-    { label: "Plage tolérée", color: "var(--neutral)", type: "line" }]);
+  legend(node.parentElement, [{ label: "Trop frais", color: COL.froid }, { label: "Plage optimale", color: COL.ok }, { label: "Trop chaud", color: COL.chaud }]);
 
   const holder = el("div");
   node.append(holder);
@@ -72,7 +63,7 @@ export function cultures(c) {
     holder.replaceChildren();
     const tNow = T(NOW), tFut = T(REF) + state.delta;
     const narrow = W < 520;
-    const rowH = 22, gap = 30, m = { top: 30, right: narrow ? 10 : 90, bottom: 26, left: narrow ? 118 : 160 };
+    const rowH = 22, gap = 30, m = { top: 46, right: narrow ? 10 : 90, bottom: 26, left: narrow ? 118 : 160 };
     const n = groups.reduce((s, [, l]) => s + l.length, 0);
     const H = m.top + m.bottom + n * rowH + groups.length * gap, w = W - m.left - m.right;
     const x = d3.scaleLinear().domain([5, 36]).range([0, w]).clamp(true);
@@ -89,22 +80,25 @@ export function cultures(c) {
       g.append("text").attr("x", -m.left).attr("y", yy - 9).attr("class", "label-ink").style("font-size", "13px").text(titre);
       for (const cr of liste) {
         const s = statut(cr, tFut), cy = yy + rowH / 2;
-        g.append("line").attr("x1", x(cr.abs[0])).attr("x2", x(cr.abs[1])).attr("y1", cy).attr("y2", cy).style("stroke", "var(--neutral)").style("stroke-width", 1.5);
         g.append("rect").attr("x", x(cr.opt[0])).attr("y", cy - 6).attr("width", x(cr.opt[1]) - x(cr.opt[0])).attr("height", 12).attr("rx", 4)
           .style("fill", COL[s]).style("stroke", "var(--surface)").style("stroke-width", 1);
         g.append("text").attr("x", -8).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end").attr("class", "label-2").style("font-size", "12px").text(cr.nom);
         if (!narrow) g.append("text").attr("x", w + 8).attr("y", cy).attr("dy", "0.35em").attr("class", "label-2").style("font-size", "12px").text(LIB[s]);
         g.append("rect").attr("x", -m.left).attr("y", yy).attr("width", W).attr("height", rowH).style("fill", "transparent")
           .on("pointermove", (ev) => showTip(ev, `${cr.nom} (${cr.latin})`, [
-            { label: "Plage optimale", value: `${cr.opt[0]}–${cr.opt[1]} °C` }, { label: "Plage tolérée", value: `${cr.abs[0]}–${cr.abs[1]} °C` },
+            { label: "Plage optimale", value: `${cr.opt[0]}–${cr.opt[1]} °C` },
             { label: `Aujourd'hui (${fmt1(tNow)} °C)`, value: LIB[statut(cr, tNow)] }, { label: `Demain (${fmt1(tFut)} °C)`, value: LIB[s] }]))
           .on("pointerleave", hideTip);
         yy += rowH;
       }
     }
-    for (const [t, lab, dash, anchor] of [[tNow, `Aujourd'hui ${fmt1(tNow)} °C`, null, "end"], [tFut, `Demain ${fmt1(tFut)} °C`, "5 4", "start"]]) {
-      g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", -6).attr("y2", plotH).style("stroke", "var(--ink)").style("stroke-width", 1.5).style("stroke-dasharray", dash);
-      g.append("text").attr("x", x(t) + (anchor === "end" ? -4 : 4)).attr("y", -12).attr("text-anchor", anchor).attr("class", "label-ink").style("font-size", "12px").text(lab);
+    // deux lignes d'étiquettes : elles ne se superposent jamais, même quand les deux températures sont proches
+    for (const [t, lab, dash, yT] of [[tNow, `Aujourd'hui ${fmt1(tNow)} °C`, null, -28], [tFut, `Demain ${fmt1(tFut)} °C`, "5 4", -12]]) {
+      g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", yT + 4).attr("y2", plotH).style("stroke", "var(--ink)").style("stroke-width", 1.5).style("stroke-dasharray", dash);
+      // texte du côté opposé à l'autre ligne, pour ne pas la croiser
+      const other = t === tNow ? tFut : tNow;
+      const right = t < other || x(t) > w - 110;
+      g.append("text").attr("x", x(t) + (right ? -4 : 4)).attr("y", yT).attr("text-anchor", right ? "end" : "start").attr("class", "label-ink").style("font-size", "12px").text(lab);
     }
   });
 
@@ -117,57 +111,89 @@ export function cultures(c) {
     const analog = Object.keys(c.saisons).filter((s) => s !== state.station)
       .map((s) => ({ s, d: Math.abs(T(NOW, s) - tFut) })).sort((a, b) => a.d - b.d)[0];
     side.replaceChildren(
-      el("h4", { text: `${state.station}, ${state.saison === "avr_sep" ? "avril–septembre" : "juin–août"}` }),
-      el("p", { text: `${REF.replace("-", "–")} : ${fmt1(T(REF))} °C · aujourd'hui (${NOW.replace("-", "–")}) : ${fmt1(tNow)} °C, soit déjà ${fmtSigned(tNow - T(REF), 1)} °C.` }),
+      el("h4", { text: `Été à ${state.station}` }),
       el("div", { class: "big", text: `${fmt1(tFut)} °C` }),
-      el("p", { text: `avec +${fmt1(state.delta)} °C par rapport à ${REF.replace("-", "–")}.` +
-        (analog.d <= 0.6 ? ` C'est le climat de ${analog.s} aujourd'hui (${fmt1(T(NOW, analog.s))} °C).` : "") }),
+      el("p", { text: `aujourd'hui : ${fmt1(tNow)} °C` + (analog.d <= 0.6 ? ` · demain, le climat de ${analog.s}` : "") }),
       el("div", { class: "status" }, [
         bilan(sortent, "culture actuelle", "cultures actuelles", "sort de son optimum", "sortent de leur optimum"),
         bilan(entrent, "culture du Sud", "cultures du Sud", "y entre", "y entrent"),
       ]),
-      el("p", { class: "source", text: "Indicatif : EcoCrop donne des plages larges ; sol, eau, gel et variétés comptent aussi. Les céréales d'hiver poussent en partie hors de la période affichée." +
-        (state.saison === "avr_sep" ? " Hausse estivale CH2018 appliquée ici à toute la saison : approximation." : "") }),
     );
   };
   update();
-  dataTable(document.getElementById("card-cultures"), ["Culture", "Nom latin", "Optimum (°C)", "Toléré (°C)", "Cultivée en Suisse"],
-    c.cultures.map((cr) => [cr.nom, cr.latin, `${cr.opt[0]}–${cr.opt[1]}`, `${cr.abs[0]}–${cr.abs[1]}`, cr.suisse ? "oui" : "non"]));
+  dataTable(document.getElementById("card-cultures"), ["Culture", "Nom latin", "Optimum (°C)", "Cultivée en Suisse"],
+    c.cultures.map((cr) => [cr.nom, cr.latin, `${cr.opt[0]}–${cr.opt[1]}`, cr.suisse ? "oui" : "non"]));
 }
 
-/* ---------------- 3. effet miroir : avant / après en Sicile + écarts de résilience entre pays du Sud ---------------- */
-export function miroir(cmp) {
+/* ---------------- 3. effet miroir : avant / après en Sicile + rendements 2023 → 2024, Sicile et Italie (ISTAT) ---------------- */
+export function miroir(r) {
   // comparateur avant / après
   const range = document.getElementById("compare-range"), top = document.getElementById("compare-top"), handle = document.getElementById("compare-handle");
   const set = () => { top.style.clipPath = `inset(0 ${100 - range.value}% 0 0)`; handle.style.left = `${range.value}%`; };
   range.addEventListener("input", set);
   set();
 
-  const sud = cmp.pays.filter((p) => p.groupe === "Sud").sort((a, b) => a.pire_chute - b.pire_chute);
-  const list = document.getElementById("miroir-sud");
-  const max = Math.max(...sud.map((p) => -p.pire_chute));
-  for (const p of sud) {
-    list.append(el("li", {}, [el("span", { class: "name", text: p.nom }),
-      el("span", { class: "bar" }, el("i", { style: `width:${(100 * -p.pire_chute) / max}%` })),
-      el("span", { class: "val", text: `${fmtSigned(p.pire_chute)} %` }),
-      el("span", { class: "n", text: `${p.pire_annee}${p.irrigation != null ? ` (${fmtPct(p.irrigation)} irrigué)` : ""}` })]));
-  }
-  const g = (iso) => cmp.pays.find((p) => p.iso === iso);
-  const [egy, mar, esp, ita] = ["EGY", "MAR", "ESP", "ITA"].map(g);
+  // évolution du rendement 2023 → 2024, Sicile et Italie entière (ISTAT)
+  const A0 = "2023", A1 = "2024";
+  const ev = (z) => (z[A0] && z[A1] ? pct(z[A0], z[A1]) : null);
+  const rows = r.cultures.map((c) => ({ lib: c.libelle, s: c.sicile, i: c.italie, ds: ev(c.sicile), di: ev(c.italie) }))
+    .filter((d) => d.ds != null && d.di != null).sort((a, b) => a.ds - b.ds);
+  const COL = { sicile: "var(--s2)", italie: "var(--neutral)" };
+  const node = document.getElementById("miroir-italie");
+  const holder = el("div");
+  node.append(holder);
+  legend(node, [{ label: "Sicile", color: COL.sicile }, { label: "Italie entière", color: COL.italie }]);
+  responsive(holder, (W) => {
+    holder.replaceChildren();
+    const narrow = W < 520;
+    const rowH = 42, m = { top: 6, right: 46, bottom: 24, left: narrow ? 150 : 170 };
+    const H = m.top + m.bottom + rowH * rows.length, w = W - m.left - m.right;
+    const ext = d3.max(rows, (d) => Math.max(Math.abs(d.ds), Math.abs(d.di)));
+    const x = d3.scaleLinear().domain([-ext, ext]).nice().range([0, w]);
+    const y = d3.scaleBand().domain(rows.map((d) => d.lib)).range([0, rowH * rows.length]).padding(0.2);
+    const bh = y.bandwidth() / 2;
+    const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `Évolution des rendements entre ${A0} et ${A1}, Sicile et Italie`);
+    const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${rowH * rows.length})`)
+      .call(d3.axisBottom(x).ticks(narrow ? 4 : 6).tickFormat((v) => `${fmtSigned(v)} %`).tickSize(-rowH * rows.length))
+      .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll(".tick line").attr("class", "grid"));
+    g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", rowH * rows.length).style("stroke", "var(--ink)").style("stroke-width", 1.5);
+    const bar = (v, yy, col) => g.append("rect").attr("x", Math.min(x(0), x(v))).attr("y", yy).attr("width", Math.abs(x(v) - x(0))).attr("height", bh).style("fill", col);
+    const val = (v, yy, cls) => g.append("text").attr("x", x(v) + (v < 0 ? -4 : 4)).attr("y", yy + bh / 2).attr("dy", "0.35em")
+      .attr("text-anchor", v < 0 ? "end" : "start").attr("class", cls).style("font-size", "11px").text(`${fmtSigned(v, 1)} %`);
+    for (const d of rows) {
+      const y0 = y(d.lib);
+      bar(d.ds, y0, COL.sicile); bar(d.di, y0 + bh, COL.italie);
+      val(d.ds, y0, "label-ink"); val(d.di, y0 + bh, "label-2");
+      g.append("text").attr("x", -m.left).attr("y", y0 + bh).attr("dy", "0.35em").attr("class", "label-ink").style("font-size", "12px").text(d.lib);
+      g.append("rect").attr("x", -m.left).attr("y", y0).attr("width", W).attr("height", y.bandwidth()).style("fill", "transparent")
+        .on("pointermove", (ev) => showTip(ev, `${d.lib} (t/ha)`, [
+          { label: `Sicile ${A0} → ${A1}`, value: `${fmt1(d.s[A0])} → ${fmt1(d.s[A1])}`, color: COL.sicile },
+          { label: `Italie ${A0} → ${A1}`, value: `${fmt1(d.i[A0])} → ${fmt1(d.i[A1])}`, color: COL.italie }]))
+        .on("pointerleave", hideTip);
+    }
+  });
+  const pire = rows[0];
+  const mieuxIt = rows.filter((d) => d.ds < d.di).length;
   document.getElementById("miroir-takeaway").textContent =
-    `Mêmes chocs, résultats très différents : le Maroc a perdu ${fmtInt(-mar.pire_chute)} % en ${mar.pire_annee}, l'Espagne ${fmtInt(-esp.pire_chute)} % en ${esp.pire_annee}, ` +
-    `l'Italie ${fmtInt(-ita.pire_chute)} % en ${ita.pire_annee} ; l'Égypte, irriguée à ${fmtPct(egy.irrigation)}, jamais plus de ${fmtInt(-egy.pire_chute)} %. ` +
-    "D'où viennent ces écarts ? L'acte III vérifie si le retard technologique les explique.";
-  dataTable(document.getElementById("card-miroir"), ["Pays", "Pire chute (%)", "Année", "Terres irriguées (%)"],
-    sud.map((p) => [p.nom, fmt1(p.pire_chute), p.pire_annee, p.irrigation != null ? fmt1(p.irrigation) : "–"]));
+    `En ${A1}, la Sicile fait moins bien que l'Italie entière pour ${mieuxIt} cultures sur ${rows.length}, jusqu'à ${fmtSigned(pire.ds, 1)} % (${pire.lib.toLowerCase()}). ` +
+    (() => {
+      // cultures qui progressent dans le reste de l'Italie mais reculent en Sicile
+      const inv = rows.filter((d) => d.ds < 0 && d.di > 0).map((d) => d.lib.toLowerCase());
+      const liste = inv.length > 1 ? `${inv.slice(0, -1).join(", ")} et ${inv.at(-1)}` : inv[0];
+      return inv.length ? `Sur l'ensemble du pays, ${liste} progressent ; en Sicile, ils reculent.` : "";
+    })();
+  dataTable(document.getElementById("card-miroir"), ["Culture", `Sicile ${A0}`, `Sicile ${A1}`, `Italie ${A0}`, `Italie ${A1}`, "Sicile (%)", "Italie (%)"],
+    rows.map((d) => [d.lib, fmt1(d.s[A0]), fmt1(d.s[A1]), fmt1(d.i[A0]), fmt1(d.i[A1]), fmtSigned(d.ds, 1), fmtSigned(d.di, 1)]), "Voir les données (t/ha)");
 }
 
-/* ---------------- 4. risques géopolitiques : l'assiette sans importations, entre abondance et faim ---------------- */
+/* ---------------- 4. risques géopolitiques : l'assiette sans importations ---------------- */
+const REPAS = 700; // kcal : un tiers du seuil humanitaire de 2 100 kcal par jour
 export function assiette(a) {
   const ctl = document.getElementById("assiette-controls");
-  const waffle = document.getElementById("waffle");
+  const plate = document.getElementById("plate");
   const side = document.getElementById("assiette-side");
-  const photoA = document.querySelector("#photo-abondance img"), photoF = document.querySelector("#photo-faim img");
   const K = a.kcal_annee, own = a.taa_net, feed = a.taa_brut - a.taa_net, imp = 100 - a.taa_brut;
   const state = { r: 0 };
   const out = el("span", { class: "yearbadge", style: "min-width:3.4em" });
@@ -180,34 +206,41 @@ export function assiette(a) {
   }
   ctl.append(quick);
 
-  // 100 carrés : ressources suisses, puis aliments importés pour le bétail, puis importations
-  const nOwn = Math.round(own), nFeed = Math.round(feed), nImp = 100 - nOwn - nFeed;
-  const cells = [...Array(nOwn).fill("own"), ...Array(nFeed).fill("feed"), ...Array(nImp).fill("imp")];
   const COL = { own: "var(--s1)", feed: "var(--s3)", imp: "var(--s2)" };
-  const nodes = cells.map((k) => { const i = el("i", { style: `background:${COL[k]}` }); waffle.append(i); return i; });
   legend(document.getElementById("assiette-legend"), [
     { label: `Produit en Suisse avec des ressources suisses (${fmtPct(own, 1)})`, color: COL.own },
     { label: `Produit en Suisse avec des aliments importés pour le bétail (${fmtPct(feed, 1)})`, color: COL.feed },
     { label: `Importé (${fmtPct(imp, 1)})`, color: COL.imp },
+    { label: "Part perdue", color: "var(--neutral-2)" },
   ]);
 
-  const gauge = el("div", { class: "gauge" });
+  // l'assiette : un disque partagé selon l'origine des calories ; les parts perdues restent en creux
+  const S = 300, R = S / 2, rIn = R * 0.82;
+  const svg = d3.select(plate).append("svg").attr("viewBox", `0 0 ${S} ${S}`).attr("role", "img")
+    .attr("aria-label", "Assiette suisse : part produite en Suisse et part importée");
+  const g = svg.append("g").attr("transform", `translate(${R},${R})`);
+  g.append("circle").attr("r", R - 1).style("fill", "var(--surface)").style("stroke", "var(--ink)").style("stroke-width", 2);
+  g.append("circle").attr("r", rIn + 4).style("fill", "none").style("stroke", "var(--grid)").style("stroke-width", 1.5);
+  const arc = d3.arc().innerRadius(0).outerRadius(rIn);
+  const slices = g.append("g");
+
   const kcalAt = (r) => (K * (own + (feed + imp) * (1 - r / 100))) / 100;
+  const gauge = el("div", { class: "gauge" });
   const update = () => {
     const keep = 1 - state.r / 100;
     out.textContent = state.r ? `−${state.r} %` : "0 %";
-    const keepFeed = Math.round(nFeed * keep), keepImp = Math.round(nImp * keep);
-    nodes.forEach((n, i) => {
-      const k = cells[i];
-      n.classList.toggle("empty", (k === "feed" && i - nOwn >= keepFeed) || (k === "imp" && i - nOwn - nFeed >= keepImp));
-    });
-    // les photos suivent le curseur : l'abondance s'efface, la faim apparaît
-    photoA.style.opacity = String(0.25 + 0.75 * keep);
-    photoF.style.opacity = String(0.25 + 0.75 * (1 - keep));
+    const parts = [
+      { k: "own", v: own, plein: true }, { k: "feed", v: feed * keep, plein: true }, { k: "feed", v: feed * (1 - keep), plein: false },
+      { k: "imp", v: imp * keep, plein: true }, { k: "imp", v: imp * (1 - keep), plein: false },
+    ];
+    const pie = d3.pie().sort(null).value((d) => d.v)(parts);
+    slices.selectAll("path").data(pie).join("path").attr("d", arc)
+      .style("fill", (d) => (d.data.plein ? COL[d.data.k] : "var(--neutral-2)")).style("fill-opacity", (d) => (d.data.plein ? 1 : 0.35))
+      .style("stroke", "var(--surface)").style("stroke-width", 1.5);
     const kcal = kcalAt(state.r);
     side.replaceChildren(
-      el("div", { class: "hero-num", text: fmtInt(kcal) }),
-      el("div", { class: "hero-label", text: `kcal par personne et par jour (scénario actuel : ${fmtInt(K)}, en ${a.annee})` }),
+      el("div", { class: "hero-num", text: fmt1(kcal / REPAS) }),
+      el("div", { class: "hero-label", text: `repas par personne et par jour (${fmtInt(kcal)} kcal ; aujourd'hui : ${fmt1(K / REPAS)} repas)` }),
       gauge,
     );
     drawGauge(kcal);
@@ -216,16 +249,16 @@ export function assiette(a) {
     gauge.replaceChildren();
     const W = Math.max(220, gauge.clientWidth || 320), H = 74;
     const x = d3.scaleLinear().domain([0, 3600]).range([0, W - 10]);
-    const svg = d3.select(gauge).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-      .attr("aria-label", `${fmtInt(kcal)} kcal comparées au seuil de ${a.seuil_humanitaire} kcal`);
-    svg.append("rect").attr("x", 0).attr("y", 22).attr("width", x(3600)).attr("height", 14).attr("rx", 4).style("fill", "var(--grid)");
-    svg.append("rect").attr("x", 0).attr("y", 22).attr("width", x(kcal)).attr("height", 14).attr("rx", 4)
+    const sv = d3.select(gauge).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `${fmt1(kcal / REPAS)} repas par jour comparés au seuil humanitaire de 3 repas`);
+    sv.append("rect").attr("x", 0).attr("y", 22).attr("width", x(3600)).attr("height", 14).style("fill", "var(--grid)");
+    sv.append("rect").attr("x", 0).attr("y", 22).attr("width", x(kcal)).attr("height", 14)
       .style("fill", kcal < a.seuil_humanitaire ? "var(--bad)" : "var(--s1)");
-    for (const [v, lab, yT, anchor] of [[a.seuil_humanitaire, `Seuil humanitaire ${fmtInt(a.seuil_humanitaire)}`, 10, "middle"], [K, `Actuel ${fmtInt(K)}`, 58, "end"]]) {
-      svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", 16).attr("y2", 44).style("stroke", "var(--ink)").style("stroke-width", 1.5);
-      svg.append("text").attr("x", x(v)).attr("y", yT).attr("text-anchor", anchor).text(lab);
+    for (const [v, lab, yT, anchor] of [[a.seuil_humanitaire, "Seuil humanitaire : 3 repas", 10, "middle"], [K, `Aujourd'hui : ${fmt1(K / REPAS)}`, 58, "end"]]) {
+      sv.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", 16).attr("y2", 44).style("stroke", "var(--ink)").style("stroke-width", 1.5);
+      sv.append("text").attr("x", x(v)).attr("y", yT).attr("text-anchor", anchor).text(lab);
     }
-    if (kcal < a.seuil_humanitaire) svg.append("text").attr("x", 0).attr("y", 72).style("fill", "var(--ink)").style("font-weight", 600).text("⚠ Sous le seuil humanitaire");
+    if (kcal < a.seuil_humanitaire) sv.append("text").attr("x", 0).attr("y", 72).style("fill", "var(--ink)").style("font-weight", 600).text("⚠ Sous le seuil humanitaire");
   };
   update();
   let lastW = 0;
@@ -234,8 +267,8 @@ export function assiette(a) {
     if (w && Math.abs(w - lastW) > 4) { lastW = w; drawGauge(kcalAt(state.r)); }
   }).observe(document.getElementById("card-assiette"));
   document.getElementById("assiette-takeaway").textContent =
-    `Frontières fermées, la production actuelle fournirait environ ${fmtInt(kcalAt(100))} kcal par personne et par jour, ${fmtPct(own)} de notre consommation et moins que le seuil humanitaire de ${fmtInt(a.seuil_humanitaire)} kcal. ` +
-    "Moins d'importations, c'est moins de nourriture, et donc plus de faim. Il faudrait réorganiser la production (moins de bétail, plus de cultures pour l'alimentation humaine) et puiser dans les réserves obligatoires.";
-  dataTable(document.getElementById("card-assiette"), ["Baisse des importations", "kcal / personne / jour", "Part de l'assiette actuelle"],
-    [0, 25, 50, 75, 100].map((r) => [`−${r} %`, fmtInt(kcalAt(r)), fmtPct(own + (feed + imp) * (1 - r / 100))]));
+    `Frontières fermées, la production suisse fournirait environ ${fmt1(kcalAt(100) / REPAS)} repas par personne et par jour, ` +
+    `moins que les 3 repas du seuil humanitaire. Il faudrait réorganiser la production (moins de bétail, plus de cultures pour l'alimentation humaine) et puiser dans les réserves obligatoires.`;
+  dataTable(document.getElementById("card-assiette"), ["Baisse des importations", "Repas / personne / jour", "kcal / personne / jour", "Part de l'assiette actuelle"],
+    [0, 25, 50, 75, 100].map((r) => [`−${r} %`, fmt1(kcalAt(r) / REPAS), fmtInt(kcalAt(r)), fmtPct(own + (feed + imp) * (1 - r / 100))]));
 }

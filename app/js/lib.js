@@ -320,7 +320,8 @@ export function sankeyChart(node, nodes, links, opts = {}) {
     node.replaceChildren();
     const H = opts.height ?? 380;
     const narrow = W < 560;
-    const m = { top: 8, right: narrow ? 8 : (opts.marginRight ?? 210), bottom: 8, left: narrow ? 8 : (opts.marginLeft ?? 200) };
+    const m = { top: opts.columns ? 30 : 8, right: narrow ? 8 : (opts.marginRight ?? 210), bottom: 8, left: narrow ? 8 : (opts.marginLeft ?? 200) };
+    const lab = (d) => d.label ?? d.name;
     const sk = d3.sankey().nodeId((d) => d.name).nodeWidth(14).nodePadding(narrow ? 10 : 16)
       .nodeSort(null).extent([[m.left, m.top], [W - m.right, H - m.bottom]]);
     const graph = sk({ nodes: nodes.map((d) => ({ ...d })), links: links.filter((l) => l.value > 0).map((d) => ({ ...d })) });
@@ -332,14 +333,14 @@ export function sankeyChart(node, nodes, links, opts = {}) {
       .style("stroke-width", (l) => Math.max(1, l.width))
       .on("pointermove", function (ev, l) {
         d3.select(this).style("stroke-opacity", 0.6);
-        showTip(ev, `${l.source.name} → ${l.target.name}`, [{ label: opts.unit ?? "", value: opts.format(l.value) },
+        showTip(ev, `${lab(l.source)} → ${lab(l.target)}`, [{ label: opts.unit ?? "", value: opts.format(l.value) },
           { label: "Part du total", value: fmtPct((100 * l.value) / total, 1) }]);
       })
       .on("pointerleave", function () { d3.select(this).style("stroke-opacity", 0.35); hideTip(); });
     const n = svg.append("g").selectAll("g").data(graph.nodes).join("g");
     n.append("rect").attr("x", (d) => d.x0).attr("y", (d) => d.y0).attr("width", (d) => d.x1 - d.x0)
       .attr("height", (d) => Math.max(1, d.y1 - d.y0)).attr("rx", 2).style("fill", (d) => d.color ?? "var(--neutral)")
-      .on("pointermove", (ev, d) => showTip(ev, d.name, [{ label: opts.unit ?? "", value: opts.format(d.value) },
+      .on("pointermove", (ev, d) => showTip(ev, lab(d), [{ label: opts.unit ?? "", value: opts.format(d.value) },
         { label: "Part du total", value: fmtPct((100 * d.value) / total, 1) }]))
       .on("pointerleave", hideTip);
     if (narrow) {
@@ -347,15 +348,23 @@ export function sankeyChart(node, nodes, links, opts = {}) {
       n.filter((d) => d.y1 - d.y0 > 6 || d.depth !== maxDepth).append("text")
         .attr("x", (d) => (d.depth === maxDepth ? d.x0 - 6 : d.x1 + 6)).attr("y", (d) => (d.y0 + d.y1) / 2).attr("dy", "0.35em")
         .attr("text-anchor", (d) => (d.depth === maxDepth ? "end" : "start")).attr("class", "label-ink").style("font-size", "11px")
-        .text((d) => d.name);
+        .text(lab);
     } else {
       n.append("text").attr("x", (d) => (d.depth === 0 ? d.x0 - 8 : d.x1 + 8)).attr("y", (d) => (d.y0 + d.y1) / 2)
         .attr("dy", "0.35em").attr("text-anchor", (d) => (d.depth === 0 ? "end" : "start"))
         .each(function (d) {
           const t = d3.select(this);
-          t.append("tspan").attr("class", "label-ink").text(d.name);
+          t.append("tspan").attr("class", "label-ink").text(lab(d));
           t.append("tspan").attr("class", "label-2").attr("dx", 6).text(opts.format(d.value));
         });
+    }
+    // une seule fois l'année de chaque colonne, au-dessus des nœuds
+    if (opts.columns) {
+      const cols = d3.groups(graph.nodes, (d) => d.depth).sort((a, b) => a[0] - b[0]).map(([, g]) => g[0]);
+      const last = cols.length - 1;
+      opts.columns.forEach((c, i) => svg.append("text").attr("x", i === 0 ? cols[i].x0 : i === last ? cols[i].x1 : (cols[i].x0 + cols[i].x1) / 2)
+        .attr("y", 16).attr("text-anchor", i === 0 ? "start" : i === last ? "end" : "middle")
+        .attr("class", "label-ink").style("font-size", "14px").text(c));
     }
   };
   responsive(node, render);
