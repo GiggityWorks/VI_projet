@@ -102,10 +102,10 @@ export function taa(t) {
     const y = d3.scaleBand().domain(rows.map((r) => r.lib)).range([0, rowH * rows.length]).padding(narrow ? 0.05 : 0.28);
     const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Taux d'auto-approvisionnement par produit");
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
-    g.append("g").attr("class", "axis").attr("transform", `translate(0,${rowH * rows.length})`)
+    const axe = g.append("g").attr("class", "axis").attr("transform", `translate(0,${rowH * rows.length})`)
       .call(d3.axisBottom(x).ticks(4).tickFormat((v) => `${v} %`).tickSize(-rowH * rows.length))
       .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll(".tick line").attr("class", "grid"));
-    g.append("line").attr("x1", x(100)).attr("x2", x(100)).attr("y1", -8).attr("y2", rowH * rows.length).style("stroke", "var(--ink-2)").style("stroke-width", 1.5);
+    const ligne100 = g.append("line").attr("x1", x(100)).attr("x2", x(100)).attr("y1", -8).attr("y2", rowH * rows.length).style("stroke", "var(--ink-2)").style("stroke-width", 1.5);
     g.append("text").attr("x", x(100)).attr("y", -10).attr("text-anchor", "middle").attr("class", "label-2").text("100 % = autosuffisance");
     const bw = Math.min(16, y.bandwidth() * (narrow ? 0.45 : 1));
     const by = (r) => y(r.lib) + (narrow ? y.bandwidth() - bw - 4 : (y.bandwidth() - bw) / 2);
@@ -119,6 +119,9 @@ export function taa(t) {
     g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").style("font-weight", 500).style("font-size", "12px")
       .attr("x", narrow ? 0 : -8).attr("y", (r) => (narrow ? by(r) - 5 : y(r.lib) + y.bandwidth() / 2))
       .attr("dy", narrow ? 0 : "0.35em").attr("text-anchor", narrow ? "start" : "end").text((r) => r.lib);
+    // repères des pourcentages (grille et ligne des 100 %) dessinés par-dessus les barres
+    axe.raise().style("pointer-events", "none");
+    ligne100.raise().style("pointer-events", "none");
   });
   dataTable(document.getElementById("card-taa"), ["Produit", ...years.map(String)], t.produits.map((p) => [p.libelle, ...years.map((yy) => fmt1(p.valeurs[yy]))]));
 

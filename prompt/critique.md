@@ -17,6 +17,7 @@
 - Supprimer les pourcentages à droite de chaque barre.
 - Ajouter à droite un graphique où l'on choisit un produit pour voir son évolution.
 - Dans le graphique de droite, faire passer la courbe par-dessus le trait gris et enlever les % affichés.
+- Faire passer les lignes des pourcentages par-dessus les barres des aliments.
 
 ### Crise de la relève
 - Pyramide des âges : fusionner hommes et femmes (la distinction n'apporte rien) et faire un histogramme classique.
