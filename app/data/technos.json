@@ -27,12 +27,6 @@
         "org": "Agroscope · Recherche Agronomique Suisse",
         "label": "Qualité du lait avec robot de traite",
         "url": "https://www.agrarforschungschweiz.ch/wp-content/uploads/pdf_archive/2013_06_f_1887.pdf"
-      },
-      "illustration": {
-        "src": "img/technos/auto.jpg",
-        "alt": "Vache dans un robot de traite automatique Lely Astronaut",
-        "caption": "Robot de traite automatique : l'animal choisit son passage, libérant l'éleveur des horaires fixes.",
-        "credit": "Photo : Anoek2012, CC BY-SA 3.0, Wikimedia Commons."
       }
     },
     {
@@ -50,12 +44,6 @@
         "org": "Agroscope · Recherche Agronomique Suisse",
         "label": "Le système RumiWatch pour la santé des vaches laitières",
         "url": "https://www.agrarforschungschweiz.ch/fr/2021/03/le-systeme-rumiwatch-surveillance-automatisee-de-lalimentation-et-de-la-sante-des-vaches-laitieres/"
-      },
-      "illustration": {
-        "src": "img/technos/sante.jpg",
-        "alt": "Vache laitière au pâturage équipée d'un collier connecté",
-        "caption": "Collier connecté au pâturage : le suivi continu du comportement signale les troubles avant les symptômes.",
-        "credit": "Photo : Halter, CC BY 4.0, Wikimedia Commons."
       }
     },
     {
@@ -73,12 +61,6 @@
         "org": "Agroscope · Recherche Agronomique Suisse",
         "label": "Robot phytosanitaire de spot-spraying dans les cultures",
         "url": "https://www.agrarforschungschweiz.ch/fr/2024/05/protection-durable-des-plantes-dans-les-cultures-maraicheres-avec-le-nouveau-robot-phytosanitaire-de-spot-spraying/"
-      },
-      "illustration": {
-        "src": "img/technos/precision.jpg",
-        "alt": "Robot agricole autonome de précision dans un champ cultivé",
-        "caption": "Porte-outils autonome en plein champ : guidage précis pour réduire intrants et tassement des sols.",
-        "credit": "Photo : MarcelX42, CC BY-SA 4.0, Wikimedia Commons."
       }
     },
     {
@@ -96,12 +78,6 @@
         "org": "OFAG (Confédération suisse)",
         "label": "Guide de l'irrigation (2024)",
         "url": "https://www.blw.admin.ch/dam/fr/sd-web/bFFrHxh6EErQ/Guide%20de%20l%27irrigation_20241105.pdf"
-      },
-      "illustration": {
-        "src": "img/technos/eau.jpg",
-        "alt": "Tuyau d'irrigation goutte-à-goutte installé au pied d'une jeune plante",
-        "caption": "Irrigation goutte-à-goutte : l'eau est délivrée au plus près des racines, limitant les pertes par évaporation.",
-        "credit": "Photo : USDA, domaine public, Wikimedia Commons."
       }
     },
     {
@@ -119,12 +95,6 @@
         "org": "Agroscope · Recherche Agronomique Suisse",
         "label": "Davantage de rendement et de résistance grâce à la sélection",
         "url": "https://www.agrarforschungschweiz.ch/fr/2020/01/davantage-de-rendement-et-de-resistance-grace-a-la-selection/"
-      },
-      "illustration": {
-        "src": "img/technos/selection.jpg",
-        "alt": "Cultures en croissance sous éclairage LED en enceinte contrôlée",
-        "caption": "Culture sous éclairage LED contrôlé : le pilotage de la lumière accélère les cycles de sélection variétale.",
-        "credit": "Photo : Flatengine, CC BY-SA 3.0, Wikimedia Commons."
       }
     }
   ]

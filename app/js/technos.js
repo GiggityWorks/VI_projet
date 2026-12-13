@@ -77,45 +77,34 @@ export function technos(data) {
       }
     }
 
-    // Carte informative (gauche)
+    // Carte informative épurée (sans image : chiffre clé à gauche, texte + « En savoir plus » à droite)
     const infoCard = el("article", { class: "techno-info-card" }, [
-      el("div", { class: "techno-info-head" }, [
+      el("div", { class: "techno-info-lead" }, [
         el("span", { class: "tag", text: tech.tag }),
         el("h4", { text: tech.titre }),
+        el("div", { class: "techno-kpi" }, [
+          el("span", { class: "techno-kpi-val", text: tech.chiffre }),
+          el("span", { class: "techno-kpi-lbl", text: tech.chiffre_label }),
+        ]),
       ]),
-      el("div", { class: "techno-kpi" }, [
-        el("span", { class: "techno-kpi-val", text: tech.chiffre }),
-        el("span", { class: "techno-kpi-lbl", text: tech.chiffre_label }),
-      ]),
-      el("p", { class: "techno-resume", text: tech.resume }),
-      el("p", { class: "techno-limite", text: `Point d'attention : ${tech.limite}` }),
-      el("div", { class: "techno-card-foot" }, [
-        el("span", { class: "techno-source-org", text: tech.source.org }),
-        el("a", {
-          class: "techno-more",
-          href: tech.source.url,
-          target: "_blank",
-          rel: "noopener",
-          title: `${tech.source.label} (${tech.source.org})`,
-          text: "En savoir plus →",
-        }),
-      ]),
-    ]);
-
-    // Illustration photographique (droite)
-    const visual = el("figure", { class: "techno-visual" }, [
-      el("img", {
-        src: tech.illustration.src,
-        alt: tech.illustration.alt,
-        loading: "lazy",
-      }),
-      el("figcaption", {}, [
-        document.createTextNode(tech.illustration.caption),
-        el("span", { class: "credit", text: tech.illustration.credit }),
+      el("div", { class: "techno-info-body" }, [
+        el("p", { class: "techno-resume", text: tech.resume }),
+        el("p", { class: "techno-limite", text: `Point d'attention : ${tech.limite}` }),
+        el("div", { class: "techno-card-foot" }, [
+          el("span", { class: "techno-source-org", text: tech.source.org }),
+          el("a", {
+            class: "techno-more",
+            href: tech.source.url,
+            target: "_blank",
+            rel: "noopener",
+            title: `${tech.source.label} (${tech.source.org})`,
+            text: "En savoir plus →",
+          }),
+        ]),
       ]),
     ]);
 
-    detailNode.append(el("div", { class: "techno-detail-grid" }, [infoCard, visual]));
+    detailNode.append(infoCard);
   };
 
   let syncDiagram = () => {};
