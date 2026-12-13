@@ -37,10 +37,16 @@ const SOL = {
   "Surfaces improductives": ["Improductif", "var(--neutral-2)"],
 };
 export function sol(s) {
-  const nodes = [" 1985", " 2018"].flatMap((suf) => Object.values(SOL).map(([n, c]) => ({ name: n + suf, label: n, color: c })));
-  const links = s.transitions.map((t) => ({ source: SOL[t.de][0] + " 1985", target: SOL[t.vers][0] + " 2018", value: t.ha, color: SOL[t.de][1] }));
+  const SOL_LAB = {
+    "Surfaces d'habitat et d'infrastructure": ["Habitat, infrastructures", "var(--s2)"],
+    "Surfaces agricoles": ["Agriculture", "var(--s3)"],
+    "Surfaces boisées": ["Forêt", "var(--neutral)"],
+    "Surfaces improductives": ["Improductif", "var(--neutral-2)"],
+  };
+  const nodes = [" 1985", " 2018"].flatMap((suf) => Object.values(SOL_LAB).map(([n, c]) => ({ name: n + suf, label: n, color: c })));
+  const links = s.transitions.map((t) => ({ source: SOL_LAB[t.de][0] + " 1985", target: SOL_LAB[t.vers][0] + " 2018", value: t.ha, color: SOL_LAB[t.de][1] }));
   sankeyChart(document.getElementById("sol-sankey"), nodes, links, { height: 360, unit: "hectares", format: (v) => `${fmtInt(v)} ha`,
-    marginLeft: 280, marginRight: 290, columns: ["1985", "2018"], ariaLabel: "Transitions d'utilisation du sol entre 1985 et 2018" });
+    marginLeft: 215, marginRight: 225, columns: ["1985", "2018"], ariaLabel: "Transitions d'utilisation du sol entre 1985 et 2018" });
   const ag = (vers) => s.transitions.find((t) => t.de === "Surfaces agricoles" && t.vers === vers)?.ha ?? 0;
   const ag85 = d3.sum(s.transitions.filter((t) => t.de === "Surfaces agricoles"), (t) => t.ha);
   const ag18 = d3.sum(s.transitions.filter((t) => t.vers === "Surfaces agricoles"), (t) => t.ha);
@@ -112,18 +118,20 @@ export function taa(t) {
     g.append("text").attr("x", x(100)).attr("y", -10).attr("text-anchor", "middle").attr("class", "label-2").text("100 % = autosuffisance");
     const bw = Math.min(16, y.bandwidth() * (narrow ? 0.45 : 1));
     const by = (r) => y(r.lib) + (narrow ? y.bandwidth() - bw - 4 : (y.bandwidth() - bw) / 2);
-    const bars = g.selectAll("rect.bar").data(rows).join("rect").attr("class", "bar").attr("x", 0).attr("y", by).attr("height", bw)
+    const hasProd = rows.some((r) => r.lib === state.prod);
+    const barOp = (r) => (!hasProd || r.lib === state.prod ? 1 : 0.3);
+    g.selectAll("rect.bar").data(rows).join("rect").attr("class", "bar").attr("x", 0).attr("y", by).attr("height", bw)
       .attr("width", (r) => x(r.v)).attr("rx", 3).style("fill", (r) => (VEGETAL.has(r.lib) ? "var(--s3)" : "var(--s1)"))
       .style("cursor", "pointer")
-      .style("opacity", (r) => (r.lib === state.prod ? 1 : 0.35))
+      .style("opacity", barOp)
       .on("click", (ev, r) => { state.prod = r.lib; selP.value = r.lib; rerender(); drawEvol(); })
-      .on("pointerenter", function (ev, r) { if (r.lib !== state.prod) d3.select(this).style("opacity", 0.72); })
+      .on("pointerenter", function (ev, r) { if (hasProd && r.lib !== state.prod) d3.select(this).style("opacity", 0.72); })
       .on("pointermove", (ev, r) => showTip(ev, `${r.lib}, ${state.year}`, [{ label: "Auto-approvisionnement", value: fmtPct(r.v, 1) },
         { label: `Évolution depuis ${years[0]}`, value: `${fmtSigned(r.v - r.v0, 1)} pts` }]))
-      .on("pointerleave", function (ev, r) { hideTip(); d3.select(this).style("opacity", r.lib === state.prod ? 1 : 0.35); });
+      .on("pointerleave", function (ev, r) { hideTip(); d3.select(this).style("opacity", barOp(r)); });
     g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib")
       .style("font-weight", (r) => (r.lib === state.prod ? 800 : 500))
-      .style("opacity", (r) => (r.lib === state.prod ? 1 : 0.75))
+      .style("opacity", (r) => (!hasProd || r.lib === state.prod ? 1 : 0.75))
       .style("font-size", "12px")
       .attr("x", narrow ? 0 : -8).attr("y", (r) => (narrow ? by(r) - 5 : y(r.lib) + y.bandwidth() / 2))
       .attr("dy", narrow ? 0 : "0.35em").attr("text-anchor", narrow ? "start" : "end").text((r) => r.lib);
@@ -234,8 +242,7 @@ export function attractivite(s, rev, ap) {
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
     const isAgri = (r) => r.d === ap.agriculture;
     g.selectAll("rect").data(rows).join("rect").attr("x", 0).attr("y", (r) => y(r.lib)).attr("height", y.bandwidth()).attr("width", (r) => x(r.n))
-      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : "var(--s1)"))
-      .style("opacity", (r) => (isAgri(r) ? 1 : 0.72));
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : "var(--s1)"));
     g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").attr("x", -8)
       .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end")
       .style("font-size", "12px")
