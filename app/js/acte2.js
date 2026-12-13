@@ -158,9 +158,6 @@ export function miroir(r) {
       g.append("text").attr("x", x(d.d) + (d.d < 0 ? -4 : 4)).attr("y", y0 + bh / 2).attr("dy", "0.35em").attr("text-anchor", d.d < 0 ? "end" : "start")
         .attr("class", "label-2").style("font-size", "11px").text(`${fmtSigned(d.d, 1)} %`);
       g.append("text").attr("x", -m.left).attr("y", y0 + bh / 2).attr("dy", "0.35em").attr("class", "label-ink").style("font-size", "12px").text(d.lib);
-      g.append("rect").attr("x", -m.left).attr("y", y0).attr("width", W).attr("height", bh).style("fill", "transparent")
-        .on("pointermove", (ev) => showTip(ev, `${d.lib}, Sicile`, [{ label: A0, value: `${fmt1(d.s[A0])} t/ha` }, { label: A1, value: `${fmt1(d.s[A1])} t/ha` }]))
-        .on("pointerleave", hideTip);
     }
   });
   const baisses = rows.filter((d) => d.d < 0);
