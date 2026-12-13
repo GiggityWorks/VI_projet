@@ -232,12 +232,22 @@ export function attractivite(s, rev, ap) {
     const y = d3.scaleBand().domain(rows.map((r) => r.lib)).range([0, rowH * rows.length]).padding(0.25);
     const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Entrées en apprentissage par métier");
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
+    const isAgri = (r) => r.d === ap.agriculture;
     g.selectAll("rect").data(rows).join("rect").attr("x", 0).attr("y", (r) => y(r.lib)).attr("height", y.bandwidth()).attr("width", (r) => x(r.n))
-      .style("fill", "var(--s1)");
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : "var(--s1)"))
+      .style("opacity", (r) => (isAgri(r) ? 1 : 0.72));
     g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").attr("x", -8)
-      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").style("font-size", "12px").text((r) => r.lib);
+      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end")
+      .style("font-size", "12px")
+      .style("font-weight", (r) => (isAgri(r) ? 800 : 500))
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : null))
+      .text((r) => r.lib);
     g.selectAll("text.val").data(rows).join("text").attr("class", "label-2 val").attr("x", (r) => x(r.n) + 5)
-      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").style("font-size", "12px").text((r) => fmtInt(r.n));
+      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em")
+      .style("font-size", "12px")
+      .style("font-weight", (r) => (isAgri(r) ? 800 : 500))
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : null))
+      .text((r) => fmtInt(r.n));
   });
   document.getElementById("attractivite-takeaway").textContent =
     "Peu de jeunes choisissent l'agriculture, bien moins que la plupart des autres métiers. Et le revenu reste bas : " +
