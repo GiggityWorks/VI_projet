@@ -49,35 +49,7 @@ export function technos(data) {
     detailNode.replaceChildren();
     const tech = technoById[state.selectedTechId] || TECHNOS[0];
 
-    // Si une menace ou un effet est sélectionné et concerne plusieurs technologies, barre de bascule discrète
-    if (state.filterNode) {
-      const matching = [...techsForNode(state.filterNode)].map((id) => technoById[id]);
-      if (matching.length > 1) {
-        const src = state.filterNode.kind === "m" ? menaceById[state.filterNode.id] : effetById[state.filterNode.id];
-        const prefix = state.filterNode.kind === "m" ? "Pistes face à" : "Pistes pour";
-        const bar = el("div", { class: "techno-filter-bar" }, [
-          el("span", { class: "techno-filter-label", text: `${prefix} « ${src.l.join(" ")} » :` }),
-          el("div", { class: "seg wrap-seg", role: "group", "aria-label": "Technologies liées" },
-            matching.map((t) => {
-              const btn = el("button", {
-                type: "button",
-                text: t.l.join(" "),
-                "aria-pressed": String(t.id === tech.id),
-              });
-              btn.addEventListener("click", () => {
-                state.selectedTechId = t.id;
-                syncDiagram();
-                renderDetail();
-              });
-              return btn;
-            })
-          ),
-        ]);
-        detailNode.append(bar);
-      }
-    }
-
-    // Carte informative épurée (sans image : chiffre clé à gauche, texte + « En savoir plus » à droite)
+    // Carte informative épurée (taille stable ; sans image : chiffre clé à gauche, texte + « En savoir plus » à droite)
     const infoCard = el("article", { class: "techno-info-card" }, [
       el("div", { class: "techno-info-lead" }, [
         el("span", { class: "tag", text: tech.tag }),
@@ -105,6 +77,34 @@ export function technos(data) {
     ]);
 
     detailNode.append(infoCard);
+
+    // Si une menace ou un effet concerne plusieurs technologies, barre de bascule placée SOUS la carte
+    if (state.filterNode) {
+      const matching = [...techsForNode(state.filterNode)].map((id) => technoById[id]);
+      if (matching.length > 1) {
+        const src = state.filterNode.kind === "m" ? menaceById[state.filterNode.id] : effetById[state.filterNode.id];
+        const prefix = state.filterNode.kind === "m" ? "Pistes face à" : "Pistes pour";
+        const bar = el("div", { class: "techno-filter-bar" }, [
+          el("span", { class: "techno-filter-label", text: `${prefix} « ${src.l.join(" ")} » :` }),
+          el("div", { class: "seg wrap-seg", role: "group", "aria-label": "Technologies liées" },
+            matching.map((t) => {
+              const btn = el("button", {
+                type: "button",
+                text: t.l.join(" "),
+                "aria-pressed": String(t.id === tech.id),
+              });
+              btn.addEventListener("click", () => {
+                state.selectedTechId = t.id;
+                syncDiagram();
+                renderDetail();
+              });
+              return btn;
+            })
+          ),
+        ]);
+        detailNode.append(bar);
+      }
+    }
   };
 
   let syncDiagram = () => {};
