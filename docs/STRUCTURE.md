@@ -32,10 +32,10 @@ Le 12.12, `app-test/` (carte des technologies) a remplacé `app/`, puis la page 
 | **III. Solutions : innovation et rendement** | | |
 | Rendements qui stagnent sans outillage | texte | Retiré (critique du 12.12) |
 | Analyse comparative retard technologique / vulnérabilité | [graphique] | Retirée (critique du 12.12) |
-| Technologies agricoles | [État de l'art] | Schéma 3 colonnes épuré (menaces → technologies → effets, liens actifs uniquement) pilotant une vue détail (carte courte + chiffre clé + lien officiel suisse « En savoir plus » + photographie réelle), données dans `app/data/technos.json` |
+| Technologies agricoles | [État de l'art] | Schéma 3 colonnes épuré (menaces → technologies → effets, liens actifs uniquement) pilotant une carte informative concise (chiffre clé, résumé court et lien officiel suisse « En savoir plus »), données dans `app/data/technos.json` |
 | Assouplir les normes, garder les appellations | texte | Retiré (critique du 12.12) |
 | **IV. Projection : scénarios et décision** | | |
-| Simulateur (tendances actuelles + leviers d'investissement) | [graphique] | 4 scénarios préréglés ; 3 curseurs (effet du climat, aliments pour bétail importables, investissement technologique) + population de référence |
+| Simulateur (tendances actuelles + leviers d'investissement) | [graphique] | Projection à 2055 (30 ans) en taux **net uniquement** : 4 scénarios préréglés, 3 curseurs (climat, intrants importés, investissement technologique), population OFS à 3 états (Bas / Réf. / Haut), graphique mis en avant et bandeau de chiffres secondaire stable |
 | Question de fermeture | texte | Retirée (critique du 12.12) |
 
 ## Ce que disent les données (montré tel quel, à assumer à l'oral)

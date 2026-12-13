@@ -35,8 +35,8 @@ python3 scripts/prepare_data_v2.py   # nécessite pandas ; copie aussi les fichi
 | `js/lib.js` | Briques communes (graphique en lignes, légendes, tableaux, Sankey, infobulles) |
 | `js/acte1.js` | Constater : surface / production / population, sol, dépendance (produit au choix), âge des chef·fes, attractivité |
 | `js/acte2.js` | Alerter : réchauffement (article), cultures de demain, avant / après Sicile + rendements italiens, assiette |
-| `js/technos.js` | Agir, état de l'art : schéma épuré menaces → technologies → effets + vue détail interactive (carte synthétique, lien officiel suisse « En savoir plus » et photographie) chargée depuis `data/technos.json` |
-| `js/acte4.js` | Décider : simulateur (climat, aliments pour bétail importables, investissement technologique, population) |
+| `js/technos.js` | Agir, état de l'art : schéma épuré menaces → technologies → effets + carte informative interactive (chiffre clé et lien officiel suisse « En savoir plus ») chargée depuis `data/technos.json` |
+| `js/acte4.js` | Décider : simulateur à 2055 en taux net uniquement (climat, intrants importés, investissement technologique, population OFS à 3 états) |
 | `js/main.js` | Chargement des données, chiffres clés, navigation, barre de progression |
 
 Chaque graphique a une infobulle et un tableau « Voir les données ».

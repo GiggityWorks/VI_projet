@@ -82,11 +82,11 @@ Remplacer les quatre points (population +40 % / production +2,6 %, terres prises
 
 ### Technologies agricoles
 - Rendre la partie plus parlante au premier coup d'œil, dans la même idée.
-- Désencombrer le schéma (liens discrets au repos, pas de chiffres dans les tuiles) et adopter une vue Master–Detail : cliquer une tuile affiche en dessous une carte informative courte (avec « En savoir plus » en bas à droite vers un article officiel suisse OFAG/Agroscope) accompagnée d'une photographie illustrative.
+- Désencombrer le schéma (liens discrets au repos, pas de chiffres dans les tuiles) et adopter une vue Master–Detail : cliquer une tuile affiche en dessous une carte informative courte sans image, avec chiffre clé et lien « En savoir plus » en bas à droite vers un article officiel suisse (OFAG / Agroscope).
 
 ## Acte IV : décider
 
-- Simulateur avec trois sliders : effet du climat, aliments pour le bétail importables, investissement technologique. Plus la population de référence.
+- Simulateur en taux **net uniquement** (projection à 2055 / 30 ans) : 4 scénarios préréglés, trois sliders (climat, intrants importés, investissement technologique) et population OFS à 3 états ; graphique mis en avant, bandeau de chiffres secondaire de hauteur fixe (sans saut de ligne) et disclaimer/formule conservés.
 - Supprimer la question de fermeture.
 
 ### Appel à l'action
