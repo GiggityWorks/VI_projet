@@ -303,6 +303,8 @@ details.method summary { cursor: pointer; }
 /* cultures de demain */
 .cultures-layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 20px; align-items: start; }
 @media (max-width: 820px) { .cultures-layout { grid-template-columns: 1fr; } }
+.cultures-layout .map-side { min-height: 220px; }
+@media (max-width: 820px) { .cultures-layout .map-side { min-height: 0; } }
 .map-side .status { display: grid; gap: 4px; margin-top: 10px; font-size: 13px; }
 .map-side .status b { color: var(--ink); }
 
