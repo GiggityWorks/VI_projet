@@ -82,7 +82,7 @@ Remplacer les quatre points (population +40 % / production +2,6 %, terres prises
 
 ### Technologies agricoles
 - Rendre la partie plus parlante au premier coup d'œil, dans la même idée.
-- Supprimer les schémas à droite de chaque fiche : garder uniquement un texte épuré et clair.
+- Désencombrer le schéma (liens discrets au repos, pas de chiffres dans les tuiles) et adopter une vue Master–Detail : cliquer une tuile affiche en dessous une carte informative courte (avec « En savoir plus » en bas à droite vers un article officiel suisse OFAG/Agroscope) accompagnée d'une photographie illustrative.
 
 ## Acte IV : décider
 
