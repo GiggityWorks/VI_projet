@@ -1,0 +1,101 @@
+{
+  "menaces": [
+    { "id": "releve", "l": ["Manque de relève,", "travail pénible"], "acte": "Acte I" },
+    { "id": "chaleur", "l": ["Chaleur", "et sécheresse"], "acte": "Acte II" },
+    { "id": "pertes", "l": ["Maladies et", "pertes de récolte"], "acte": "Acte II" },
+    { "id": "import", "l": ["Dépendance", "aux importations"], "acte": "Acte II" }
+  ],
+  "effets": [
+    { "id": "rendement", "l": ["Rendement"] },
+    { "id": "resil", "l": ["Résilience", "aux chocs"] },
+    { "id": "attract", "l": ["Attractivité", "du métier"] },
+    { "id": "intrants", "l": ["Moins d'intrants", "(eau, pesticides)"] }
+  ],
+  "technologies": [
+    {
+      "id": "auto",
+      "l": ["Automatisation"],
+      "tag": "Attractivité · rendement",
+      "titre": "Automatisation : la traite ne dicte plus l'horaire",
+      "chiffre": "−21 h",
+      "chiffre_label": "d'astreinte par semaine (enquête sur 32 exploitations)",
+      "resume": "Avec un robot de traite, la vache vient se faire traire d'elle-même, jour et nuit. L'éleveur n'est plus lié à deux horaires fixes quotidiens : il pilote son troupeau et intervient sur alerte. En Suisse, plus d'un millier de robots sont déjà en service.",
+      "limite": "Coût d'investissement élevé et nouvelles tâches de suivi des données : le gain de temps dépend de l'organisation de la ferme.",
+      "menaces": ["releve"],
+      "effets": ["attract", "rendement"],
+      "source": {
+        "org": "Agroscope · Recherche Agronomique Suisse",
+        "label": "Qualité du lait avec robot de traite",
+        "url": "https://www.agrarforschungschweiz.ch/wp-content/uploads/pdf_archive/2013_06_f_1887.pdf"
+      }
+    },
+    {
+      "id": "sante",
+      "l": ["Détection précoce"],
+      "tag": "Résilience · santé animale",
+      "titre": "Détection précoce : repérer la maladie avant les symptômes",
+      "chiffre": "5 jours",
+      "chiffre_label": "d'avance moyenne avant le diagnostic clinique",
+      "resume": "Des capteurs connectés (collier ou licol, comme le système suisse RumiWatch) mesurent en continu la rumination et l'activité des vaches. Une baisse anormale alerte l'éleveur plusieurs jours avant la maladie déclarée, permettant d'intervenir plus tôt et plus légèrement.",
+      "limite": "Tous les capteurs du marché ne se valent pas : une validation indépendante reste indispensable (18 sur 129 validés dans la littérature).",
+      "menaces": ["pertes"],
+      "effets": ["resil", "rendement"],
+      "source": {
+        "org": "Agroscope · Recherche Agronomique Suisse",
+        "label": "Le système RumiWatch pour la santé des vaches laitières",
+        "url": "https://www.agrarforschungschweiz.ch/fr/2021/03/le-systeme-rumiwatch-surveillance-automatisee-de-lalimentation-et-de-la-sante-des-vaches-laitieres/"
+      }
+    },
+    {
+      "id": "precision",
+      "l": ["Agriculture de précision"],
+      "tag": "Rendement · environnement",
+      "titre": "Agriculture de précision : traiter la plante, pas tout le champ",
+      "chiffre": "−70 %",
+      "chiffre_label": "d'herbicides en pulvérisation ciblée (essais Ecorobotix)",
+      "resume": "Caméras embarquées et robots autonomes identifient chaque adventice pour ne traiter que la zone nécessaire. Déjà testée en Suisse (notamment par Agroscope et l'entreprise vaudoise Ecorobotix), cette approche maintient le rendement tout en répondant aux exigences environnementales.",
+      "limite": "Rentabilité plus délicate sur les très petites parcelles ; le gain dépend de la pression des mauvaises herbes.",
+      "menaces": ["pertes", "import"],
+      "effets": ["rendement", "intrants"],
+      "source": {
+        "org": "Agroscope · Recherche Agronomique Suisse",
+        "label": "Robot phytosanitaire de spot-spraying dans les cultures",
+        "url": "https://www.agrarforschungschweiz.ch/fr/2024/05/protection-durable-des-plantes-dans-les-cultures-maraicheres-avec-le-nouveau-robot-phytosanitaire-de-spot-spraying/"
+      }
+    },
+    {
+      "id": "eau",
+      "l": ["Goutte-à-goutte"],
+      "tag": "Résilience · climat",
+      "titre": "Gestion de l'eau : chaque goutte au pied de la plante",
+      "chiffre": "+35 à 40 %",
+      "chiffre_label": "de besoins d'irrigation estimés en Suisse d'ici 2050",
+      "resume": "Piloté par des sondes d'humidité du sol, le goutte-à-goutte apporte l'eau directement aux racines en limitant évaporation et ruissellement. À volume d'eau égal, c'est la méthode d'irrigation qui sécurise le mieux les rendements face aux étés secs.",
+      "limite": "Coût d'installation initial ; l'efficacité dépend autant du pilotage par sondes que du matériel lui-même.",
+      "menaces": ["chaleur"],
+      "effets": ["resil", "rendement", "intrants"],
+      "source": {
+        "org": "OFAG (Confédération suisse)",
+        "label": "Guide de l'irrigation (2024)",
+        "url": "https://www.blw.admin.ch/dam/fr/sd-web/bFFrHxh6EErQ/Guide%20de%20l%27irrigation_20241105.pdf"
+      }
+    },
+    {
+      "id": "selection",
+      "l": ["Sélection rapide"],
+      "tag": "Adaptation au climat",
+      "titre": "Sélection variétale : des plantes adaptées plus vite",
+      "chiffre": "6 générations",
+      "chiffre_label": "par an sous LED (contre 2 à 3 en serre classique)",
+      "resume": "Créer des variétés tolérantes à la chaleur ou aux maladies prend habituellement une décennie. L'éclairage LED prolongé en serre (speed breeding) accélère le cycle des céréales et légumineuses, complétant les programmes suisses de sélection d'Agroscope.",
+      "limite": "Technique surtout adaptée aux espèces à cycle court ; les essais en plein champ restent indispensables pour valider la robustesse.",
+      "menaces": ["chaleur", "pertes", "import"],
+      "effets": ["resil", "rendement"],
+      "source": {
+        "org": "Agroscope · Recherche Agronomique Suisse",
+        "label": "Davantage de rendement et de résistance grâce à la sélection",
+        "url": "https://www.agrarforschungschweiz.ch/fr/2020/01/davantage-de-rendement-et-de-resistance-grace-a-la-selection/"
+      }
+    }
+  ]
+}

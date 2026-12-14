@@ -194,113 +194,13 @@
 
       <div class="card" id="card-techno">
         <h3>Technologies agricoles : état de l'art</h3>
-        <p class="sub">Cinq technologies, la menace qu'elles traitent et ce qu'elles apportent. Survolez une ligne pour la
-          suivre, cliquez pour lire la fiche.</p>
+        <p class="sub">Cliquez sur une technologie, une menace ou un effet pour explorer les pistes concrètes existantes en Suisse.</p>
         <div class="chart" id="techno-carte"></div>
-        <div class="techno-fiches">
+        <div class="techno-detail" id="techno-detail" aria-live="polite"></div>
 
-        <article class="techno-fiche" id="techno-auto">
-          <div class="techno-texte">
-            <span class="tag">Attractivité · rendement</span>
-            <h4>Automatisation : la traite ne dicte plus l'horaire</h4>
-            <p>Avec un robot de traite, la vache vient se faire traire d'elle-même, jour et nuit. L'éleveur ne subit plus deux
-              astreintes fixes par jour : il surveille et intervient sur alerte. Une enquête bretonne sur 32 exploitations
-              mesure <strong>21 h d'astreinte en moins par semaine</strong> (7 h par travailleur). En Suisse, Lely annonce
-              à lui seul plus de 1 000 robots de traite installés.</p>
-            <p class="techno-limite">Limites : coût d'investissement élevé, nouvelles tâches de gestion des données ; le gain
-              de temps n'est pas automatique.</p>
-            <ul class="refs">
-              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1016/j.jrurstud.2015.08.004" target="_blank" rel="noopener">Hansen (2015), Robotic milking: farmer experiences and adoption rate in Jæren, Norway, <em>Journal of Rural Studies</em> 41</a></li>
-              <li><span class="ref-type inst">Institution</span> <a href="https://www.agrarforschungschweiz.ch/wp-content/uploads/pdf_archive/2013_06_f_1887.pdf" target="_blank" rel="noopener">Agroscope (2013), Qualité du lait de fromagerie avec robot de traite, <em>Recherche Agronomique Suisse</em></a></li>
-              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.reussir.fr/lait%2F/enquete-en-bretagne-des-marges-pour-reduire-son-temps-dastreinte" target="_blank" rel="noopener">Réussir Lait, Enquête en Bretagne : des marges pour réduire son temps d'astreinte</a></li>
-              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.pleinchamp.com/elevage/actualites/le-robot-contribue-t-il-a-la-qualite-de-vie-au-travail-des-eleveurs-laitiers" target="_blank" rel="noopener">Pleinchamp, Le robot contribue-t-il à la qualité de vie au travail des éleveurs laitiers ?</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="techno-fiche" id="techno-sante">
-          <div class="techno-texte">
-            <span class="tag">Résilience</span>
-            <h4>Détection précoce : la vache « parle » avant d'être malade</h4>
-            <p>Un collier mesure en continu la rumination et l'activité. Chez 403 vaches malades (cétose, métrite), ces
-              deux signaux baissent <strong>dès 5 jours avant le diagnostic</strong>, avec l'écart maximal 3 jours avant
-              pour la rumination. Ces jours gagnés permettent de traiter plus tôt, et moins lourdement.</p>
-            <p class="techno-limite">Limites : sur 129 capteurs vendus pour le bien-être des vaches laitières, seuls 18 ont
-              été validés de façon indépendante (Stygar et al., 2021).</p>
-            <ul class="refs">
-              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1017/S0022029917000176" target="_blank" rel="noopener">Steensels et al. (2017), Towards practical application of sensors for monitoring animal health, <em>Journal of Dairy Research</em> 84(2), p. 132–138</a></li>
-              <li><span class="ref-type sci">Article</span> <a href="https://ecommons.cornell.edu/entities/publication/c3807987-3330-4522-8683-3e4bc85329ae" target="_blank" rel="noopener">Stangaferro et al. (2016), Use of rumination and activity monitoring for the identification of dairy cows with health disorders, <em>Journal of Dairy Science</em> 99</a></li>
-              <li><span class="ref-type sci">Revue</span> <a href="https://doi.org/10.3389/fvets.2021.634338" target="_blank" rel="noopener">Stygar et al. (2021), A systematic review on commercially available and validated sensor technologies for welfare assessment of dairy cattle, <em>Frontiers in Veterinary Science</em> 8</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="techno-fiche" id="techno-precision">
-          <div class="techno-texte">
-            <span class="tag">Rendement · environnement</span>
-            <h4>Agriculture de précision : traiter la plante, pas le champ</h4>
-            <p>Caméras et algorithmes repèrent chaque adventice et ne pulvérisent que là où il le faut. Le pulvérisateur ARA
-              de l'entreprise vaudoise Ecorobotix, testé sur 40 ha de haricots, a réduit les matières actives de
-              <strong>70 %</strong> et la surface traitée de jusqu'à 85 %, avec une efficacité de désherbage comparable.
-              Selon une étude publiée en 2026 dans <em>PNAS</em>, le smart farming est déjà rentable sur 42 % des terres
-              cultivées du monde, surtout là où les règles environnementales sont strictes, comme en Suisse.</p>
-            <p class="techno-limite">Limites : le gain dépend de la densité de mauvaises herbes ; la rentabilité est plus
-              faible sur les petites parcelles.</p>
-            <ul class="refs">
-              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1073/pnas.1707462114" target="_blank" rel="noopener">Walter, Finger, Huber, Buchmann (2017), Smart farming is key to developing sustainable agriculture, <em>PNAS</em> 114(24) (ETH Zurich)</a></li>
-              <li><span class="ref-type sci">Revue</span> <a href="https://doi.org/10.1146/annurev-resource-100518-093929" target="_blank" rel="noopener">Finger, Swinton, El Benni, Walter (2019), Precision farming at the nexus of agricultural production and the environment, <em>Annual Review of Resource Economics</em> 11</a></li>
-              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1073/pnas.2530081123" target="_blank" rel="noopener">Roman et al. (2026), Modeling the global potential of smart farming innovations, <em>PNAS</em> 123(43)</a></li>
-              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/agroscope/en/home/themen/wirtschaft-technik/smart-farming/swiss-future-farm.html" target="_blank" rel="noopener">Agroscope, Swiss Future Farm (Tänikon) : ferme de démonstration du smart farming</a></li>
-              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.pleinchamp.com/actualite/ecorobotix-permet-de-reduire-de-70-l-apport-d-herbicides-sur-haricots" target="_blank" rel="noopener">Pleinchamp, Ecorobotix permet de réduire de 70 % l'apport d'herbicides sur haricots</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="techno-fiche" id="techno-eau">
-          <div class="techno-texte">
-            <span class="tag">Résilience</span>
-            <h4>Gestion de l'eau : chaque goutte au pied de la plante</h4>
-            <p>Le goutte-à-goutte, piloté par des sondes d'humidité du sol, apporte l'eau directement aux racines et limite
-              évaporation et ruissellement. Une méta-analyse mondiale montre qu'à apport égal, il <strong>augmente le
-              rendement</strong> par rapport à toutes les autres méthodes d'irrigation. En Suisse, les besoins
-              d'irrigation pourraient croître de 35 à 40 % d'ici 2050 sans mesures pour le climat.</p>
-            <p class="techno-limite">Limites : coût d'installation, et aucune méthode ne garantit à elle seule une bonne
-              efficacité : le pilotage compte autant que le matériel (FAO).</p>
-            <ul class="refs">
-              <li><span class="ref-type sci">Revue</span> <a href="https://doi.org/10.3390/w15091733" target="_blank" rel="noopener">Yang et al. (2023), Review on drip irrigation: impact on crop yield, quality, and water productivity in China, <em>Water</em> 15(9)</a></li>
-              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/agroscope/en/home/themen/umwelt-ressourcen/klima-lufthygiene/landwirtschaft-im-klimawandel/swissirrigationinfo.html" target="_blank" rel="noopener">Agroscope, How much water does Swiss agriculture need now and in the future? (SwissIrrigationInfo)</a></li>
-              <li><span class="ref-type inst">Institution</span> <a href="https://www.blw.admin.ch/dam/fr/sd-web/bFFrHxh6EErQ/Guide%20de%20l'irrigation_20241105.pdf" target="_blank" rel="noopener">OFAG (2024), Guide de l'irrigation</a></li>
-              <li><span class="ref-type blog">Presse spécialisée</span> <a href="https://www.bfh.ch/hafl/fr/actualites/news/2024/ouvrir-les-vannes-mais-durablement/" target="_blank" rel="noopener">BFH-HAFL (2024), Ouvrir les vannes, mais durablement</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="techno-fiche" id="techno-selection">
-          <div class="techno-texte">
-            <span class="tag">Adaptation au climat</span>
-            <h4>Sélection : des variétés prêtes plus vite</h4>
-            <p>Créer une variété adaptée à la chaleur prend du temps, car il faut enchaîner les générations de plantes. Le
-              <em>speed breeding</em> (éclairage LED prolongé en serre) permet jusqu'à <strong>6 générations par an</strong>
-              pour le blé, l'orge ou le pois, contre 2 à 3 en serre classique. Agroscope sélectionne déjà du soja tolérant
-              au froid et des blés robustes, et sa feuille de route 2035 fait des variétés résistantes à la sécheresse et à
-              la chaleur un pilier des grandes cultures.</p>
-            <p class="techno-limite">Limites : ces chiffres valent pour les variétés à cycle court ; la tolérance à la
-              sécheresse n'est pas encore évaluée dans les essais variétaux suisses.</p>
-            <ul class="refs">
-              <li><span class="ref-type sci">Article</span> <a href="https://doi.org/10.1038/s41477-017-0083-8" target="_blank" rel="noopener">Watson et al. (2018), Speed breeding is a powerful tool to accelerate crop research and breeding, <em>Nature Plants</em> 4</a></li>
-              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/dam/agroscope/fr/dokumente/aktuell/kurznews/2024/flyer-studie-klimaresilienter-ackerbau-2035.pdf.download.pdf/A5-Wickelfalz-Flyer-Klimaresilienter_Ackerbau-F-7_2_24-DD.pdf" target="_blank" rel="noopener">Agroscope (2024), Grandes cultures résilientes au climat à l'horizon 2035</a></li>
-              <li><span class="ref-type inst">Institution</span> <a href="https://www.agroscope.admin.ch/agroscope/en/home/themen/pflanzenbau/pflanzenzuechtung/ackerpflanzen/selection_soja.html" target="_blank" rel="noopener">Agroscope, Sélection du soja (tolérance au froid, depuis 1981)</a></li>
-              <li><span class="ref-type blog">Presse</span> <a href="https://www.swissinfo.ch/fre/sci-tech/sant%c3%a9-des-plantes_nous-avons-tout-int%c3%a9r%c3%aat-%c3%a0-en-savoir-plus-sur-le-bl%c3%a9-et-vite/45770360" target="_blank" rel="noopener">Swissinfo, Santé des plantes : « Nous avons tout intérêt à en savoir plus sur le blé, et vite »</a></li>
-            </ul>
-          </div>
-        </article>
-
-        </div>
-
-        <p class="takeaway">Aucune de ces technologies ne remplace les autres : l'automatisation répond surtout à la relève,
+        <p class="takeaway">Aucune de ces pistes ne remplace les autres : l'automatisation répond surtout à la relève,
           l'eau et la sélection au climat, la détection et la précision aux pertes. C'est leur combinaison qui fait la résilience.</p>
-        <p class="note">Pour la stratégie fédérale : <a href="https://www.blw.admin.ch/dam/fr/sd-web/iouTWN01Jjew/20240220_Digitalisierungsstrategie%20BLW_FR.pdf" target="_blank" rel="noopener">stratégie de numérisation de l'OFAG (2024)</a>
-          et <a href="https://agrarforschungschweiz.ch/en/2026/04/the-digital-transformation-of-the-swiss-agrifood-sector/" target="_blank" rel="noopener">Agrarforschung Schweiz (2026), The digital transformation of the Swiss agrifood sector</a>.</p>
+        <p class="note">Pour la stratégie fédérale d'ensemble : <a href="https://www.blw.admin.ch/dam/fr/sd-web/iouTWN01Jjew/20240220_Digitalisierungsstrategie%20BLW_FR.pdf" target="_blank" rel="noopener">stratégie de numérisation de l'OFAG (2024)</a>.</p>
       </div>
 
     </div>
@@ -317,12 +217,14 @@
       </header>
 
       <div class="card" id="card-sim">
+        <h3>Projection à 2055 : quelle autosuffisance dans 30 ans ?</h3>
+        <p class="sub">Taux d'auto-approvisionnement net projeté sur 30 ans selon vos hypothèses. Sélectionnez un scénario ou ajustez les leviers.</p>
         <div class="controls presets" id="sim-presets"></div>
         <div class="sim-layout">
           <div class="sim-controls" id="sim-controls"></div>
-          <div>
-            <div class="sim-result" id="sim-result"></div>
+          <div class="sim-stage">
             <div class="chart" id="sim-chart"></div>
+            <div class="sim-result" id="sim-result" aria-live="polite"></div>
             <div class="assumptions" id="sim-assumptions"></div>
           </div>
         </div>
@@ -351,7 +253,7 @@
       <p>Sources de données :</p>
       <ul>
         <li>Office fédéral de la statistique (OFS) : relevé des structures agricoles, comptes économiques de l'agriculture, statistique de la superficie, population et scénarios démographiques, salaires, formation professionnelle initiale.</li>
-        <li>Office fédéral de l'agriculture (OFAG) / Agristat / Agroscope : Rapport agricole 2025 (revenus, auto-approvisionnement).</li>
+        <li>Office fédéral de l'agriculture (OFAG) / Agristat / Agroscope : Rapport agricole 2025 (revenus, auto-approvisionnement), Guide de l'irrigation (2024), Stratégie de numérisation (2024) et articles <em>Recherche Agronomique Suisse</em> (technologies agricoles).</li>
         <li>FAOSTAT : bilans alimentaires. FAO EcoCrop : exigences climatiques des cultures. ISTAT : cultures par région (Sicile).</li>
         <li>Images satellites : Copernicus Sentinel-2, traitées avec Google Earth Engine.</li>
         <li>MétéoSuisse : séries climatiques homogènes NBCN ; scénarios climatiques CH2018.</li>

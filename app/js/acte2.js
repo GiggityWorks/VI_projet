@@ -158,9 +158,6 @@ export function miroir(r) {
       g.append("text").attr("x", x(d.d) + (d.d < 0 ? -4 : 4)).attr("y", y0 + bh / 2).attr("dy", "0.35em").attr("text-anchor", d.d < 0 ? "end" : "start")
         .attr("class", "label-2").style("font-size", "11px").text(`${fmtSigned(d.d, 1)} %`);
       g.append("text").attr("x", -m.left).attr("y", y0 + bh / 2).attr("dy", "0.35em").attr("class", "label-ink").style("font-size", "12px").text(d.lib);
-      g.append("rect").attr("x", -m.left).attr("y", y0).attr("width", W).attr("height", bh).style("fill", "transparent")
-        .on("pointermove", (ev) => showTip(ev, `${d.lib}, Sicile`, [{ label: A0, value: `${fmt1(d.s[A0])} t/ha` }, { label: A1, value: `${fmt1(d.s[A1])} t/ha` }]))
-        .on("pointerleave", hideTip);
     }
   });
   const baisses = rows.filter((d) => d.d < 0);
@@ -176,39 +173,39 @@ export function assiette(a) {
   const ctl = document.getElementById("assiette-controls");
   const plate = document.getElementById("plate");
   const side = document.getElementById("assiette-side");
-  const K = a.kcal_annee, own = a.taa_net, feed = a.taa_brut - a.taa_net, imp = 100 - a.taa_brut;
+  const K = a.kcal_annee, own = a.taa_net, imp = 100 - a.taa_net;
   const state = { r: 0 };
   const out = el("span", { class: "yearbadge", style: "min-width:3.4em" });
   const slider = el("input", { type: "range", min: 0, max: 100, step: 5, value: 0, "aria-label": "Baisse des importations en %" });
   slider.addEventListener("input", () => { state.r = +slider.value; update(); });
   ctl.append(el("label", {}, [document.createTextNode("Baisse des importations"), slider, out]));
 
-  const COL = { own: "var(--s1)", feed: "var(--s3)", imp: "var(--s2)" };
+  const COL = { own: "var(--s1)", imp: "var(--s2)" };
   legend(document.getElementById("assiette-legend"), [
-    { label: `Produit en Suisse avec des ressources suisses (${fmtPct(own, 1)})`, color: COL.own },
-    { label: `Produit en Suisse avec des aliments importés pour le bétail (${fmtPct(feed, 1)})`, color: COL.feed },
-    { label: `Importé (${fmtPct(imp, 1)})`, color: COL.imp },
+    { label: `Production suisse nette (${fmtPct(own, 1)})`, color: COL.own },
+    { label: `Dépend des importations — aliments et fourrages (${fmtPct(imp, 1)})`, color: COL.imp },
     { label: "Part perdue", color: "var(--neutral-2)" },
   ]);
 
   // l'assiette : un disque partagé selon l'origine des calories ; les parts perdues restent en creux
   const S = 300, R = S / 2, rIn = R * 0.82;
   const svg = d3.select(plate).append("svg").attr("viewBox", `0 0 ${S} ${S}`).attr("role", "img")
-    .attr("aria-label", "Assiette suisse : part produite en Suisse et part importée");
+    .attr("aria-label", "Assiette suisse : part produite en Suisse (net) et part importée");
   const g = svg.append("g").attr("transform", `translate(${R},${R})`);
   g.append("circle").attr("r", R - 1).style("fill", "var(--surface)").style("stroke", "var(--ink)").style("stroke-width", 2);
   g.append("circle").attr("r", rIn + 4).style("fill", "none").style("stroke", "var(--grid)").style("stroke-width", 1.5);
   const arc = d3.arc().innerRadius(0).outerRadius(rIn);
   const slices = g.append("g");
 
-  const kcalAt = (r) => (K * (own + (feed + imp) * (1 - r / 100))) / 100;
+  const kcalAt = (r) => (K * (own + imp * (1 - r / 100))) / 100;
   const gauge = el("div", { class: "gauge" });
   const update = () => {
     const keep = 1 - state.r / 100;
     out.textContent = state.r ? `−${state.r} %` : "0 %";
     const parts = [
-      { k: "own", v: own, plein: true }, { k: "feed", v: feed * keep, plein: true }, { k: "feed", v: feed * (1 - keep), plein: false },
-      { k: "imp", v: imp * keep, plein: true }, { k: "imp", v: imp * (1 - keep), plein: false },
+      { k: "own", v: own, plein: true },
+      { k: "imp", v: imp * keep, plein: true },
+      { k: "imp", v: imp * (1 - keep), plein: false },
     ];
     const pie = d3.pie().sort(null).value((d) => d.v)(parts);
     slices.selectAll("path").data(pie).join("path").attr("d", arc)
@@ -247,5 +244,5 @@ export function assiette(a) {
     `Frontières fermées, la production suisse fournirait environ ${fmtInt(kcalAt(100))} kcal par personne et par jour (à peine plus de ${fmt1(kcalAt(100) / REPAS)} repas), ` +
     `sous le seuil humanitaire de ${fmtInt(a.seuil_humanitaire)} kcal. Il faudrait réorganiser la production (moins de bétail, plus de cultures pour l'alimentation humaine) et puiser dans les réserves obligatoires.`;
   dataTable(document.getElementById("card-assiette"), ["Baisse des importations", "Repas / personne / jour", "kcal / personne / jour", "Part de l'assiette actuelle"],
-    [0, 25, 50, 75, 100].map((r) => [`−${r} %`, fmt1(kcalAt(r) / REPAS), fmtInt(kcalAt(r)), fmtPct(own + (feed + imp) * (1 - r / 100))]));
+    [0, 25, 50, 75, 100].map((r) => [`−${r} %`, fmt1(kcalAt(r) / REPAS), fmtInt(kcalAt(r)), fmtPct(own + imp * (1 - r / 100))]));
 }

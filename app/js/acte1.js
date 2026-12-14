@@ -37,10 +37,16 @@ const SOL = {
   "Surfaces improductives": ["Improductif", "var(--neutral-2)"],
 };
 export function sol(s) {
-  const nodes = [" 1985", " 2018"].flatMap((suf) => Object.values(SOL).map(([n, c]) => ({ name: n + suf, label: n, color: c })));
-  const links = s.transitions.map((t) => ({ source: SOL[t.de][0] + " 1985", target: SOL[t.vers][0] + " 2018", value: t.ha, color: SOL[t.de][1] }));
+  const SOL_LAB = {
+    "Surfaces d'habitat et d'infrastructure": ["Habitat, infrastructures", "var(--s2)"],
+    "Surfaces agricoles": ["Agriculture", "var(--s3)"],
+    "Surfaces boisées": ["Forêt", "var(--neutral)"],
+    "Surfaces improductives": ["Improductif", "var(--neutral-2)"],
+  };
+  const nodes = [" 1985", " 2018"].flatMap((suf) => Object.values(SOL_LAB).map(([n, c]) => ({ name: n + suf, label: n, color: c })));
+  const links = s.transitions.map((t) => ({ source: SOL_LAB[t.de][0] + " 1985", target: SOL_LAB[t.vers][0] + " 2018", value: t.ha, color: SOL_LAB[t.de][1] }));
   sankeyChart(document.getElementById("sol-sankey"), nodes, links, { height: 360, unit: "hectares", format: (v) => `${fmtInt(v)} ha`,
-    marginLeft: 280, marginRight: 290, columns: ["1985", "2018"], ariaLabel: "Transitions d'utilisation du sol entre 1985 et 2018" });
+    marginLeft: 215, marginRight: 225, columns: ["1985", "2018"], ariaLabel: "Transitions d'utilisation du sol entre 1985 et 2018" });
   const ag = (vers) => s.transitions.find((t) => t.de === "Surfaces agricoles" && t.vers === vers)?.ha ?? 0;
   const ag85 = d3.sum(s.transitions.filter((t) => t.de === "Surfaces agricoles"), (t) => t.ha);
   const ag18 = d3.sum(s.transitions.filter((t) => t.vers === "Surfaces agricoles"), (t) => t.ha);
@@ -112,14 +118,21 @@ export function taa(t) {
     g.append("text").attr("x", x(100)).attr("y", -10).attr("text-anchor", "middle").attr("class", "label-2").text("100 % = autosuffisance");
     const bw = Math.min(16, y.bandwidth() * (narrow ? 0.45 : 1));
     const by = (r) => y(r.lib) + (narrow ? y.bandwidth() - bw - 4 : (y.bandwidth() - bw) / 2);
+    const hasProd = rows.some((r) => r.lib === state.prod);
+    const barOp = (r) => (!hasProd || r.lib === state.prod ? 1 : 0.3);
     g.selectAll("rect.bar").data(rows).join("rect").attr("class", "bar").attr("x", 0).attr("y", by).attr("height", bw)
       .attr("width", (r) => x(r.v)).attr("rx", 3).style("fill", (r) => (VEGETAL.has(r.lib) ? "var(--s3)" : "var(--s1)"))
-      .style("cursor", "pointer").style("filter", (r) => (r.lib === state.prod ? "brightness(1.45) saturate(0.85)" : null))
+      .style("cursor", "pointer")
+      .style("opacity", barOp)
       .on("click", (ev, r) => { state.prod = r.lib; selP.value = r.lib; rerender(); drawEvol(); })
+      .on("pointerenter", function (ev, r) { if (hasProd && r.lib !== state.prod) d3.select(this).style("opacity", 0.72); })
       .on("pointermove", (ev, r) => showTip(ev, `${r.lib}, ${state.year}`, [{ label: "Auto-approvisionnement", value: fmtPct(r.v, 1) },
         { label: `Évolution depuis ${years[0]}`, value: `${fmtSigned(r.v - r.v0, 1)} pts` }]))
-      .on("pointerleave", hideTip);
-    g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").style("font-weight", 500).style("font-size", "12px")
+      .on("pointerleave", function (ev, r) { hideTip(); d3.select(this).style("opacity", barOp(r)); });
+    g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib")
+      .style("font-weight", (r) => (r.lib === state.prod ? 800 : 500))
+      .style("opacity", (r) => (!hasProd || r.lib === state.prod ? 1 : 0.75))
+      .style("font-size", "12px")
       .attr("x", narrow ? 0 : -8).attr("y", (r) => (narrow ? by(r) - 5 : y(r.lib) + y.bandwidth() / 2))
       .attr("dy", narrow ? 0 : "0.35em").attr("text-anchor", narrow ? "start" : "end").text((r) => r.lib);
     // repères des pourcentages (grille et ligne des 100 %) dessinés par-dessus les barres
@@ -145,13 +158,19 @@ export function taa(t) {
 }
 
 /* ---------------- 4a. âge des chef·fes d'exploitation : tranches de 10 ans, 2025 (barres) et 2000 (contour), OFS ---------------- */
-const TRANCHES = [["< 30", ["< 25", "25–29"]], ["30–39", ["30–34", "35–39"]], ["40–49", ["40–44", "45–49"]],
-  ["50–59", ["50–54", "55–59"]], ["60 +", ["60–64", "65 +"]]];
+const TRANCHES = [
+  ["< 25", ["< 25"]],
+  ["25–34", ["25–29", "30–34"]],
+  ["35–44", ["35–39", "40–44"]],
+  ["45–54", ["45–49", "50–54"]],
+  ["55–64", ["55–59", "60–64"]],
+  ["65 +", ["65 +"]],
+];
 export function pyramide(p) {
   const node = document.getElementById("pyramide");
   const holder = el("div");
   node.append(holder);
-  const [A0, A1] = Object.keys(p.parts).sort();   // ex. 2000, 2025
+  const [A0, A1] = Object.keys(p.parts).sort(); // ex. 2000, 2025
   const regroupe = (P) => TRANCHES.map(([, cl]) => d3.sum(cl, (c) => P[p.classes.indexOf(c)]));
   const P0 = regroupe(p.parts[A0]), P1 = regroupe(p.parts[A1]), C = TRANCHES.map(([t]) => t);
   legend(node, [{ label: A1, color: "var(--s1)" }, { label: `${A0} (contour)`, color: "var(--ink-2)", type: "dash" }]);
@@ -177,10 +196,11 @@ export function pyramide(p) {
         .on("pointerleave", hideTip);
     });
   });
-  // un seul chiffre sous le graphique
-  const plus50 = (P) => P[3] + P[4];
-  document.getElementById("pyramide-stat").append(el("div", {}, [el("div", { class: "big", text: fmtPct(plus50(P1)) }),
-    el("div", { class: "lbl", text: `des chef·fes d'exploitation ont 50 ans ou plus en ${A1} (${fmtPct(plus50(P0))} en ${A0})` })]));
+  // un seul chiffre sous le graphique (calculé sur les tranches 5 ans brutes : 50 ans et plus)
+  const idx50 = ["50–54", "55–59", "60–64", "65 +"].map((c) => p.classes.indexOf(c));
+  const plus50 = (P) => d3.sum(idx50, (i) => P[i]);
+  document.getElementById("pyramide-stat").append(el("div", {}, [el("div", { class: "big", text: fmtPct(plus50(p.parts[A1])) }),
+    el("div", { class: "lbl", text: `des chef·fes d'exploitation ont 50 ans ou plus en ${A1} (${fmtPct(plus50(p.parts[A0]))} en ${A0})` })]));
   dataTable(document.getElementById("card-pyramide"), ["Âge", `${A0} (%)`, `${A1} (%)`], C.map((c, i) => [c, fmt1(P0[i]), fmt1(P1[i])]));
 }
 
@@ -220,14 +240,21 @@ export function attractivite(s, rev, ap) {
     const y = d3.scaleBand().domain(rows.map((r) => r.lib)).range([0, rowH * rows.length]).padding(0.25);
     const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Entrées en apprentissage par métier");
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
+    const isAgri = (r) => r.d === ap.agriculture;
     g.selectAll("rect").data(rows).join("rect").attr("x", 0).attr("y", (r) => y(r.lib)).attr("height", y.bandwidth()).attr("width", (r) => x(r.n))
-      .style("fill", "var(--s1)")
-      .on("pointermove", (ev, r) => showTip(ev, r.lib, [{ label: `Entrées ${ya[L]}`, value: fmtInt(r.n) }, { label: `Évolution depuis ${B}`, value: `${fmtSigned(r.v)} %` }]))
-      .on("pointerleave", hideTip);
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : "var(--s1)"));
     g.selectAll("text.lib").data(rows).join("text").attr("class", "label-ink lib").attr("x", -8)
-      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").style("font-size", "12px").text((r) => r.lib);
+      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end")
+      .style("font-size", "12px")
+      .style("font-weight", (r) => (isAgri(r) ? 800 : 500))
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : null))
+      .text((r) => r.lib);
     g.selectAll("text.val").data(rows).join("text").attr("class", "label-2 val").attr("x", (r) => x(r.n) + 5)
-      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em").style("font-size", "12px").text((r) => fmtInt(r.n));
+      .attr("y", (r) => y(r.lib) + y.bandwidth() / 2).attr("dy", "0.35em")
+      .style("font-size", "12px")
+      .style("font-weight", (r) => (isAgri(r) ? 800 : 500))
+      .style("fill", (r) => (isAgri(r) ? "var(--accent)" : null))
+      .text((r) => fmtInt(r.n));
   });
   document.getElementById("attractivite-takeaway").textContent =
     "Peu de jeunes choisissent l'agriculture, bien moins que la plupart des autres métiers. Et le revenu reste bas : " +
