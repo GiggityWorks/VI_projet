@@ -159,7 +159,7 @@ export function taa(t) {
   drawEvol();
 }
 
-/* ---------------- 4a. âge des chef·fes d'exploitation : tranches de 10 ans, 2025 (barres) et 2000 (contour), OFS ---------------- */
+/* ---------------- 4a. âge des chef·fes d'exploitation : tranches de 10 ans, 2000 et 2025 côte à côte, OFS ---------------- */
 const TRANCHES = [
   ["< 25", ["< 25"]],
   ["25–34", ["25–29", "30–34"]],
@@ -175,12 +175,13 @@ export function pyramide(p) {
   const [A0, A1] = Object.keys(p.parts).sort(); // ex. 2000, 2025
   const regroupe = (P) => TRANCHES.map(([, cl]) => d3.sum(cl, (c) => P[p.classes.indexOf(c)]));
   const P0 = regroupe(p.parts[A0]), P1 = regroupe(p.parts[A1]), C = TRANCHES.map(([t]) => t);
-  legend(node, [{ label: A1, color: "var(--s1)" }, { label: `${A0} (contour)`, color: "var(--ink-2)", type: "dash" }]);
+  legend(node, [{ label: A0, color: "var(--neutral)" }, { label: A1, color: "var(--s1)" }]);
   responsive(holder, (W) => {
     holder.replaceChildren();
     const H = 260, m = { top: 18, right: 8, bottom: 30, left: 40 };
     const w = W - m.left - m.right, h = H - m.top - m.bottom;
     const x = d3.scaleBand().domain(C).range([0, w]).padding(0.2);
+    const xi = d3.scaleBand().domain([A0, A1]).range([0, x.bandwidth()]).padding(0.08);
     const y = d3.scaleLinear().domain([0, d3.max([...P0, ...P1])]).nice().range([h, 0]);
     const svg = d3.select(holder).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
       .attr("aria-label", `Part des chef·fes d'exploitation par tranche d'âge de 10 ans, ${A0} et ${A1}`);
@@ -190,11 +191,11 @@ export function pyramide(p) {
     g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).tickSize(0).tickPadding(8))
       .call((sl) => sl.select(".domain").remove()).call((sl) => sl.selectAll("text").attr("class", "label-ink").style("font-size", "12px"));
     C.forEach((c, i) => {
-      g.append("rect").attr("x", x(c)).attr("y", y(P1[i])).attr("width", x.bandwidth()).attr("height", h - y(P1[i])).style("fill", "var(--s1)");
-      g.append("rect").attr("x", x(c)).attr("y", y(P0[i])).attr("width", x.bandwidth()).attr("height", h - y(P0[i]))
-        .style("fill", "none").style("stroke", "var(--ink-2)").style("stroke-width", 1.5).style("stroke-dasharray", "4 3");
+      for (const [an, v, col] of [[A0, P0[i], "var(--neutral)"], [A1, P1[i], "var(--s1)"]]) {
+        g.append("rect").attr("x", x(c) + xi(an)).attr("y", y(v)).attr("width", xi.bandwidth()).attr("height", h - y(v)).style("fill", col);
+      }
       g.append("rect").attr("x", x(c) - (x.step() * x.paddingInner()) / 2).attr("y", 0).attr("width", x.step()).attr("height", h).style("fill", "transparent")
-        .on("pointermove", (ev) => showTip(ev, `${c} ans`, [{ label: A1, value: fmtPct(P1[i], 1), color: "var(--s1)" }, { label: A0, value: fmtPct(P0[i], 1) }]))
+        .on("pointermove", (ev) => showTip(ev, `${c} ans`, [{ label: A1, value: fmtPct(P1[i], 1), color: "var(--s1)" }, { label: A0, value: fmtPct(P0[i], 1), color: "var(--neutral)" }]))
         .on("pointerleave", hideTip);
     });
   });
