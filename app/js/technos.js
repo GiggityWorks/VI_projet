@@ -61,7 +61,7 @@ export function technos(data) {
       ]),
       el("div", { class: "techno-info-body" }, [
         el("p", { class: "techno-resume", text: tech.resume }),
-        el("p", { class: "techno-limite", text: `Point d'attention : ${tech.limite}` }),
+        el("p", { class: "techno-limite" }, [el("strong", { text: "Point d'attention : " }), tech.limite]),
         el("div", { class: "techno-card-foot" }, [
           el("span", { class: "techno-source-org", text: tech.source.org }),
           el("a", {
