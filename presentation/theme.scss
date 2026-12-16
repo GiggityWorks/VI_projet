@@ -1,0 +1,190 @@
+/*-- scss:defaults --*/
+// Même identité que l'app (style « Affiche suisse ») : Archivo extra-gras pour les titres et les chiffres,
+// Inter pour le texte, blanc + noir + rouge suisse, filets noirs, intercalaires en aplat.
+$font-family-sans-serif: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$presentation-heading-font: "Archivo Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$body-bg: #ffffff;
+$body-color: #111111;
+$link-color: #000000;
+$presentation-heading-color: #000000;
+$presentation-heading-font-weight: 800;
+$presentation-font-size-root: 27px;
+$presentation-h2-font-size: 1.75em;
+$presentation-h3-font-size: 1.05em;
+$presentation-heading-letter-spacing: -0.035em;
+$presentation-heading-line-height: 1.02;
+$presentation-heading-text-transform: none;
+
+/*-- scss:rules --*/
+:root { --rouge: #e30613; --bleu: #0057b8; --vert: #009a6e; --gris: #666666; --gris-ref: #9e9e9e; }
+
+.reveal .slides section { text-align: left; }
+.reveal h2 { margin: 0 0 0.5em; max-width: 21em; }
+.reveal h3 { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.25em; }
+.reveal p { margin: 0.3em 0; line-height: 1.38; }
+.reveal ul { margin: 0.2em 0 0.2em 1em; }
+.reveal li { margin: 0.18em 0; line-height: 1.35; }
+.reveal strong { font-weight: 700; color: #000; }
+.reveal img { margin: 0; border: 0; box-shadow: none; }
+.reveal a { text-decoration: underline; text-decoration-thickness: 2px; }
+
+// partie en cours, au-dessus du titre (comme les « actes » de l'app)
+.reveal section.k1 h2::before, .reveal section.k2 h2::before, .reveal section.k4 h2::before, .reveal section.kA h2::before {
+  display: block; margin-bottom: 0.75em; padding-left: 1.15em;
+  font-size: 0.34em; font-weight: 700; letter-spacing: 0; line-height: 1.2; color: var(--rouge);
+  background: linear-gradient(var(--rouge), var(--rouge)) no-repeat left 0.12em / 0.72em 0.72em;
+}
+.reveal section.k1 h2::before { content: "1 · Contexte"; }
+.reveal section.k2 h2::before { content: "2 · Public cible et personas"; }
+.reveal section.k4 h2::before { content: "4 · Nos choix"; }
+.reveal section.kA h2::before { content: "Annexe"; color: var(--gris); background-image: linear-gradient(var(--gris), var(--gris)); }
+
+// texte d'explication sous le titre
+.reveal .lead p { font-size: 0.95em; line-height: 1.4; max-width: 40em; }
+.reveal .petit p, .reveal p.petit { font-size: 0.72em; color: #333; line-height: 1.35; }
+
+// source en bas de diapo
+.reveal .source { position: absolute; bottom: 0; left: 0; right: 3.6em; font-size: 0.47em; color: var(--gris); line-height: 1.3; }
+html.print-pdf .reveal .source { bottom: 46px; }
+.reveal .slide-number { font-size: 0.45em; color: var(--gris); background: none; }
+
+// grands chiffres
+.reveal .chiffre p { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 2.1em; line-height: 1;
+  letter-spacing: -0.04em; color: var(--rouge); margin: 0.45em 0 0.08em; }
+.reveal .chiffre.noir p { color: #000; }
+.reveal .chiffre.bleu p { color: var(--bleu); }
+.reveal .chiffre:first-child p { margin-top: 0; }
+.reveal .legende p { font-size: 0.75em; color: #333; line-height: 1.3; margin: 0; }
+
+// filet noir au-dessus d'un bloc
+.reveal .bloc { border-top: 6px solid #000; padding-top: 0.45em; }
+.reveal .bloc.rouge { border-top-color: var(--rouge); }
+.reveal .etiquette p, .reveal span.etiquette { font-size: 0.62em; font-weight: 700; color: var(--rouge); margin: 0 0 0.2em; }
+.reveal .bloc p, .reveal .bloc li { font-size: 0.86em; }
+
+// à retenir / conséquence
+.reveal .donc { border-top: 4px solid var(--rouge); padding-top: 0.4em; margin-top: 0.9em; }
+.reveal .donc p { font-weight: 700; font-size: 0.85em; line-height: 1.35; }
+
+// barre 46 % / 54 %
+.reveal .barre { display: flex; height: 2.9em; margin: 0.9em 0 0.3em; font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; color: #fff; font-size: 1.15em; }
+.reveal .barre div { display: flex; align-items: center; padding-left: 0.5em; }
+.reveal .barre .suisse { background: var(--bleu); }
+.reveal .barre .etranger { background: var(--rouge); }
+.reveal .barre-legende { display: flex; font-size: 0.72em; font-weight: 700; margin-bottom: 1.6em; }
+.reveal .barre-legende div { padding-left: 0.1em; }
+
+// sommaire
+.reveal .sommaire { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9em; margin-top: 2.6em; }
+.reveal .sommaire .item { border-top: 6px solid #000; padding-top: 0.5em; }
+.reveal .sommaire .item.demo { border-top-color: var(--rouge); }
+.reveal .sommaire .num { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 3.6em; line-height: 1; color: var(--rouge); }
+.reveal .sommaire .nom { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.3em; letter-spacing: -0.02em; margin-top: 0.3em; line-height: 1.1; }
+.reveal .sommaire .quoi { font-size: 0.85em; color: #333; margin-top: 0.35em; line-height: 1.35; }
+
+// quatre colonnes (piliers, actes)
+.reveal .quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75em; margin-top: 0.6em; }
+.reveal .quatre .bloc p { font-size: 0.82em; }
+.reveal .num-rouge { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; color: var(--rouge); font-size: 1.6em; line-height: 1; display: block; margin-bottom: 0.15em; }
+.reveal .titre-bloc { display: block; font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; letter-spacing: -0.015em; font-size: 1.15em; line-height: 1.12; margin-bottom: 0.3em; color: #000; }
+.reveal .pourquoi { display: block; margin-top: 0.45em; color: var(--rouge); font-weight: 700; }
+
+// personas
+.reveal .persona { display: grid; grid-template-columns: 0.85fr 2.15fr; gap: 1.3em; }
+.reveal .avatar { width: 3.4em; height: 3.4em; background: var(--rouge); color: #fff; font-family: "Archivo Variable", Helvetica, Arial, sans-serif;
+  font-weight: 800; font-size: 1.5em; display: flex; align-items: center; justify-content: center; }
+.reveal .avatar.bleu { background: var(--bleu); }
+.reveal .persona .nom { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.6em; letter-spacing: -0.03em; margin-top: 0.35em; line-height: 1; }
+.reveal .persona .role { font-size: 0.78em; margin-top: 0.3em; line-height: 1.3; }
+.reveal .persona .type { font-size: 0.62em; font-weight: 700; color: var(--rouge); margin-top: 0.6em; }
+.reveal .grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em 1em; }
+.reveal .grille2 .bloc { border-top-width: 3px; padding-top: 0.3em; }
+.reveal .grille2 .bloc p { font-size: 0.78em; line-height: 1.36; }
+.reveal .grille2 .etiquette { color: #000; }
+
+// palette
+.reveal .sw { display: block; position: relative; padding-left: 1.6em; font-size: 0.78em; line-height: 1.3; margin-bottom: 0.65em; }
+.reveal .sw::before { content: ""; position: absolute; left: 0; top: 0.1em; width: 1.05em; height: 1.05em; background: var(--c); }
+
+// vignettes des graphiques
+.reveal .vignettes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55em 1em; }
+.reveal .vignette { border-top: 3px solid #000; padding-top: 0.3em; }
+.reveal .vignette img { width: 100%; height: 150px; object-fit: contain; object-position: left center; }
+.reveal .vignette p { font-size: 0.66em; line-height: 1.3; margin: 0.2em 0 0; }
+
+// tableaux
+.reveal table { font-size: 0.7em; border-collapse: separate; border-spacing: 0; width: 100%; margin: 0.2em 0 0; }
+.reveal table th { border-bottom: 4px solid #000 !important; text-align: left; padding: 0.35em 0.6em 0.35em 0; font-weight: 700; }
+.reveal table td { border-bottom: 2px solid #e2e2e2 !important; padding: 0.5em 0.6em 0.5em 0; vertical-align: top; line-height: 1.32; }
+.reveal table td:first-child { font-weight: 700; }
+
+// intercalaires pleine page
+.reveal section.divider h2 { color: #000; font-size: 3.6em; line-height: 0.95; letter-spacing: -0.045em; max-width: 9em; margin-top: 0.9em; }
+.reveal section.divider h2::before { content: "3"; display: block; color: var(--rouge); font-size: 0.62em; letter-spacing: -0.03em; margin-bottom: 0.12em; }
+.reveal section.divider .sous { border-top: 6px solid #000; margin-top: 0.9em; padding-top: 0.5em; max-width: 34em; }
+.reveal section.divider .sous p { font-size: 1.05em; font-weight: 600; margin: 0; }
+.reveal section.divider .lien p { font-size: 0.8em; font-weight: 700; margin-top: 1.6em; }
+.reveal section.divider .lien a { color: #000; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; }
+
+// couverture
+#couverture .kick p { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.68em; letter-spacing: 0; margin-top: 150px; }
+#couverture .kick p::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; background: var(--rouge); margin-right: 0.6em; vertical-align: -0.05em; }
+#couverture .grand-titre p { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 4.1em; letter-spacing: -0.05em; line-height: 0.92; color: #000; margin: 0.25em 0 0.3em; }
+#couverture .sous-titre p { font-size: 1em; max-width: 30em; line-height: 1.35; }
+#couverture .equipe { border-top: 6px solid #000; margin-top: 1.4em; padding-top: 0.5em; }
+#couverture .equipe p { font-size: 0.75em; font-weight: 700; margin: 0; }
+#couverture .equipe p + p { font-weight: 400; color: var(--gris); font-size: 0.62em; margin-top: 0.25em; }
+
+// références
+.reveal .refs p { font-size: 0.5em; line-height: 1.35; margin: 0.2em 0; padding-left: 1.2em; text-indent: -1.2em; }
+.reveal .refs .titre-refs p { font-size: 0.7em; font-weight: 700; margin-top: 0.6em; padding-left: 0; text-indent: 0; }
+
+
+// photo avec légende
+.reveal .photo img { width: 100%; height: 360px; object-fit: cover; }
+.reveal .photo p { font-size: 0.62em; line-height: 1.35; color: #333; margin-top: 0.35em; }
+.reveal .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; }
+.reveal .duo img { width: 100%; height: 200px; object-fit: cover; }
+.reveal .duo p { font-size: 0.58em; color: #333; margin: 0.15em 0 0; }
+
+// conclusion : trois blocs, merci
+.reveal .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9em; margin-top: 0.4em; }
+.reveal .trois .bloc p { font-size: 0.82em; }
+.reveal .merci p { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.7em; letter-spacing: -0.035em; margin-top: 0.9em; }
+
+
+// bandes de réchauffement pleine largeur
+.reveal img.bandes { display: block; width: 100%; height: 58px; object-fit: fill; margin: 0.2em 0 0.1em; }
+// diapo chargée (objectif + 4 piliers)
+.reveal section.dense .lead p { font-size: 0.86em; }
+.reveal section.dense .quatre .bloc p { font-size: 0.74em; line-height: 1.32; }
+.reveal section.dense .titre-bloc { font-size: 1.05em; }
+.reveal section.dense .donc { margin-top: 0.7em; }
+// diapo aérée (public cible)
+.reveal section.large .bloc p { font-size: 1em; line-height: 1.4; }
+.reveal section.large .titre-bloc { font-size: 1.45em; margin-bottom: 0.4em; }
+.reveal section.large .bloc { min-height: 9.5em; }
+.reveal section.large .donc p { font-size: 0.95em; }
+
+// les images remplissent leur colonne (reveal les limite à 95 %)
+.reveal img.bandes, .reveal .duo img, .reveal .vignette img, .reveal .photo img { max-width: 100%; }
+// pas de bouton de menu sur la diapo (touche M pour l'ouvrir)
+.reveal .slide-menu-button { display: none; }
+
+// évolution du projet : flèches pleines qui s'emboîtent, sans contour ni filet
+.reveal .fleches { display: grid; grid-template-columns: repeat(5, 1fr); margin: 2.4em 0.8em 0 0; }
+.reveal .fleches .chevron {
+  width: calc(100% + 0.8em); height: 3.5em; box-sizing: border-box;
+  display: flex; align-items: center; padding: 0 1.4em 0 1.6em;
+  background: #000; color: #fff;
+  font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800;
+  font-size: 1em; line-height: 1.05; letter-spacing: -0.015em;
+  clip-path: polygon(0 0, calc(100% - 1.1em) 0, 100% 50%, calc(100% - 1.1em) 100%, 0 100%, 1.1em 50%);
+}
+.reveal .fleches .etape:first-child .chevron {
+  padding-left: 0.8em;
+  clip-path: polygon(0 0, calc(100% - 1.1em) 0, 100% 50%, calc(100% - 1.1em) 100%, 0 100%);
+}
+.reveal .fleches .actuelle .chevron { background: var(--rouge); }
+.reveal .fleches .etape p { font-size: 0.85em; line-height: 1.38; margin: 0.9em 0.5em 0 1.88em; }
+.reveal .fleches .etape:first-child p { margin-left: 0.94em; }
