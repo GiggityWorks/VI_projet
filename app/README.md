@@ -7,11 +7,7 @@ Site statique (HTML + D3.js v7, d3-sankey, topojson-client via CDN). Aucune éta
 
 ## Lancer
 
-```bash
-cd app
-python3 -m http.server 8000
-# puis ouvrir http://localhost:8000
-```
+Voir [« Lancer l'application »](../README.md#lancer-lapplication) dans le README du dépôt.
 
 ## Style graphique
 

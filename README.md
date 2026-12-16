@@ -30,15 +30,19 @@ Chaque graphique cite ses sources et propose un tableau « Voir les données ».
 
 ## Lancer l'application
 
-Site statique (HTML + D3.js v7, d3-sankey, topojson-client via CDN), sans étape de build. Les données sont chargées
-avec `fetch`, il faut donc un petit serveur local :
+Il faut seulement **Python 3** et une connexion internet (D3.js et les polices viennent d'un CDN). Aucune installation
+ni étape de build.
 
 ```bash
-cd app
+git clone https://github.com/GiggityWorks/VI_projet.git
+cd VI_projet/app
 python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000>.
+Puis ouvrir <http://localhost:8000>. Sous Windows, remplacer `python3` par `py`.
+
+- Ouvrir `index.html` en double-cliquant ne marche pas : le navigateur bloque le chargement des données (`fetch`).
+- Si le port 8000 est pris, en choisir un autre (`python3 -m http.server 8001`).
 
 ## Organisation du dépôt
 
@@ -52,11 +56,10 @@ scripts/    Téléchargement et préparation des données (Python)
 
 ## Données et sources
 
-- **OFS** : relevé des structures agricoles 1975–2025 (exploitations, emplois, SAU, cheptel), comptes économiques de
-  l'agriculture, population et scénarios démographiques, statistique de la superficie.
+- **OFS** : relevé des structures agricoles 1975–2025 (exploitations, emplois, SAU, âge des chef·fes d'exploitation),
+  comptes économiques de l'agriculture, population et scénarios démographiques, statistique de la superficie.
 - **OFAG**, Rapport agricole 2025 : prix producteurs et consommateurs, revenus, taux d'auto-approvisionnement.
 - **FAOSTAT** : bilans alimentaires de la Suisse 1961–2023, production, commerce.
-- **Eurostat** : âge des chefs d'exploitation (Suisse et pays voisins).
 - **MétéoSuisse** : séries climatiques homogènes NBCN.
 - **ISTAT**, **Copernicus Sentinel-2** (Google Earth Engine) : rendements et images de la Sicile.
 
