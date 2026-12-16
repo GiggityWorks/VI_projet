@@ -13,14 +13,16 @@ export function ciseaux(s) {
   const idxArr = (arr) => yrs.map((y, i) => ({ x: y, y: y < B || arr[i] == null ? null : (100 * arr[i]) / arr[yrs.indexOf(B)] }));
   const idxObj = (o) => Object.keys(o).map(Number).filter((y) => y >= B).map((y) => ({ x: y, y: (100 * o[y]) / o[B] }));
   const yL = yrs.at(-1);
+  // les séries restent des indices (1985 = 100), mais on affiche l'écart depuis 1985 : 140 → « +40 % »
+  const ecart = (d) => (v) => (Math.abs(v - 100) < 0.05 ? "0 %" : `${fmtSigned(v - 100, d)} %`);
   lineChart(document.getElementById("ciseaux"), [
     { id: "sau", label: "Surface agricole", color: "var(--s3)", points: idxArr(s.sau) },
     { id: "prod", label: "Production", color: "var(--s1)", points: idxObj(vol) },
     { id: "pop", label: "Population", color: "var(--s2)", width: 3, points: idxObj(pop) },
   ], {
-    height: 380, yDomain: [80, 150], yFormat: d3.format("d"), valueFormat: fmt1, endValue: true, endLabels: true,
+    height: 380, yDomain: [80, 150], yFormat: ecart(0), valueFormat: ecart(1), endValue: true, endLabels: true,
     ref: { y: 100 }, xDomain: [B, yL], title: String, yTicks: 4,
-    ariaLabel: "Indice de la surface agricole, de la production et de la population",
+    ariaLabel: "Évolution depuis 1985 de la surface agricole, de la production et de la population, en pour cent",
   });
   document.getElementById("ciseaux-takeaway").textContent =
     `En quarante ans, la population a augmenté de ${fmt1(pct(pop[B], pop[yL]))} % et la production de ${fmt1(pct(vol[B], vol[yL]))} % seulement. ` +
