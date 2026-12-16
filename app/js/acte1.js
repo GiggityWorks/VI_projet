@@ -203,7 +203,8 @@ export function pyramide(p) {
   const idx50 = ["50–54", "55–59", "60–64", "65 +"].map((c) => p.classes.indexOf(c));
   const plus50 = (P) => d3.sum(idx50, (i) => P[i]);
   document.getElementById("pyramide-stat").append(el("div", {}, [el("div", { class: "big", text: fmtPct(plus50(p.parts[A1])) }),
-    el("div", { class: "lbl", text: `des chef·fes d'exploitation ont 50 ans ou plus en ${A1} (${fmtPct(plus50(p.parts[A0]))} en ${A0})` })]));
+    el("div", { class: "lbl" }, ["des chef·fes d'exploitation ont ", el("strong", { text: "50 ans ou plus" }), " en ",
+      el("strong", { text: String(A1) }), ` (${fmtPct(plus50(p.parts[A0]))} en ${A0})`])]));
   dataTable(document.getElementById("card-pyramide"), ["Âge", `${A0} (%)`, `${A1} (%)`], C.map((c, i) => [c, fmt1(P0[i]), fmt1(P1[i])]));
 }
 
