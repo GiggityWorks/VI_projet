@@ -1,0 +1,6 @@
+# Préparation des données (scripts/)
+pandas
+openpyxl
+# Images satellite de la Sicile (scripts/gee_sicile.py), facultatif
+earthengine-api
+google-auth
