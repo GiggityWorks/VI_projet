@@ -6,3 +6,20 @@ scripts/data/raw/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Environnements Python
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets et configuration locale
+.env
+.env.*
+
+# Éditeurs et systèmes
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+desktop.ini

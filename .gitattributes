@@ -1,0 +1,7 @@
+# Fins de ligne normalisées (le projet est développé sous Windows, macOS et Linux)
+* text=auto eol=lf
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.pdf binary

@@ -100,10 +100,13 @@ for code, nom in ST.items():
     for cle, mois in {"avr_sep": range(4, 10), "jun_aou": range(6, 9)}.items():
         g = d[d.mois.isin(mois)].groupby("annee").ths200m0.agg(["mean", "count"])
         g = g[g["count"] == len(mois)]["mean"]
-        out[cle] = {"1961-1990": rnd(g.loc[1961:1990].mean()), "1981-2010": rnd(g.loc[1981:2010].mean()),
+        out[cle] = {"1871-1900": rnd(g.loc[1871:1900].mean()) if g.loc[1871:1900].notna().sum() == 30 else None,
+                    "1961-1990": rnd(g.loc[1961:1990].mean()), "1981-2010": rnd(g.loc[1981:2010].mean()),
                     "1991-2020": rnd(g.loc[1991:2020].mean()),
                     "2015-2025": rnd(g.loc[2015:2025].mean())}
     saisons[nom] = out
+# référence 1871–1900, comme les bandes de réchauffement : on garde les stations qui couvrent cette période
+saisons = {k: v for k, v in saisons.items() if v["jun_aou"]["1871-1900"] is not None}
 
 # FAO EcoCrop : plage de température optimale (TOPMN–TOPMX) et absolue (TMIN–TMAX)
 CULTURES = [  # nom scientifique, nom affiché, cultivée à grande échelle en Suisse aujourd'hui
