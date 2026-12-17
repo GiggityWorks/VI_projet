@@ -37,16 +37,52 @@ Au niveau des couleurs pour les daltoniens, nous avons totalement supprimé le r
 Nous avions vu en cours qu'idéalement, le graphe de gauche devrait être répliqué à droite afin de pouvoir comparer deux années différentes. Cependant, avec la solution des détails globaux ou d'un produit à droite, la comparaison est quand même possible sans avoir besoin de répéter un graphe.
 
 
-== Deuxième
+== L'assiette sans importations
 
-Situer cette partie et la raison de son existence
+Le deuxième exemple se trouve dans l'acte II (_Alerter_), qui présente les menaces pesant sur notre approvisionnement. Après le climat, nous voulions rendre concret un risque géopolitique : que mangerait-on en Suisse si les importations diminuaient, voire s'arrêtaient (conflit, fermeture des frontières) ? Il fallait que le lecteur comprenne d'un coup d'œil qu'environ la moitié de ce que nous mangeons dépend de l'étranger, et ce que cela représente concrètement dans son assiette.
 
-vite fait présenter le graphique de base (après le premier prompt (4d0e6f8)), a quoi il servait avec capture d'ecran
+#figure(
+  image("../images/ex2_original.png", width: 100%),
+  caption: [L'assiette sans importations, version du prototype],
+)
 
-le critiquer par rapport aux conceptes du cours(UX, accessibilité, data ink ration,...))
-argumenter nos choix de représentation, d'interaction et d'utilisabilté, et aussi par rapport au message qu'on voulait faire
+Dans le prototype, l'assiette était un diagramme en gaufre de 100 carrés (un carré = 1 % des calories consommées), séparé en trois catégories : produit en Suisse avec des ressources suisses, produit en Suisse avec des aliments importés pour le bétail, et importé. Un curseur et trois préréglages permettaient de réduire les importations, ce qui vidait les carrés concernés et faisait baisser le nombre de kilocalories et la jauge comparée au seuil humanitaire. Deux photos encadraient le graphique : un étal de marché (« l'abondance ») et des enfants pendant la famine néerlandaise de 1944-1945 (« la faim »), dont l'opacité suivait le curseur.
 
-capture d'ecran du résultat une fois les modifs appliquées et vite fait un petit paragraphe de conclusion par rapport à la représentation, l'interaction et l'utilisabilité
+=== Critique du prototype
+
+*Photos et message :* Les deux photos prenaient plus de place que la visualisation elle-même et détournaient l'attention des données. Celle de la famine, surtout, jouait sur l'émotion avec une situation qui n'a rien à voir avec la Suisse d'aujourd'hui. C'est exactement ce que Hans rejette (des discours biaisés, déconnectés de la réalité), et cela risquait de paraître idéologique à Damien, qui se braque devant des propositions trop radicales. Le graphique perdait donc en crédibilité auprès de nos deux personas.
+
+*Métaphore incohérente :* Le titre parlait d'assiette, mais le graphique était une grille de carrés posée sur un disque gris à peine visible. La métaphore ne servait à rien, et l'œil devait compter des carrés pour estimer une proportion.
+
+*Trop de catégories :* La catégorie intermédiaire (produit en Suisse grâce à du fourrage importé) est juste, mais elle demande une explication que le lecteur n'a pas le temps de lire. Elle obligeait aussi à utiliser trois couleurs, dont un vert et un orange, une paire que les personnes atteintes de deutéranopie distinguent mal.
+
+*Contrôles redondants :* Les trois préréglages (« Scénario actuel », « Importations −50 % », « Frontières fermées ») faisaient la même chose que le curseur. Deux contrôles pour une seule variable ajoutent de la charge sans apporter d'information.
+
+*Chiffre abstrait :* « 1 568 kcal » ne parle pas à grand monde. Pour Damien, qui veut du concret, il manquait un équivalent plus parlant.
+
+=== Choix de la version finale
+
+#figure(
+  image("../images/ex2_final.png", width: 100%),
+  caption: [L'assiette sans importations, version finale (situation actuelle)],
+)
+
+Nous avons transformé la gaufre en une vraie assiette : un disque avec un bord, partagé en deux parts. Avec seulement deux catégories, un diagramme circulaire reste lisible, et il montre bien une relation partie-tout, ici la part de l'assiette qui vient de l'étranger. La métaphore porte maintenant le message au lieu de le décorer.
+
+Comme pour le premier exemple, nous ne gardons que le taux d'auto-approvisionnement *net* : la production suisse nette (46,1 %, en bleu) et tout ce qui dépend des importations, aliments et fourrages (53,9 %, en rouge). Le bleu et le rouge restent distincts pour les daltoniens. Le rouge est aussi la couleur d'alerte de toute l'application : il désigne ici ce qui nous rend vulnérables, et la jauge l'utilise de la même façon.
+
+#figure(
+  image("../images/ex2_final_fermees.png", width: 100%),
+  caption: [Version finale, importations réduites de 100 % : la part perdue reste visible en gris],
+)
+
+Quand on déplace le curseur, la part importée ne disparaît pas : elle devient grise et reste à sa place dans l'assiette. Le lecteur voit en même temps ce qu'il reste et ce qu'il a perdu, comme le principe _focus + context_ vu en cours, et le changement s'explique de lui-même (règle de la moindre surprise). Nous avons retiré les préréglages et gardé le curseur seul, qui suffit et donne un retour immédiat.
+
+Le chiffre principal est maintenant accompagné d'un équivalent en repas (un repas = 700 kcal, un tiers du seuil humanitaire) : « 1 568 kcal, soit environ 2,2 repas » parle plus que les kilocalories seules. Le seuil humanitaire reste toutefois affiché en kilocalories, car c'est la valeur de référence des normes Sphere et du PAM, et Hans doit pouvoir la vérifier. La jauge passe au rouge et affiche « Sous le seuil humanitaire » quand on descend sous les 2 100 kcal : la couleur suffit à repérer l'alerte, sans lire les chiffres.
+
+Enfin, nous avons supprimé les photos d'abondance et de famine pour ne garder que celle de la Sechseläutenplatz de Zurich plantée de pommes de terre en 1942 (plan Wahlen), placée sous le graphique. Elle montre que le scénario n'est pas théorique : il est déjà arrivé en Suisse. C'est un fait historique et vérifiable, qui convient mieux à notre public qu'une image choc.
+
+Le graphique final est plus sobre, mais son message est plus direct : la moitié de l'assiette dépend de l'étranger, et sans elle, on passe sous le seuil humanitaire. Moins de catégories, une seule commande et une métaphore cohérente le rendent plus rapide à lire pour Damien et plus crédible pour Hans.
 
 
 == Troisième
