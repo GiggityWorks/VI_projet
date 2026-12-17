@@ -462,3 +462,26 @@ html.print-pdf .reveal .slides section:not(.divider):not(#couverture):not(.refs-
 .reveal p.chips.grands span { font-size: 0.92em; }
 .reveal .refs p { font-size: 0.66em; line-height: 1.4; margin: 0.25em 0; }
 .reveal .refs .titre-refs p { font-size: 0.9em; margin-top: 0.8em; }
+
+// --- finalisation ---
+// contexte : six constats en grille 2 × 3
+.reveal .mots.six { grid-template-columns: repeat(3, 1fr); column-gap: 1.6em; row-gap: 1.3em; margin-top: 1.6em; }
+.reveal .mots.six p.mot { font-size: 1.75em; letter-spacing: -0.03em; line-height: 1.05; }
+.reveal .mots.six p { font-size: 1.1em; }
+
+// personas : pas de titre, contenu centré sur toute la hauteur
+.reveal .slides > section.present.sans-nom:not(.divider):not(#couverture):not(.refs-slide),
+html.print-pdf .reveal .slides section.sans-nom:not(.divider):not(#couverture):not(.refs-slide) { padding-top: 40px !important; }
+
+// nos données : liste verticale
+.reveal .sources-v { display: grid; gap: 0; width: 100%; }
+.reveal .sources-v .ligne { display: grid; grid-template-columns: 320px 1fr; align-items: baseline; border-top: 3px solid #000; padding: 0.35em 0; }
+.reveal .sources-v .ligne:last-child { border-bottom: 3px solid #000; }
+.reveal .sources-v p { margin: 0; }
+.reveal .sources-v p.qui { font-family: "Archivo Variable", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.2em; letter-spacing: -0.02em; }
+.reveal .sources-v p.quoi { font-size: 0.95em; color: #333; }
+.reveal .sources-v + .traitement { margin-top: 1em; }
+
+// assiette finale : captures rognées sous le ruban rouge, hauteur naturelle
+.reveal .avant-apres { gap: 1.4em; }
+.reveal .avant-apres img { height: auto; }

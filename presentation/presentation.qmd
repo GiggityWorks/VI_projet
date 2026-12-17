@@ -69,17 +69,18 @@ La part de ce que nous mangeons que nous produisons nous-mêmes.
 :::
 
 ```{=html}
-<div class="mots">
-  <div><p class="mot">Population</p><p>qui grandit</p></div>
-  <div><p class="mot">Production</p><p>qui stagne</p></div>
-  <div><p class="mot">Fermiers</p><p>qui vieillissent</p></div>
-  <div><p class="mot">Climat</p><p>qui se réchauffe</p></div>
-  <div><p class="mot">Importations</p><p>dont on dépend</p></div>
+<div class="mots six">
+  <div><p class="mot">Une population</p><p>qui grandit</p></div>
+  <div><p class="mot">Une production</p><p>qui stagne</p></div>
+  <div><p class="mot">Des terres</p><p>qui reculent</p></div>
+  <div><p class="mot">Des fermiers</p><p>qui vieillissent</p></div>
+  <div><p class="mot">Un climat</p><p>qui se réchauffe</p></div>
+  <div><p class="mot">Des importations</p><p>dont on dépend</p></div>
 </div>
 ```
 
 ::: {.notes}
-Une minute. Les cinq mots résument la situation ; les chiffres viendront dans l'application.
+Une minute. Les six constats résument la situation ; les chiffres viendront dans l'application.
 :::
 
 ## Notre message {.c1}
@@ -209,12 +210,12 @@ Une couleur garde le même sens dans tous les graphiques : pas besoin de relire 
 ## Nos données {.c4}
 
 ```{=html}
-<div class="sources">
-  <div class="bloc"><p class="titre-bloc">OFS</p><p>Population, terres, exploitations, âge, apprentis</p></div>
-  <div class="bloc"><p class="titre-bloc">OFAG · Agroscope</p><p>Auto-approvisionnement, technologies</p></div>
-  <div class="bloc"><p class="titre-bloc">FAO</p><p>Calories, températures des cultures</p></div>
-  <div class="bloc"><p class="titre-bloc">MétéoSuisse</p><p>Températures depuis 1871</p></div>
-  <div class="bloc"><p class="titre-bloc">ISTAT · Copernicus</p><p>Sicile : rendements et satellite</p></div>
+<div class="sources-v">
+  <div class="ligne"><p class="qui">OFS</p><p class="quoi">Population, terres, exploitations, âge des chef·fes, apprentis</p></div>
+  <div class="ligne"><p class="qui">OFAG · Agroscope</p><p class="quoi">Auto-approvisionnement, technologies</p></div>
+  <div class="ligne"><p class="qui">FAO</p><p class="quoi">Calories, températures des cultures</p></div>
+  <div class="ligne"><p class="qui">MétéoSuisse</p><p class="quoi">Températures depuis 1871</p></div>
+  <div class="ligne"><p class="qui">ISTAT · Copernicus</p><p class="quoi">Sicile : rendements et images satellite</p></div>
 </div>
 <div class="traitement">
   <p class="chips"><span>Préparées avec des scripts Python</span><span>Taux net : sans le fourrage importé</span><span>Les chiffres qui nous contredisent restent</span></p>
