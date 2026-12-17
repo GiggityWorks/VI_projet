@@ -9,6 +9,9 @@
 #let titres = ("Archivo", "Inter")
 #let texte = ("Inter",)
 
+// Mettre à false avant un chapitre pour qu'il suive le précédent sur la même page.
+#let saut-de-page = state("saut-de-page", true)
+
 #let rapport(titre: "", body) = {
   set document(title: titre, author: ("Alan Sottile", "Ilan Springenfeld", "Nathan Wulliamoz"), date: auto)
 
@@ -41,7 +44,7 @@
   show heading: set text(font: titres, weight: "bold", fill: black)
   show heading: set par(justify: false)
   show heading.where(level: 1): it => {
-    pagebreak(weak: true)
+    context if saut-de-page.get() { pagebreak(weak: true) } else { v(2.2em, weak: true) }
     set text(size: 24pt, weight: "extrabold", tracking: -0.02em)
     block(above: 0em, below: 1.4em, {
       line(length: 100%, stroke: 3pt + black)
@@ -111,16 +114,47 @@
   pagebreak()
 }
 
-// Figure « eux / nous » : exemple du domaine à gauche, notre visualisation à droite.
+// Figure « eux / nous » : l'exemple du domaine en haut, notre visualisation en dessous, chacun en pleine
+// largeur pour rester lisible. Une comparaison occupe environ une page.
 // Chemins des images relatifs à ce fichier (ex. "images/etatart/ext_csh.png").
-#let comparaison(gauche, legende-g, droite, legende-d, legende, ratio: (1fr, 1fr)) = figure(
+#let comparaison(haut, legende-h, bas, legende-b, legende, hauteur: 7.6cm) = {
+  let etiquette(t, c) = text(font: titres, weight: "extrabold", size: 8.5pt, fill: c, upper(t))
+  figure(
+    block(width: 100%, {
+      set align(left)
+      etiquette([Ailleurs], gris)
+      v(0.2em)
+      align(center, image(haut, width: 100%, height: hauteur, fit: "contain"))
+      v(0.1em)
+      text(size: 8.5pt, fill: gris, legende-h)
+      v(0.9em)
+      etiquette([Chez nous], rouge)
+      v(0.2em)
+      align(center, image(bas, width: 100%, height: hauteur, fit: "contain"))
+      v(0.1em)
+      text(size: 8.5pt, fill: gris, legende-b)
+    }),
+    caption: legende,
+  )
+}
+
+// Fiche persona : portrait à gauche, texte à droite, environ une demi-page.
+#let persona(portrait, corps) = block(
+  width: 100%,
+  breakable: false,
+  above: 1.6em,
+  below: 1.6em,
+  stroke: (top: 3pt + black),
+  inset: (top: 0.9em),
   grid(
-    columns: ratio,
-    column-gutter: 1em,
-    row-gutter: 0.5em,
-    align: (center + horizon),
-    image(gauche, width: 100%), image(droite, width: 100%),
-    text(size: 8pt)[#legende-g], text(size: 8pt)[#legende-d],
+    columns: (4.6cm, 1fr),
+    column-gutter: 1.2em,
+    image(portrait, width: 100%),
+    {
+      show heading.where(level: 3): set block(above: 0em, below: 0.7em)
+      show heading.where(level: 3): set text(font: titres, weight: "extrabold", size: 14pt)
+      show heading.where(level: 4): set block(above: 0.9em, below: 0.4em)
+      corps
+    },
   ),
-  caption: legende,
 )

@@ -1,3 +1,5 @@
+#import "../style.typ": persona
+
 = Objectifs du projet
 
 Avant de commencer la mise en place de notre application, nous avons d'abord dû réfléchir au message que nous souhaitions transmettre ainsi qu'à notre public cible. Cela est une étape obligatoire pour pouvoir mettre en place une visualisation pertinente.
@@ -8,6 +10,7 @@ Notre public cible se compose principalement des parlementaires fédéraux qui s
 
 Pour nous aider dans la suite du projet, nous avons mis en place deux personas représentant notre public cible qui nous ont permis de nous aider lors de décisions par rapports aux visualisations que nous souhaitions mettre en place.
 
+#persona("images/personas/damien.svg")[
 === Persona 1 : Damien
 
 Damien représente les parlementaires fédéraux. Il a 38 ans, père de famille, réside dans une maison avec jardin proche de la campagne.
@@ -24,7 +27,9 @@ Damien consomme volontiers des produits locaux mais méconnaît les réalités d
 En résumé, Damien préfère les visualisations rapides, visuelles, synthétiques et interactives. Il souhaite principalement voir les potentiels riques et les solutions concrètes.
 
 Notre objectif est donc de faire comprendre à Damien l'urgence de la situation et de lui faire voir l'impact des décisions politiques associées.
+]
 
+#persona("images/personas/hans.svg")[
 === Persona 2 : Hans
 
 Hans représente les membres de l'OFAG. Il a 54 ans, père de famille, exploitait depuis ses 16 ans le domaine familial hérité de son grand-père. Aucune de ses filles ne souhaite reprendre l'exploitation.
@@ -38,6 +43,7 @@ Hans est profondément engagé pour la survie et la valorisation des métiers ag
   - Freins : N'aime pas les approximations, les données biaisées ou les discours déconnectés de la réalité du terrain.
 
 En résumé, Hans préfère les visualisations claires, sobres, réalistes et factuelles.
+]
 
 Nous visons principalement les députés parlementaires. Le persona de Hans est surtout là pour que notre présentation soit réellement représentative de la situation réelle et qu'elle permette aux membres de l'OFAG de s'appuyer dessus pour faire pression.
 

@@ -8,34 +8,7 @@ L'autosuffisance alimentaire, le climat ou la démographie agricole sont déjà 
 + chercher comment ce message est transmis ailleurs dans le domaine ;
 + en déduire les choix possibles, et justifier le nôtre.
 
-Nous détaillons trois exemples, puis le tableau de synthèse résume la comparaison pour toutes nos visualisations.
-
-== Trois exemples
-
-*L'assiette sans importations.* _Sens :_ environ la moitié de notre assiette dépend de l'étranger ; sans importations, il ne reste pas assez pour se nourrir. _Ce qui se fait :_ le sujet est surtout traité en texte (scénario d'Agroscope repris par swissinfo#footnote[« Would the Swiss starve if all imports were blocked? », swissinfo.ch, 19 juillet 2018, #link("https://www.swissinfo.ch/eng/politics/would-the-swiss-starve-if-all-imports-were-blocked-/44268664")[swissinfo.ch]] et le _Beobachter_#footnote[« Kartoffeln statt Kotelett », _Beobachter_, 14 avril 2022, #link("https://www.beobachter.ch/umwelt/wie-sich-die-schweiz-selbst-ernahren-konnte-367642")[beobachter.ch]]) ou par un seul chiffre, comme le « jour de l'auto-approvisionnement » de l'Union suisse des paysans#footnote[USP, communiqué du 16 juillet 2025, #link("https://www.agirinfo.com/fileadmin/agir/Medias/Communique_de_presse/2025/07/16072025_CP_USP_Approvisionnement.pdf")[agirinfo.com]]. Le _Food Supply Shock Explorer_ du Complexity Science Hub de Vienne propose un scénario interactif, mais mondial et pour experts#footnote[#link("https://vis.csh.ac.at/food-supply-shocks/")[vis.csh.ac.at/food-supply-shocks]]. _Notre choix :_ la métaphore de l'assiette, que tout le monde comprend, et l'interaction « et si » réduite à un seul curseur, pour la Suisse uniquement (chapitre 6).
-
-#comparaison(
-  "images/etatart/ext_csh.png", [_Food Supply Shock Explorer_ : un pays, un produit, les pertes sur une carte du monde],
-  "images/ex2_final.png", [Notre assiette : un seul curseur, la Suisse uniquement],
-  [Deux façons de montrer « et si les importations s'arrêtaient »],
-)
-
-*Les technologies agricoles.* _Sens :_ il existe des technologies concrètes pour répondre à chaque menace. _Ce qui se fait :_ le format le plus connu pour faire l'état d'un ensemble de technologies est le _Technology Radar_ de Thoughtworks, qui classe des points par type (quadrants) et par niveau de recommandation (anneaux)#footnote[#link("https://www.thoughtworks.com/radar")[thoughtworks.com/radar]]. _Notre choix :_ un radar classe par maturité, une information qui sert peu à un parlementaire. Notre message est « menace → solution → effet » : nous avons donc choisi un schéma en trois colonnes qui relie les trois, avec une fiche par technologie.
-
-#comparaison(
-  "images/etatart/ext_radar.png", [_Technology Radar_ (Thoughtworks, vol. 25)],
-  "images/etatart/nous_technos.png", [Notre schéma menaces → technologies → effets],
-  [Classer par maturité ou relier un problème à sa solution],
-  ratio: (2fr, 3fr),
-)
-
-*Le simulateur.* _Sens :_ l'autosuffisance de 2055 dépend de choix faits aujourd'hui, et le lecteur doit pouvoir les tester. _Ce qui se fait :_ _En-ROADS_ (Climate Interactive et MIT Sloan) est un simulateur de politiques climatiques utilisé avec des décideurs, y compris des membres du Congrès américain : près de vingt curseurs, une projection jusqu'en 2100 mise à jour immédiatement#footnote[#link("https://www.climateinteractive.org/en-roads/")[climateinteractive.org/en-roads]]. _Notre choix :_ la même intention (donner les moyens de décider sans dicter de plan), avec beaucoup moins de paramètres : 3 curseurs, 3 scénarios de population et 4 scénarios préréglés, pour ne pas perdre Damien.
-
-#comparaison(
-  "images/etatart/ext_enroads.png", [_En-ROADS_ : près de 20 curseurs, projection jusqu'en 2100],
-  "images/etatart/nous_simulateur.png", [Notre simulateur : 3 curseurs, une courbe jusqu'en 2055],
-  [Même intention, beaucoup moins de paramètres],
-)
+Le tableau ci-dessous résume la comparaison pour toutes nos visualisations. Nous détaillons ensuite trois exemples, chacun sur une page, avec l'exemple du domaine au-dessus et notre version en dessous.
 
 == Synthèse pour toutes nos visualisations
 
@@ -58,4 +31,35 @@ Nous détaillons trois exemples, puis le tableau de synthèse résume la compara
   caption: [Nos visualisations comparées aux pratiques du domaine],
 )
 
-Les visualisations existantes sont soit des chiffres isolés ou des articles, soit des publications statiques, soit des outils puissants mais destinés aux experts. Nous avons repris des formes déjà connues du public (bandes de réchauffement, assiette, comparateur avant/après) et les avons réunies dans un récit en quatre actes, adapté à des parlementaires.
+#pagebreak()
+== Trois exemples en détail
+
+*L'assiette sans importations.* _Sens :_ environ la moitié de notre assiette dépend de l'étranger ; sans importations, il ne reste pas assez pour se nourrir. _Ce qui se fait :_ le sujet est surtout traité en texte (scénario d'Agroscope repris par swissinfo#footnote[« Would the Swiss starve if all imports were blocked? », swissinfo.ch, 19 juillet 2018, #link("https://www.swissinfo.ch/eng/politics/would-the-swiss-starve-if-all-imports-were-blocked-/44268664")[swissinfo.ch]] et le _Beobachter_#footnote[« Kartoffeln statt Kotelett », _Beobachter_, 14 avril 2022, #link("https://www.beobachter.ch/umwelt/wie-sich-die-schweiz-selbst-ernahren-konnte-367642")[beobachter.ch]]) ou par un seul chiffre, comme le « jour de l'auto-approvisionnement » de l'Union suisse des paysans#footnote[USP, communiqué du 16 juillet 2025, #link("https://www.agirinfo.com/fileadmin/agir/Medias/Communique_de_presse/2025/07/16072025_CP_USP_Approvisionnement.pdf")[agirinfo.com]]. Le _Food Supply Shock Explorer_ du Complexity Science Hub de Vienne propose un scénario interactif, mais mondial et pour experts#footnote[#link("https://vis.csh.ac.at/food-supply-shocks/")[vis.csh.ac.at/food-supply-shocks]]. _Notre choix :_ la métaphore de l'assiette, que tout le monde comprend, et l'interaction « et si » réduite à un seul curseur, pour la Suisse uniquement (chapitre 6).
+
+#comparaison(
+  "images/etatart/ext_csh.png", [_Food Supply Shock Explorer_ : un pays, un produit, les pertes sur une carte du monde],
+  "images/ex2_final.png", [Notre assiette : un seul curseur, la Suisse uniquement],
+  [Deux façons de montrer « et si les importations s'arrêtaient »],
+  hauteur: 6.6cm,
+)
+
+#pagebreak()
+*Les technologies agricoles.* _Sens :_ il existe des technologies concrètes pour répondre à chaque menace. _Ce qui se fait :_ le format le plus connu pour faire l'état d'un ensemble de technologies est le _Technology Radar_ de Thoughtworks, qui classe des points par type (quadrants) et par niveau de recommandation (anneaux)#footnote[#link("https://www.thoughtworks.com/radar")[thoughtworks.com/radar]]. _Notre choix :_ un radar classe par maturité, une information qui sert peu à un parlementaire. Notre message est « menace → solution → effet » : nous avons donc choisi un schéma en trois colonnes qui relie les trois, avec une fiche par technologie.
+
+#comparaison(
+  "images/etatart/ext_radar.png", [_Technology Radar_ (Thoughtworks, vol. 25)],
+  "images/etatart/nous_technos.png", [Notre schéma menaces → technologies → effets],
+  [Classer par maturité ou relier un problème à sa solution],
+)
+
+#pagebreak()
+*Le simulateur.* _Sens :_ l'autosuffisance de 2055 dépend de choix faits aujourd'hui, et le lecteur doit pouvoir les tester. _Ce qui se fait :_ _En-ROADS_ (Climate Interactive et MIT Sloan) est un simulateur de politiques climatiques utilisé avec des décideurs, y compris des membres du Congrès américain : près de vingt curseurs, une projection jusqu'en 2100 mise à jour immédiatement#footnote[#link("https://www.climateinteractive.org/en-roads/")[climateinteractive.org/en-roads]]. _Notre choix :_ la même intention (donner les moyens de décider sans dicter de plan), avec beaucoup moins de paramètres : 3 curseurs, 3 scénarios de population et 4 scénarios préréglés, pour ne pas perdre Damien.
+
+#comparaison(
+  "images/etatart/ext_enroads.png", [_En-ROADS_ : près de 20 curseurs, projection jusqu'en 2100],
+  "images/etatart/nous_simulateur.png", [Notre simulateur : 3 curseurs, une courbe jusqu'en 2055],
+  [Même intention, beaucoup moins de paramètres],
+  hauteur: 6.3cm,
+)
+
+En résumé, les visualisations existantes sont soit des chiffres isolés ou des articles, soit des publications statiques, soit des outils puissants mais destinés aux experts. Nous avons repris des formes déjà connues du public (bandes de réchauffement, assiette, comparateur avant/après) et les avons réunies dans un récit en quatre actes, adapté à des parlementaires.

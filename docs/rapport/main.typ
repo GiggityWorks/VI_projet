@@ -15,7 +15,9 @@
 
 // Corps du rapport
 #include "chapitres/01_introduction.typ"
+#saut-de-page.update(false)
 #include "chapitres/02_context.typ"
+#saut-de-page.update(true)
 #include "chapitres/03_etatart.typ"
 #include "chapitres/04_methodologie.typ"
 #include "chapitres/05_representation.typ"

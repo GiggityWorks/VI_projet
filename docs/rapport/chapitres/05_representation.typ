@@ -19,24 +19,14 @@ L'application suit la structure définie au chapitre 2 : *constater*, *alerter*,
   caption: [Les quatre actes de l'application],
 )
 
-L'ordre n'est pas neutre : on ne propose des solutions (acte III) et un outil de décision (acte IV) qu'une fois le constat posé et les risques montrés.
+L'ordre n'est pas neutre : on ne propose des solutions (acte III) et un outil de décision (acte IV) qu'une fois le constat posé et les risques montrés. Les quatre figures suivantes montrent un graphique de chaque acte.
 
-#figure(
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 0.8em,
-    row-gutter: 0.6em,
-    image("../images/representation/ciseaux.png", width: 100%, height: 5.2cm, fit: "contain"),
-    image("../images/representation/miroir.png", width: 100%, height: 5.2cm, fit: "contain"),
-    text(size: 8pt)[I. Constater : population et production depuis 1985],
-    text(size: 8pt)[II. Alerter : la Sicile avant et après la sécheresse],
-    image("../images/etatart/nous_technos.png", width: 100%, height: 5.2cm, fit: "contain"),
-    image("../images/etatart/nous_simulateur.png", width: 100%, height: 5.2cm, fit: "contain"),
-    text(size: 8pt)[III. Agir : menaces, technologies et effets],
-    text(size: 8pt)[IV. Décider : le simulateur 2055],
-  ),
-  caption: [Un graphique par acte],
-)
+#let acte(img, legende) = figure(image(img, width: 100%, height: 10.4cm, fit: "contain"), caption: legende)
+
+#acte("../images/representation/ciseaux.png")[Acte I, constater : la population a augmenté de 40 % depuis 1985, la production de 2,6 % seulement]
+#acte("../images/representation/miroir.png")[Acte II, alerter : la Sicile avant et après la sécheresse de 2023-2024, et la baisse des rendements]
+#acte("../images/etatart/nous_technos.png")[Acte III, agir : chaque menace reliée aux technologies qui y répondent et à leurs effets]
+#acte("../images/etatart/nous_simulateur.png")[Acte IV, décider : le simulateur de l'auto-approvisionnement jusqu'en 2055]
 
 == Des règles de design tirées des personas
 
@@ -84,6 +74,10 @@ Le rouge et le bleu restent bien distincts pour les personnes daltoniennes, cont
 
 == Principes communs à tous les graphiques
 
+#grid(
+  columns: (1fr, 8.4cm),
+  column-gutter: 1.4em,
+  [
 Chaque graphique suit la même structure, ce qui rend l'application prévisible :
 
 + *un titre qui donne le message*, et pas seulement le sujet (« Autant de terres, autant de production… et beaucoup plus d'habitants » plutôt que « Population et production ») ;
@@ -91,10 +85,11 @@ Chaque graphique suit la même structure, ce qui rend l'application prévisible 
 + *une phrase à retenir*, soulignée d'un filet rouge, pour le lecteur pressé ;
 + *la source*, avec un lien vers la page d'origine ;
 + *« Voir les données »* : un tableau dépliable avec les valeurs exactes du graphique.
-
-#figure(
-  image("../images/representation/pyramide.png", width: 48%),
-  caption: [Structure commune : titre-message, graphique, chiffre clé, source et tableau « Voir les données » déplié],
+  ],
+  figure(
+    image("../images/representation/pyramide.png", width: 100%),
+    caption: [Structure commune : titre-message, graphique, chiffre clé, source et « Voir les données » déplié],
+  ),
 )
 
 *Interactions.* Nous suivons le principe de Shneiderman : d'abord une vue d'ensemble, puis le détail à la demande. Les interactions restent simples et toujours facultatives : le message se lit sans rien toucher. Le survol affiche les valeurs exactes. Le clic sélectionne un élément et met à jour un autre graphique (catégories _select_ et _connect_ de Yi et al.), par exemple un produit dans le graphique de l'auto-approvisionnement, ou une technologie dans le schéma de l'acte III. Les curseurs servent aux scénarios « et si » : réchauffement, baisse des importations, hypothèses du simulateur. Chaque changement donne un retour immédiat.
