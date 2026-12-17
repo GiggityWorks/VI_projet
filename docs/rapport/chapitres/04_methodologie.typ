@@ -12,7 +12,7 @@ Nous avons donc décidé de travailler en itérations :
 Nous avons procédé ainsi jusqu'à avoir notre web app finale qui nous convenait à tous et qui était adaptée par rapport aux concepts vus dans le cours.
 
 #figure(
-  image("../images/methodologie/cycle.svg", width: 76%),
+  image("../images/methodologie/cycle.svg", width: 100%),
   caption: [Notre méthode : idéation, puis plusieurs tours entre prototype et critique, jusqu'à l'application],
 )
 
@@ -20,6 +20,7 @@ Avant le premier prototype, nous avons fixé par écrit le message, les personas
 
 Par souci de transparence, tous les prompts utilisés se trouvent dans notre dépôt GitHub. L'annexe en donne la liste, dans l'ordre dans lequel nous les avons exécutés.
 
+#pagebreak()
 == Pivot
 Nous avions comme première idée de projet d'alerter sur le déclin du nombre de fermes en Suisse.
 
