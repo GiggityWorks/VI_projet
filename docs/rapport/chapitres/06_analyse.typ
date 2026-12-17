@@ -93,21 +93,39 @@ Le graphique final est plus sobre, mais son message est plus direct : la moitié
 
 
 #pagebreak()
-== Troisième
+== Le simulateur
 
-Situer cette partie et la raison de son existence
+Le troisième exemple est le simulateur de l'acte IV (_Décider_). C'est la fin du récit : après le constat, les menaces et les solutions, le lecteur teste lui-même des scénarios et voit où en serait l'autosuffisance en 2055. C'est là que Damien doit pouvoir se faire son avis, sans qu'on lui impose un plan.
 
-vite fait présenter le graphique de base (après le premier prompt (4d0e6f8)), a quoi il servait avec capture d'ecran
+#figure(
+  image("../images/ex3_original.png", width: 100%, height: 9.5cm, fit: "contain"),
+  caption: [Le simulateur, version du prototype],
+)
 
-le critiquer par rapport aux conceptes du cours(UX, accessibilité, data ink ration,...))
-argumenter nos choix de représentation, d'interaction et d'utilisabilté, et aussi par rapport au message qu'on voulait faire
+=== Critique du prototype
 
-capture d'ecran du résultat une fois les modifs appliquées et vite fait un petit paragraphe de conclusion par rapport à la représentation, l'interaction et l'utilisabilité
+*Trop de réglages :* Il y avait cinq scénarios, sept curseurs et une liste déroulante, rangés en trois groupes. Damien n'a pas le temps de comprendre huit paramètres, et il ne sait pas par lequel commencer. En cours, on a vu qu'il faut d'abord une vue d'ensemble et seulement ensuite le détail (Shneiderman) : ici, on avait le détail en premier.
 
+*Le graphique passait après le reste :* Quatre chiffres étaient empilés au-dessus de la courbe, qui se retrouvait en bas de l'écran. Quand on bougeait un curseur en haut de la colonne, on ne voyait pas forcément la courbe réagir. Or le retour immédiat est ce qui donne son intérêt à un simulateur.
 
+*Des leviers qu'on ne pouvait pas justifier :* Le soutien à la relève, la protection des terres et l'assouplissement des normes avaient chacun un curseur, mais l'effet qu'on leur donnait était inventé. Le bloc « Image de qualité suisse », avec ses symboles, était un jugement et pas une donnée. C'est ce que Hans n'accepte pas.
 
+*Brut et net mélangés :* La courbe montrait le taux brut alors que les kilocalories étaient calculées avec le net. Le reste de l'application ne parle que du net.
 
+#pagebreak()
+=== Choix de la version finale
 
+#figure(
+  image("../images/ex3_final.png", width: 100%, height: 9.5cm, fit: "contain"),
+  caption: [Le simulateur, version finale (scénario « Choc climatique »)],
+)
 
-TODO: là on parle de nos choix (du coup 3 sous-chapitres qui donnent chacun un exemple des choix qu'on a fait par rapport aux conceptes du cours(UX, accessibilité, data ink ration,...))
-argumente vos choix de représentation, d'interaction et d'utilisabilté 
+Nous avons gardé trois curseurs (climat, intrants importés, investissement technologique) et la population en trois boutons, qui reprennent les trois scénarios de l'OFS. Les quatre scénarios préréglés servent de point de départ : en un clic, Damien voit un résultat, et il peut ensuite ajuster s'il le souhaite.
+
+Le graphique est maintenant l'élément principal, à côté des curseurs. Les trois chiffres sont passés en dessous, dans un bandeau qui garde toujours la même hauteur, pour que la page ne saute pas quand les valeurs changent. La courbe et les chiffres se mettent à jour pendant qu'on déplace un curseur.
+
+Le simulateur n'affiche plus que le taux net, comme le reste de l'application. Les couleurs gardent le même sens qu'ailleurs : bleu pour ce qui est observé, gris pour la référence, rouge pour le scénario du lecteur. Les trois courbes diffèrent aussi par leur trait (plein ou pointillé) et ont leur nom écrit au bout, donc la couleur n'est pas le seul repère. Le nombre de kilocalories passe en rouge quand il descend sous le seuil humanitaire.
+
+Nous avons retiré les leviers dont nous ne pouvions pas défendre l'effet. Ceux qui restent sont toujours des hypothèses, mais elles sont écrites sous le graphique avec la formule et les valeurs de départ, et les données simulées peuvent être consultées. Hans peut ainsi vérifier d'où vient chaque chiffre.
+
+Ce choix a un coût : la relève, qui fait partie de notre message, n'a plus de curseur. Nous avons préféré un simulateur plus petit mais que nous pouvons expliquer en entier.
