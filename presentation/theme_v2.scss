@@ -167,3 +167,111 @@
 .reveal .avant-apres figcaption { font-size: 0.65em; font-weight: 700; border-top: 3px solid #000; padding-top: 0.25em; margin-top: 0.3em; }
 .reveal p.chips.grands { margin-top: 0.8em; }
 .reveal p.chips.grands span { font-size: 0.85em; }
+
+
+// ===================== Mise en page aérée : titre en haut, contenu centré et agrandi =====================
+
+// le titre reste en haut, le reste se centre verticalement dans la hauteur de la diapo
+.reveal .slides > section.present:not(.divider):not(#couverture):not(.refs-slide),
+html.print-pdf .reveal .slides section:not(.divider):not(#couverture):not(.refs-slide) {
+  display: flex !important; flex-direction: column; justify-content: center;
+  height: 100%; box-sizing: border-box; padding-top: 120px !important; padding-bottom: 20px !important;
+}
+.reveal .slides > section.present:not(.divider):not(#couverture):not(.refs-slide) > h2,
+html.print-pdf .reveal .slides section:not(.divider):not(#couverture):not(.refs-slide) > h2 {
+  position: absolute; top: 0; left: 0; right: 0; max-width: none;
+}
+.reveal .slides > section.present.titre-long, html.print-pdf .reveal .slides section.titre-long { padding-top: 160px !important; }
+
+// programme
+.reveal .som-vertical { margin-top: 0; }
+.reveal .som-vertical .ligne { grid-template-columns: 2.6em 9.5em 1fr; padding: 0.5em 0.5em; }
+.reveal .som-vertical .n { font-size: 1.9em; }
+.reveal .som-vertical .mot { font-size: 1.5em; }
+.reveal .som-vertical .cles { font-size: 0.95em; }
+
+// contexte
+.reveal section.c1 .lead p { font-size: 1.2em; }
+.reveal .mots { margin-top: 1.4em; gap: 1.1em; }
+.reveal .mots p { font-size: 1.15em; }
+.reveal .mots p.mot { font-size: 1.85em; }
+
+// message et conclusion
+.reveal .message p { font-size: 2.7em; max-width: none; margin-top: 0; }
+.reveal section.conclusion .message p { font-size: 2.5em; }
+.reveal section.conclusion .merci p { font-size: 2em; margin-top: 1.2em; color: var(--rouge); }
+
+// personas
+.reveal .persona3 { grid-template-columns: 360px 1fr; gap: 2.2em; align-items: center; }
+.reveal .persona3 .portrait { width: 360px; height: 396px; }
+.reveal .persona3 .droite { gap: 1.5em; }
+.reveal .persona3 .cat p.etiquette { font-size: 0.85em; margin-bottom: 0.45em; }
+.reveal .persona3 p.chips span { font-size: 1.05em; }
+.reveal .persona3 .nom { font-size: 1.8em; }
+.reveal .persona3 .role { font-size: 0.85em; }
+.reveal .persona3 .cible { font-size: 0.72em; }
+
+// règles
+.reveal .regles { margin-top: 0; }
+.reveal .regles .regle { padding: 1.05em 0; grid-template-columns: 1fr 2em 2fr; }
+.reveal .regles .c { font-size: 1.2em; }
+.reveal .regles .fl { font-size: 1.8em; }
+.reveal .regles .r { font-size: 1.55em; }
+
+// couleurs
+.reveal .couleurs { margin-top: 0; gap: 1.3em; }
+.reveal .couleurs .pave { height: 230px; }
+.reveal .couleurs p { font-size: 1.1em; }
+.reveal .couleurs p.nom-c { font-size: 1.9em; }
+.reveal p.polices { font-size: 1em; margin-top: 1.6em; }
+
+// données
+.reveal .sources { gap: 1em; }
+.reveal .sources .bloc p { font-size: 1em; }
+.reveal .sources .bloc p.titre-bloc { font-size: 1.3em; }
+.reveal .traitement { margin-top: 2em; }
+.reveal .traitement p.chips span { font-size: 1em; }
+
+// cycle
+.reveal svg.cycle { margin-top: 0; }
+
+// pivot
+.reveal .fleches.trois-fl { margin-top: 0; }
+.reveal .fleches.trois-fl .chevron { height: 4.6em; font-size: 1.45em; }
+.reveal .fleches.trois-fl .etape p { font-size: 1.3em; margin-top: 1em; }
+
+// assiette : captures centrées et en grand
+.reveal .capture p { text-align: center; margin: 0; }
+.reveal .capture img { max-height: 500px; margin: 0 auto; }
+.reveal .legende-capture p { text-align: center; max-width: none; font-size: 0.85em; margin-top: 0.7em; }
+.reveal .critiques { margin-top: 0; }
+.reveal .critiques .crit { grid-template-columns: 14em 1fr; padding: 0.75em 0; }
+.reveal .critiques p { font-size: 1.2em; }
+.reveal .critiques p.mot-c { font-size: 1.3em; }
+.reveal .avant-apres { gap: 2em; }
+.reveal .avant-apres img { height: 420px; object-position: center top; }
+.reveal .avant-apres figcaption { font-size: 0.9em; }
+.reveal p.chips.grands { margin-top: 1em; text-align: center; }
+.reveal p.chips.grands span { font-size: 1.05em; }
+
+// démo
+.reveal .fleches.demo-fl .chevron { height: 4.2em; font-size: 1.3em; }
+.reveal .fleches.demo-fl .etape p { font-size: 1.1em; }
+.reveal section.divider .lien p { font-size: 1.1em; }
+
+// retouches après relecture
+.reveal .som-vertical .ligne { grid-template-columns: 2.6em 11.5em 1fr; }
+.reveal .mots p.mot { font-size: 1.6em; }
+.reveal .mots p { font-size: 1.05em; }
+#couverture .kick p { margin-top: 110px; font-size: 0.8em; }
+#couverture .grand-titre p { font-size: 5.4em; }
+#couverture .sous-titre p { font-size: 1.25em; max-width: 34em; }
+#couverture .equipe p { font-size: 0.95em; }
+#couverture .equipe p + p { font-size: 0.75em; }
+.reveal .slides > section.present.divider, html.print-pdf .reveal .slides section.divider {
+  display: flex !important; flex-direction: column; justify-content: center; height: 100%; box-sizing: border-box;
+}
+.reveal section.divider h2 { margin-top: 0; }
+.reveal p.chips.grands span { font-size: 0.92em; }
+.reveal .refs p { font-size: 0.66em; line-height: 1.4; margin: 0.25em 0; }
+.reveal .refs .titre-refs p { font-size: 0.9em; margin-top: 0.8em; }

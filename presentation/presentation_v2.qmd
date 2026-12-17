@@ -338,7 +338,7 @@ Merci. Des questions ?
 Vingt secondes. L'application donne les moyens de décider ; elle ne dicte pas le plan.
 :::
 
-## Sources et références
+## Sources et références {.refs-slide}
 
 ::: {.refs}
 ::: {.titre-refs}
