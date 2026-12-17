@@ -24,6 +24,7 @@
 #include "chapitres/06_analyse.typ"
 #include "chapitres/065_limites.typ"
 #include "chapitres/07_conclusion.typ"
+#include "chapitres/075_references.typ"
 
 // Annexes, numérotées A, A.1, ...
 #set heading(numbering: "A.1")
