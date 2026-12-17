@@ -19,14 +19,49 @@ L'application suit la structure définie au chapitre 2 : *constater*, *alerter*,
   caption: [Les quatre actes de l'application],
 )
 
-L'ordre n'est pas neutre : on ne propose des solutions (acte III) et un outil de décision (acte IV) qu'une fois le constat posé et les risques montrés. Les quatre figures suivantes montrent un graphique de chaque acte.
+#import "../style.typ": gris, gris-clair, rouge
 
-#let acte(img, legende) = figure(image(img, width: 100%, height: 10.4cm, fit: "contain"), caption: legende)
+=== Le fil du raisonnement
 
-#acte("../images/representation/ciseaux.png")[Acte I, constater : la population a augmenté de 40 % depuis 1985, la production de 2,6 % seulement]
-#acte("../images/representation/miroir.png")[Acte II, alerter : la Sicile avant et après la sécheresse de 2023-2024, et la baisse des rendements]
-#acte("../images/etatart/nous_technos.png")[Acte III, agir : chaque menace reliée aux technologies qui y répondent et à leurs effets]
-#acte("../images/etatart/nous_simulateur.png")[Acte IV, décider : le simulateur de l'auto-approvisionnement jusqu'en 2055]
+L'ordre des actes n'est pas un simple classement par thème. Chaque acte répond à la question que le précédent laisse ouverte : c'est ce qui transforme une suite de graphiques en argument. Les trois premiers actes forment un récit guidé, que le lecteur suit en faisant défiler la page. Le quatrième lui laisse la main, avec un outil à explorer librement. Segel et Heer appellent cette forme le « verre à martini » : un passage étroit où l'auteur guide, puis une ouverture où le lecteur explore.
+
+Pour chaque acte, nous avons choisi un graphique central qui porte la réponse. Chaque bloc ci-dessous montre ce graphique, ce qu'il apprend au lecteur et, en gris, la question qu'il ouvre pour l'acte suivant.
+
+#let etape(img, acte, question, montre, suite) = block(breakable: false, above: 0.9em, below: 0.9em, {
+  line(length: 100%, stroke: 0.5pt + gris-clair)
+  v(0.4em)
+  grid(
+    columns: (7.2cm, 1fr),
+    column-gutter: 1.2em,
+    image(img, width: 100%, height: 5.4cm, fit: "contain"),
+    {
+      set par(justify: false)
+      text(size: 8.5pt, weight: "bold", fill: rouge, upper(acte))
+      v(-0.4em)
+      text(weight: "bold", question)
+      v(-0.2em)
+      montre
+      v(-0.2em)
+      text(fill: gris)[→ #suite]
+    },
+  )
+})
+
+#etape("../images/representation/ciseaux.png", [Acte I · constater], [Où en sommes-nous ?],
+  [Depuis 1985, la population a augmenté de 40 % et la production de 2,6 % seulement. Les deux courbes partent du même point, ce qui rend l'écart visible sans calcul. Le lecteur comprend que le problème est structurel : l'écart se comble par les importations.],
+  [Si nous dépendons déjà de l'étranger, que se passe-t-il quand quelque chose se dérègle ?])
+
+#etape("../images/representation/miroir.png", [Acte II · alerter], [Qu'est-ce qui menace cette situation ?],
+  [La Sicile avant et après la sécheresse de 2023-2024 : les images satellite, puis la baisse des rendements. Nous montrons ce qui est déjà arrivé ailleurs, sous un climat que la Suisse pourrait connaître, plutôt qu'une prévision. Le risque devient concret et vérifiable.],
+  [Le risque est réel : sur quoi pouvons-nous agir ?])
+
+#etape("../images/etatart/nous_technos.png", [Acte III · agir], [Quels leviers existent ?],
+  [Chaque menace est reliée aux technologies qui y répondent et à leurs effets. Le schéma montre qu'il existe des réponses concrètes, mais aussi qu'aucune ne suffit seule : l'automatisation aide la relève, pas le climat.],
+  [Lesquelles soutenir, et avec quel effet d'ici 2055 ?])
+
+#etape("../images/etatart/nous_simulateur.png", [Acte IV · décider], [Que faire d'ici 2055 ?],
+  [Le lecteur choisit ses hypothèses (climat, intrants, technologie, population) et voit la projection changer. Avec les tendances actuelles, le taux tombe à 39 % ; en investissant dans la technologie, il remonte à 45 %. La conclusion ne lui est pas imposée : il la tire lui-même, ce qui convient à Damien.],
+  [L'appel à l'action : inscrire la relève et la modernisation à l'agenda politique.])
 
 == Des règles de design tirées des personas
 
@@ -74,22 +109,26 @@ Le rouge et le bleu restent bien distincts pour les personnes daltoniennes, cont
 
 == Principes communs à tous les graphiques
 
-#grid(
-  columns: (1fr, 8.4cm),
-  column-gutter: 1.4em,
-  [
-Chaque graphique suit la même structure, ce qui rend l'application prévisible :
+Chaque graphique suit la même structure, ce qui rend l'application prévisible. La figure ci-dessous découpe un graphique de l'acte I (l'âge des chef·fes d'exploitation) en ses cinq éléments.
 
-+ *un titre qui donne le message*, et pas seulement le sujet (« Autant de terres, autant de production… et beaucoup plus d'habitants » plutôt que « Population et production ») ;
-+ *le graphique*, avec le moins d'encre possible : pas de cadre, des graduations discrètes, les valeurs écrites au bout des courbes plutôt que dans une légende éloignée ;
-+ *une phrase à retenir*, soulignée d'un filet rouge, pour le lecteur pressé ;
-+ *la source*, avec un lien vers la page d'origine ;
-+ *« Voir les données »* : un tableau dépliable avec les valeurs exactes du graphique.
-  ],
-  figure(
-    image("../images/representation/pyramide.png", width: 100%),
-    caption: [Structure commune : titre-message, graphique, chiffre clé, source et « Voir les données » déplié],
+#let zone(img, texte) = (
+  table.cell(inset: (x: 0pt, y: 6pt), image(img, width: 100%)),
+  table.cell(inset: (left: 1.2em, y: 6pt), align: horizon, texte),
+)
+
+#figure(
+  table(
+    columns: (7.4cm, 1fr),
+    stroke: (x, y) => (top: if y > 0 { 0.5pt + gris } else { 0pt }),
+    align: left,
+    ..zone("../images/representation/structure/1_titre.png", [*1. Un titre qui donne le message*, et pas seulement le sujet : « des fermiers déjà âgés, et qui vieillissent » plutôt que « Âge des chef·fes d'exploitation ».]),
+    ..zone("../images/representation/structure/2_graphique.png", [*2. Le graphique*, avec le moins d'encre possible : pas de cadre, des graduations discrètes, les valeurs écrites au bout des courbes plutôt que dans une légende éloignée.]),
+    ..zone("../images/representation/structure/3_chiffre.png", [*3. Un chiffre clé ou une phrase à retenir*, pour le lecteur pressé. Ailleurs dans l'application, la phrase est soulignée d'un filet rouge.]),
+    ..zone("../images/representation/structure/4_source.png", [*4. La source*, avec un lien vers la page d'origine.]),
+    ..zone("../images/representation/structure/5_donnees.png", [*5. « Voir les données »* : un tableau dépliable avec les valeurs exactes du graphique (déplié ici).]),
   ),
+  kind: image,
+  caption: [Les cinq éléments communs à tous les graphiques],
 )
 
 *Interactions.* Nous suivons le principe de Shneiderman : d'abord une vue d'ensemble, puis le détail à la demande. Les interactions restent simples et toujours facultatives : le message se lit sans rien toucher. Le survol affiche les valeurs exactes. Le clic sélectionne un élément et met à jour un autre graphique (catégories _select_ et _connect_ de Yi et al.), par exemple un produit dans le graphique de l'auto-approvisionnement, ou une technologie dans le schéma de l'acte III. Les curseurs servent aux scénarios « et si » : réchauffement, baisse des importations, hypothèses du simulateur. Chaque changement donne un retour immédiat.

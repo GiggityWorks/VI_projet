@@ -29,4 +29,5 @@
 // Annexes, numérotées A, A.1, ...
 #set heading(numbering: "A.1")
 #counter(heading).update(0)
+#saut-de-page.update(false)
 #include "chapitres/08_annexes.typ"

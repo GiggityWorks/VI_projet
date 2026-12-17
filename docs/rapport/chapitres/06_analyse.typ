@@ -2,7 +2,6 @@
 
 Dans ce chapitre, nous allons prendre 3 graphiques de notre web app finale et les comparer avec leur version générée dans notre deuxième prototype (le premier prototype de notre projet final), afin d'illustrer notre démarche et de justifier nos modifications en utilisant les concepts vus en cours.
 
-#pagebreak()
 == Taux d'autosuffisance par produit
 
 Le premier exemple est tiré de notre partie présentant la dépendance de la Suisse par rapport à l'importation. Nous y montrons l'évolution, par année, de la production de différents produits ainsi que le seuil d'autosuffisance atteint ou non.

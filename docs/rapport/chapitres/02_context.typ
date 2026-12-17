@@ -4,6 +4,21 @@
 
 Avant de commencer la mise en place de notre application, nous avons d'abord dû réfléchir au message que nous souhaitions transmettre ainsi qu'à notre public cible. Cela est une étape obligatoire pour pouvoir mettre en place une visualisation pertinente.
 
+== Message
+
+La Suisse importe une partie importante de sa consommation depuis l'étranger. Or, dans le contexte climatique et politique actuel, il y a un besoin urgent pour la Suisse de renforcer son autosuffisance alimentaire.
+
+Dans l'application et dans notre présentation orale, ce message tient en une phrase :
+
+#quote(block: true)[La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance alimentaire.]
+
+Il se décline en quatre piliers, qui ferment l'application :
+
++ *Revaloriser les métiers de l'agriculture* et redonner de l'attractivité au secteur.
++ *Assurer la relève et le soutien* : aides structurelles et financières pour la transition générationnelle et la modernisation des exploitations.
++ *Anticiper les menaces* : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.
++ *Miser sur l'innovation pragmatique* : des technologies qui accroissent la résilience et le rendement sans compromettre l'identité du pays.
+
 == Public cible
 
 Notre public cible se compose principalement des parlementaires fédéraux qui sont peu informés au sujet de l'autosuffisance alimentaire ainsi que l'Office fédéral de l'agriculture (OFAG). Ils auront besoin de données facilement compréhensibles et vérifiables.
@@ -56,18 +71,3 @@ Notre projet sera organisé en quatre chapitres :
   - *Décider* : Un simulateur permettant de visualiser certains scénarios futures par rapport à des critères paramétrables par l'utilisateur.
 
 Comme mentionné précédemment, le but de notre projet est de faire prendre conscience au lecteur de la situation actuelle ainsi que de lui proposer plusieurs "solutions" possibles pour éviter un scénario catastrophique pour la Suisse.
-
-== Message
-
-La Suisse importe une partie importante de sa consommation depuis l'étranger. Or, dans le contexte climatique et politique actuel, il y a un besoin urgent pour la Suisse de renforcer son autosuffisance alimentaire.
-
-Dans l'application et dans notre présentation orale, ce message tient en une phrase :
-
-#quote(block: true)[La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance alimentaire.]
-
-Il se décline en quatre piliers, qui ferment l'application :
-
-+ *Revaloriser les métiers de l'agriculture* et redonner de l'attractivité au secteur.
-+ *Assurer la relève et le soutien* : aides structurelles et financières pour la transition générationnelle et la modernisation des exploitations.
-+ *Anticiper les menaces* : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.
-+ *Miser sur l'innovation pragmatique* : des technologies qui accroissent la résilience et le rendement sans compromettre l'identité du pays.
