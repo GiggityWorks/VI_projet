@@ -1,25 +1,14 @@
-#import "@preview/cmarker:0.1.8"
-#import "../style.typ": gris, gris-clair
-
 = Annexe : documents de cadrage et prompts
 
-Ces documents ont servi de prompts pour générer et faire évoluer l'application (chapitre 4). Ils sont reproduits tels quels, dans l'ordre où nous les avons utilisés : les trois documents de cadrage ont produit le prototype, puis la critique a produit la version finale. Ils se trouvent aussi dans le dossier `prompt/` du dépôt.
+Les documents qui ont servi de prompts pour générer et faire évoluer l'application (chapitre 4) ne sont pas reproduits ici. Ils se trouvent dans le dossier `prompt/` de notre dépôt GitHub : #link("https://github.com/GiggityWorks/VI_projet/tree/master/prompt")[github.com/GiggityWorks/VI_projet/tree/master/prompt].
 
-#let document-prompt(titre, fichier, saut: true) = {
-  if saut { pagebreak() }
-  heading(level: 2, titre)
-  set heading(outlined: false, numbering: none)
-  show quote: it => block(width: 100%, fill: rgb("#f3f3f3"), inset: (x: 0.9em, y: 0.6em), radius: 2pt, it.body)
-  show heading.where(level: 3): set text(size: 11pt, fill: gris)
-  show heading.where(level: 3): set block(above: 1em, below: 0.8em)
-  show heading.where(level: 4): set text(size: 10pt)
-  show heading.where(level: 4): set block(above: 1.4em, below: 0.6em)
-  show heading.where(level: 5): set text(size: 9pt, font: "Inter", weight: "bold")
-  show line: set line(stroke: 0.4pt + gris-clair)
-  text(size: 9pt, cmarker.render(read(fichier).replace(regex("^# [^\n]*\n+(---\n)?"), ""), h1-level: 3))
-}
+Dans l'ordre où nous les avons utilisés :
 
-#document-prompt([Message clé et objectifs], "/prompt/message_et_objectif.md", saut: false)
-#document-prompt([Public cible et personas], "/prompt/public_et_persona.md")
-#document-prompt([Démarche et structure narrative], "/prompt/demarche_et_structure.md")
-#document-prompt([Critique de la maquette (12 décembre)], "/prompt/critique.md")
+#let doc(nom, texte) = [#link("https://github.com/GiggityWorks/VI_projet/blob/master/prompt/" + nom)[#raw(nom)] : #texte]
+
++ #doc("message_et_objectif.md", [le message clé et les objectifs.])
++ #doc("public_et_persona.md", [le public cible et les deux personas.])
++ #doc("demarche_et_structure.md", [la démarche et la structure en quatre actes.])
++ #doc("critique.md", [la critique de la maquette du 12 décembre, graphique par graphique.])
+
+Les trois premiers ont produit le prototype, la critique a produit la version finale.
