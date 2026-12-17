@@ -1,15 +1,10 @@
 = Représentation
 
-Ce chapitre présente l'application terminée : comment le récit est construit, quelles règles de design nous avons tirées de nos personas, l'identité visuelle, les principes communs à tous les graphiques, puis une courte visite acte par acte. L'application est une seule page web, écrite en HTML, CSS et JavaScript avec la bibliothèque D3.js, qui se lit en faisant défiler l'écran. Les choix faits pour trois graphiques en particulier sont détaillés au chapitre 6.
+Ce chapitre présente les choix qui valent pour toute l'application : la structure du récit, les règles de design tirées de nos personas, l'identité visuelle et les principes communs à tous les graphiques. L'application est une seule page web (HTML, CSS, JavaScript et D3.js) qui se lit en faisant défiler l'écran. Les choix propres à certains graphiques sont détaillés au chapitre 6.
 
 == Un récit en quatre actes
 
-L'application suit la structure définie au chapitre 2 : *constater*, *alerter*, *agir*, *décider*. Elle s'ouvre sur une accroche qui pose la thèse en une phrase, la même que dans notre présentation orale : « La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance alimentaire. » Quatre chiffres clés suivent (population, auto-approvisionnement net, emplois agricoles, réchauffement), puis le plan des quatre actes.
-
-#figure(
-  image("../images/representation/accroche.png", width: 85%),
-  caption: [L'accroche : la thèse, quatre chiffres clés et le plan des quatre actes],
-)
+L'application suit la structure définie au chapitre 2 : *constater*, *alerter*, *agir*, *décider*. Elle s'ouvre sur une accroche qui pose la thèse, quatre chiffres clés et le plan des quatre actes, et se termine sur l'appel à l'action et les quatre piliers du message.
 
 #figure(
   table(
@@ -24,7 +19,24 @@ L'application suit la structure définie au chapitre 2 : *constater*, *alerter*,
   caption: [Les quatre actes de l'application],
 )
 
-L'ordre n'est pas neutre : on ne propose des solutions (acte III) et un outil de décision (acte IV) qu'une fois le constat posé et les risques montrés. L'application se termine sur l'appel à l'action et les quatre piliers de notre message, chacun relié aux graphiques qui le justifient.
+L'ordre n'est pas neutre : on ne propose des solutions (acte III) et un outil de décision (acte IV) qu'une fois le constat posé et les risques montrés.
+
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 0.8em,
+    row-gutter: 0.6em,
+    image("../images/representation/ciseaux.png", width: 100%, height: 5.2cm, fit: "contain"),
+    image("../images/representation/miroir.png", width: 100%, height: 5.2cm, fit: "contain"),
+    text(size: 8pt)[I. Constater : population et production depuis 1985],
+    text(size: 8pt)[II. Alerter : la Sicile avant et après la sécheresse],
+    image("../images/etatart/nous_technos.png", width: 100%, height: 5.2cm, fit: "contain"),
+    image("../images/etatart/nous_simulateur.png", width: 100%, height: 5.2cm, fit: "contain"),
+    text(size: 8pt)[III. Agir : menaces, technologies et effets],
+    text(size: 8pt)[IV. Décider : le simulateur 2055],
+  ),
+  caption: [Un graphique par acte],
+)
 
 == Des règles de design tirées des personas
 
@@ -49,9 +61,9 @@ La règle « les chiffres qui nous contredisent restent » mérite un exemple : 
 
 == Identité visuelle : l'affiche suisse
 
-L'application reprend le style typographique suisse des affiches des années 1950-1960 : fond blanc, grands titres très gras, aplats de couleur et filets noirs. Ce style est sobre, ce qui convient à Hans, et il évoque la Suisse sans recourir à des clichés.
+L'application reprend le style des affiches suisses des années 1950-1960 : fond blanc, grands titres très gras, aplats et filets noirs. Il est sobre, ce qui convient à Hans, et évoque la Suisse sans clichés.
 
-*Une couleur, un sens.* Nous avons réduit la palette à quatre couleurs, et chacune garde le même sens dans tous les graphiques, ce qui évite au lecteur de relire la légende à chaque fois :
+*Une couleur, un sens.* Quatre couleurs seulement, chacune avec le même sens dans tous les graphiques : le lecteur n'a pas à relire la légende.
 
 #figure(
   table(
@@ -68,14 +80,7 @@ L'application reprend le style typographique suisse des affiches des années 195
 
 Le rouge et le bleu restent bien distincts pour les personnes daltoniennes, contrairement au couple rouge-vert, que nous avons évité. Une exception assumée : dans le graphique des cultures de demain, le bleu signifie « trop frais » et le rouge « trop chaud », parce que cette convention de température est plus forte que notre propre code.
 
-*Typographie.* Archivo extra-gras pour les titres et les grands chiffres, Inter pour le texte. Ce sont deux polices sans empattement, très lisibles à l'écran.
-
-*Format.* Une seule page, sur une colonne, qu'on fait défiler. Une barre fixe en haut de l'écran indique l'acte en cours et la progression de la lecture, et permet de sauter d'un acte à l'autre. La page s'adapte aux écrans étroits (téléphone, tablette).
-
-#figure(
-  image("../images/representation/nav.png", width: 100%),
-  caption: [La barre de navigation : l'acte en cours en rouge, la progression de la lecture],
-)
+*Typographie et format.* Archivo extra-gras pour les titres et les chiffres, Inter pour le texte. Une seule page sur une colonne, avec une barre fixe qui indique l'acte en cours et la progression de la lecture. La page s'adapte aux écrans étroits.
 
 == Principes communs à tous les graphiques
 
@@ -95,48 +100,3 @@ Chaque graphique suit la même structure, ce qui rend l'application prévisible 
 *Interactions.* Nous suivons le principe de Shneiderman : d'abord une vue d'ensemble, puis le détail à la demande. Les interactions restent simples et toujours facultatives : le message se lit sans rien toucher. Le survol affiche les valeurs exactes. Le clic sélectionne un élément et met à jour un autre graphique (catégories _select_ et _connect_ de Yi et al.), par exemple un produit dans le graphique de l'auto-approvisionnement, ou une technologie dans le schéma de l'acte III. Les curseurs servent aux scénarios « et si » : réchauffement, baisse des importations, hypothèses du simulateur. Chaque changement donne un retour immédiat.
 
 *Accessibilité.* Chaque graphique porte une description textuelle (attribut `aria-label`) lue par les lecteurs d'écran, et le tableau « Voir les données » donne accès aux valeurs sans passer par le visuel.
-
-== Visite de l'application
-
-=== Acte I : constater
-
-L'acte s'ouvre sur l'écart qui fonde tout le récit : depuis 1985, la population a augmenté de 40 % alors que la production n'a progressé que de 2,6 % et que la surface agricole a reculé. Les trois séries sont exprimées en écart depuis 1985, sur un seul axe. Suivent le Sankey de l'utilisation du sol (77 760 ha de terres agricoles devenues surfaces d'habitat entre 1985 et 2018), l'auto-approvisionnement par produit, l'âge des chef·fes d'exploitation (56 % ont 50 ans ou plus) et l'attractivité du métier.
-
-#figure(
-  image("../images/representation/ciseaux.png", width: 85%),
-  caption: [Acte I : population, production et surface agricole depuis 1985],
-)
-
-=== Acte II : alerter
-
-L'acte présente les menaces. Les bandes de réchauffement montrent que la Suisse s'est réchauffée de 2,8 °C depuis la fin du XIX#super[e] siècle. Le graphique des cultures de demain permet de choisir une station et un niveau de réchauffement, et montre quelles cultures sortent de leur plage idéale et lesquelles y entrent. La Sicile sert d'effet miroir : un comparateur d'images satellites, avec une poignée à faire glisser, montre l'île avant et après la sécheresse de 2023-2024, et un graphique en barres montre le recul des rendements (jusqu'à −13,6 % pour les olives). L'acte se termine sur l'assiette sans importations (chapitre 6).
-
-#figure(
-  image("../images/representation/miroir.png", width: 70%),
-  caption: [Acte II : l'effet miroir de la Sicile, comparateur avant/après et rendements],
-)
-
-=== Acte III : agir
-
-Un schéma en trois colonnes relie les menaces, les technologies et leurs effets. Une technologie est toujours sélectionnée (l'automatisation au départ) : ses liens sont mis en avant et les autres restent pâles (_focus + context_). Cliquer sur une technologie, une menace ou un effet change la sélection et met à jour une fiche courte : un chiffre clé (par exemple −21 heures d'astreinte par semaine avec un robot de traite), un résumé, un point d'attention et un lien vers une source officielle suisse.
-
-#figure(
-  image("../images/etatart/nous_technos.png", width: 85%),
-  caption: [Acte III : le schéma menaces → technologies → effets et la fiche de l'automatisation],
-)
-
-=== Acte IV : décider
-
-Le simulateur projette le taux d'auto-approvisionnement net jusqu'en 2055. Quatre scénarios préréglés (tendances actuelles, choc climatique, rupture des importations, investissement dans la technologie) donnent un point de départ ; trois curseurs (effet du climat, intrants importés, investissement technologique) et les trois scénarios démographiques de l'OFS permettent d'affiner. Sous le graphique, trois chiffres résument le résultat (taux en 2055, habitants nourris par la production suisse, calories par personne en autarcie), et le modèle est écrit en clair avec ses hypothèses. Avec les tendances actuelles, le taux passe de 46 % à 39 % en 2055.
-
-#figure(
-  image("../images/etatart/nous_simulateur.png", width: 85%),
-  caption: [Acte IV : le simulateur, ses scénarios, ses curseurs et ses hypothèses affichées],
-)
-
-L'application se termine sur l'appel à l'action : inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique, avec les quatre piliers de notre message.
-
-#figure(
-  image("../images/representation/appel.png", width: 85%),
-  caption: [L'appel à l'action et les quatre piliers du message],
-)

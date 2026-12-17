@@ -11,7 +11,7 @@
 )
 
 // Table des matières
-#outline(title: [Table des matières], depth: 3)
+#outline(title: [Table des matières], depth: 2)
 
 // Corps du rapport
 #include "chapitres/01_introduction.typ"
