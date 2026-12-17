@@ -12,11 +12,11 @@ Nous avons donc décidé de travailler en itérations :
 Nous avons procédé ainsi jusqu'à avoir notre web app finale qui nous convenait à tous et qui était adaptée par rapport aux concepts vus dans le cours.
 
 #figure(
-  image("../images/methodologie/cycle.svg", width: 100%),
+  image("../images/methodologie/cycle.svg", width: 76%),
   caption: [Notre méthode : idéation, puis plusieurs tours entre prototype et critique, jusqu'à l'application],
 )
 
-Avant le premier prototype, nous avons fixé par écrit le message, le public et ses personas, ainsi que la structure narrative en quatre actes. Ces documents de cadrage ont servi de prompt pour générer le prototype. Chaque tour de critique a ensuite été rédigé comme une liste de modifications, graphique par graphique et acte par acte (supprimer, garder, adapter, ajouter), en s'appuyant sur les concepts du cours et sur les attentes de nos personas. Cette liste devenait le prompt du tour suivant. La critique du 12 décembre, par exemple, a conduit à transformer la grille de carrés de l'assiette en une vraie assiette, à retirer les photos d'abondance et de famine et à ne garder que le taux d'auto-approvisionnement net (chapitre 6).
+Avant le premier prototype, nous avons fixé par écrit le message, les personas et la structure en quatre actes : ces documents ont servi de premier prompt. Chaque critique était ensuite rédigée comme une liste de modifications, graphique par graphique, justifiées par les concepts du cours et nos personas, et devenait le prompt suivant (exemple de l'assiette au chapitre 6).
 
 Par souci de transparence, tous les prompts utilisés se trouvent en annexe du rapport, dans l'ordre dans lequel nous les avons executés.
 

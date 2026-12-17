@@ -2,6 +2,7 @@
 
 Dans ce chapitre, nous allons prendre 3 graphiques de notre web app finale et les comparer avec leur version générée dans notre deuxième prototype (le premier prototype de notre projet final), afin d'illustrer notre démarche et de justifier nos modifications en utilisant les concepts vus en cours.
 
+#pagebreak()
 == Taux d'autosuffisance par produit
 
 Le premier exemple est tiré de notre partie présentant la dépendance de la Suisse par rapport à l'importation. Nous y montrons l'évolution, par année, de la production de différents produits ainsi que le seuil d'autosuffisance atteint ou non.
@@ -19,6 +20,7 @@ Le premier exemple est tiré de notre partie présentant la dépendance de la Su
 
 *Data ink ratio :* Il y avait aussi des améliorations à faire au niveau du data ink ratio, comme la répétition du pourcentage à la droite de chaque ligne, et la longueur continue des barres sans enlever de l'encre à l'endroit des seuils.
 
+#pagebreak()
 === Choix de la version finale
 
 #figure(
@@ -37,12 +39,13 @@ Au niveau des couleurs pour les daltoniens, nous avons totalement supprimé le r
 Nous avions vu en cours qu'idéalement, le graphe de gauche devrait être répliqué à droite afin de pouvoir comparer deux années différentes. Cependant, avec la solution des détails globaux ou d'un produit à droite, la comparaison est quand même possible sans avoir besoin de répéter un graphe.
 
 
+#pagebreak()
 == L'assiette sans importations
 
 Le deuxième exemple se trouve dans l'acte II (_Alerter_), qui présente les menaces pesant sur notre approvisionnement. Après le climat, nous voulions rendre concret un risque géopolitique : que mangerait-on en Suisse si les importations diminuaient, voire s'arrêtaient (conflit, fermeture des frontières) ? Il fallait que le lecteur comprenne d'un coup d'œil qu'environ la moitié de ce que nous mangeons dépend de l'étranger, et ce que cela représente concrètement dans son assiette.
 
 #figure(
-  image("../images/ex2_original.png", width: 100%),
+  image("../images/ex2_original.png", width: 100%, height: 6.3cm, fit: "contain"),
   caption: [L'assiette sans importations, version du prototype],
 )
 
@@ -60,21 +63,25 @@ Dans le prototype, l'assiette était un diagramme en gaufre de 100 carrés (un c
 
 *Chiffre abstrait :* « 1 568 kcal » ne parle pas à grand monde. Pour Damien, qui veut du concret, il manquait un équivalent plus parlant.
 
+#pagebreak()
 === Choix de la version finale
 
 #figure(
-  image("../images/ex2_final.png", width: 100%),
-  caption: [L'assiette sans importations, version finale (situation actuelle)],
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 0.8em,
+    row-gutter: 0.4em,
+    image("../images/ex2_final.png", width: 100%),
+    image("../images/ex2_final_fermees.png", width: 100%),
+    text(size: 8pt)[Situation actuelle],
+    text(size: 8pt)[Importations réduites de 100 % : la part perdue reste visible en gris],
+  ),
+  caption: [L'assiette sans importations, version finale],
 )
 
 Nous avons transformé la gaufre en une vraie assiette : un disque avec un bord, partagé en deux parts. Avec seulement deux catégories, un diagramme circulaire reste lisible, et il montre bien une relation partie-tout, ici la part de l'assiette qui vient de l'étranger. La métaphore porte maintenant le message au lieu de le décorer.
 
 Comme pour le premier exemple, nous ne gardons que le taux d'auto-approvisionnement *net* : la production suisse nette (46,1 %, en bleu) et tout ce qui dépend des importations, aliments et fourrages (53,9 %, en rouge). Le bleu et le rouge restent distincts pour les daltoniens. Le rouge est aussi la couleur d'alerte de toute l'application : il désigne ici ce qui nous rend vulnérables, et la jauge l'utilise de la même façon.
-
-#figure(
-  image("../images/ex2_final_fermees.png", width: 100%),
-  caption: [Version finale, importations réduites de 100 % : la part perdue reste visible en gris],
-)
 
 Quand on déplace le curseur, la part importée ne disparaît pas : elle devient grise et reste à sa place dans l'assiette. Le lecteur voit en même temps ce qu'il reste et ce qu'il a perdu, comme le principe _focus + context_ vu en cours, et le changement s'explique de lui-même (règle de la moindre surprise). Nous avons retiré les préréglages et gardé le curseur seul, qui suffit et donne un retour immédiat.
 
@@ -85,6 +92,7 @@ Enfin, nous avons supprimé les photos d'abondance et de famine pour ne garder q
 Le graphique final est plus sobre, mais son message est plus direct : la moitié de l'assiette dépend de l'étranger, et sans elle, on passe sous le seuil humanitaire. Moins de catégories, une seule commande et une métaphore cohérente le rendent plus rapide à lire pour Damien et plus crédible pour Hans.
 
 
+#pagebreak()
 == Troisième
 
 Situer cette partie et la raison de son existence

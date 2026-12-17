@@ -147,7 +147,7 @@
   stroke: (top: 3pt + black),
   inset: (top: 0.9em),
   grid(
-    columns: (4.6cm, 1fr),
+    columns: (4cm, 1fr),
     column-gutter: 1.2em,
     image(portrait, width: 100%),
     {
