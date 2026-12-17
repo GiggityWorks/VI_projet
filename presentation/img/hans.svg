@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-label="Hans, agriculteur, devant les Alpes et ses prés">
+  <defs>
+    <pattern id="edelweiss" width="26" height="26" patternUnits="userSpaceOnUse">
+      <g fill="#fff" transform="translate(13,13)">
+        <ellipse rx="2" ry="5"/><ellipse rx="2" ry="5" transform="rotate(72)"/><ellipse rx="2" ry="5" transform="rotate(144)"/>
+        <ellipse rx="2" ry="5" transform="rotate(216)"/><ellipse rx="2" ry="5" transform="rotate(288)"/>
+        <circle r="1.8" fill="#f2c200"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="300" height="330" fill="#dfeaf6"/>
+  <!-- Alpes -->
+  <path d="M0,170 L60,80 L95,125 L150,50 L205,120 L240,85 L300,160 L300,330 L0,330 Z" fill="#8a97a8"/>
+  <path d="M60,80 L76,104 L68,100 L58,110 L46,101 Z M150,50 L172,82 L160,78 L150,90 L138,80 L128,82 Z M240,85 L258,110 L248,106 L240,114 L230,104 Z" fill="#fff"/>
+  <!-- prés et grange -->
+  <path d="M0,200 C80,170 200,175 300,195 L300,330 L0,330 Z" fill="#009a6e"/>
+  <path d="M0,240 C90,215 210,222 300,236 L300,330 L0,330 Z" fill="#00845e"/>
+  <g transform="translate(222,170)">
+    <rect x="0" y="22" width="56" height="34" fill="#8b5a2b"/>
+    <path d="M-6,24 L28,0 L62,24 Z" fill="#5c3a1a"/>
+    <rect x="21" y="34" width="14" height="22" fill="#5c3a1a"/>
+  </g>
+  <!-- corps : chemise edelweiss -->
+  <path d="M30,330 C32,262 84,236 150,232 C216,236 268,262 270,330 Z" fill="#1d4f91"/>
+  <path d="M30,330 C32,262 84,236 150,232 C216,236 268,262 270,330 Z" fill="url(#edelweiss)" opacity="0.9"/>
+  <path d="M126,234 L150,262 L174,234 L166,232 L150,250 L134,232 Z" fill="#163d70"/>
+  <line x1="150" y1="262" x2="150" y2="330" stroke="#163d70" stroke-width="3"/>
+  <!-- tête -->
+  <rect x="134" y="186" width="32" height="52" fill="#dca07a"/>
+  <ellipse cx="103" cy="158" rx="9" ry="14" fill="#dca07a"/>
+  <ellipse cx="197" cy="158" rx="9" ry="14" fill="#dca07a"/>
+  <ellipse cx="150" cy="152" rx="47" ry="57" fill="#e3ab84"/>
+  <path d="M104,150 C102,134 106,124 112,118 L112,150 Z M196,150 C198,134 194,124 188,118 L188,150 Z" fill="#9c9c9c"/>
+  <!-- casquette -->
+  <path d="M100,124 C100,80 200,80 200,124 Z" fill="#2f6b3a"/>
+  <path d="M100,122 C120,114 180,114 200,122 L222,132 C190,124 120,126 100,130 Z" fill="#244f2c"/>
+  <rect x="140" y="98" width="20" height="14" fill="#e30613"/>
+  <path d="M147.5,100.5h5v3.5h3.5v5h-3.5v3.5h-5v-3.5h-3.5v-5h3.5z" fill="#fff" transform="translate(0,-0.5)"/>
+  <!-- visage -->
+  <path d="M126,140 q8,-4 16,0" stroke="#7d7d7d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M158,140 q8,-4 16,0" stroke="#7d7d7d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="134" cy="154" r="4" fill="#1a1a1a"/><circle cx="166" cy="154" r="4" fill="#1a1a1a"/>
+  <path d="M124,160 q5,3 9,0 M167,160 q5,3 9,0" stroke="#c88761" stroke-width="2" fill="none"/>
+  <path d="M150,160 q-6,14 2,17" stroke="#c2845e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M128,184 C136,174 164,174 172,184 C164,182 156,186 150,182 C144,186 136,182 128,184 Z" fill="#8c8c8c"/>
+  <path d="M138,194 q12,6 24,0" stroke="#9c4f3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</svg>

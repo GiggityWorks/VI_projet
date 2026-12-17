@@ -1,0 +1,4 @@
+# Fichiers produits par « quarto render » (à refaire en local)
+*.html
+*_files/
+.quarto/

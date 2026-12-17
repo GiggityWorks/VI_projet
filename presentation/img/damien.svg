@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-label="Damien, parlementaire fédéral, devant le Palais fédéral">
+  <rect width="300" height="330" fill="#f1f1f1"/>
+  <!-- Palais fédéral -->
+  <g fill="#d6d6d6">
+    <rect x="0" y="150" width="300" height="180"/>
+    <rect x="96" y="104" width="108" height="60"/>
+    <path d="M104,108 C104,52 196,52 196,108 Z"/>
+    <rect x="142" y="38" width="16" height="22"/>
+  </g>
+  <g fill="#c4c4c4">
+    <rect x="14" y="170" width="14" height="24"/><rect x="40" y="170" width="14" height="24"/><rect x="66" y="170" width="14" height="24"/>
+    <rect x="220" y="170" width="14" height="24"/><rect x="246" y="170" width="14" height="24"/><rect x="272" y="170" width="14" height="24"/>
+  </g>
+  <line x1="150" y1="40" x2="150" y2="6" stroke="#555" stroke-width="2"/>
+  <rect x="150" y="6" width="24" height="24" fill="#e30613"/>
+  <path d="M159,11h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#fff" transform="translate(0,-2) scale(1) "/>
+  <!-- corps : costume -->
+  <path d="M30,330 C32,262 84,236 150,232 C216,236 268,262 270,330 Z" fill="#1c2541"/>
+  <path d="M124,236 L150,300 L176,236 Z" fill="#fff"/>
+  <path d="M144,242 L156,242 L160,300 L150,318 L140,300 Z" fill="#e30613"/>
+  <path d="M120,236 L150,306 L132,330 L104,252 Z" fill="#141b30"/>
+  <path d="M180,236 L150,306 L168,330 L196,252 Z" fill="#141b30"/>
+  <rect x="204" y="270" width="12" height="12" fill="#e30613"/>
+  <path d="M208.5,272h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="#fff"/>
+  <!-- tête -->
+  <rect x="134" y="186" width="32" height="54" fill="#efc3a0"/>
+  <ellipse cx="103" cy="156" rx="9" ry="14" fill="#efc3a0"/>
+  <ellipse cx="197" cy="156" rx="9" ry="14" fill="#efc3a0"/>
+  <ellipse cx="150" cy="150" rx="47" ry="57" fill="#f4cdaa"/>
+  <path d="M103,146 C96,96 126,82 152,83 C186,84 206,102 197,146 C192,122 178,110 160,108 C150,118 128,118 112,118 C106,126 104,136 103,146 Z" fill="#4a3020"/>
+  <path d="M126,140 q8,-5 16,0" stroke="#4a3020" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M158,140 q8,-5 16,0" stroke="#4a3020" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="134" cy="153" r="4" fill="#1a1a1a"/><circle cx="166" cy="153" r="4" fill="#1a1a1a"/>
+  <path d="M150,158 q-5,14 2,16" stroke="#d9a07c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M134,184 q16,12 32,0" stroke="#a8553f" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
