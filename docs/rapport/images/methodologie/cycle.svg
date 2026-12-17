@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380">
+  <defs>
+    <marker id="pointe" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" refX="16" refY="14" orient="auto">
+      <path d="M0,0 L28,14 L0,28 z" fill="#e30613"/>
+    </marker>
+  </defs>
+  <style>
+    .nom { font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; fill: #fff; }
+    .tours { font-family: Inter, sans-serif; font-weight: 700; font-size: 20px; fill: #e30613; }
+    .mots { font-family: Inter, sans-serif; font-size: 21px; fill: #222; }
+  </style>
+  <polygon points="0,120 215,120 255,165 215,210 0,210" fill="#000"/>
+  <text x="26" y="175" class="nom">Idéation</text>
+  <rect x="305" y="120" width="230" height="90" fill="#000"/>
+  <text x="420" y="175" class="nom" text-anchor="middle">Prototype</text>
+  <rect x="665" y="120" width="230" height="90" fill="#000"/>
+  <text x="780" y="175" class="nom" text-anchor="middle">Critique</text>
+  <path d="M440,112 C480,30 720,30 760,100" fill="none" stroke="#e30613" stroke-width="9" marker-end="url(#pointe)"/>
+  <path d="M760,218 C720,300 480,300 440,230" fill="none" stroke="#e30613" stroke-width="9" marker-end="url(#pointe)"/>
+  <text x="600" y="30" class="tours" text-anchor="middle">nouveau prompt</text>
+  <polygon points="945,120 1160,120 1200,165 1160,210 945,210 985,165" fill="#e30613"/>
+  <text x="1080" y="175" class="nom" text-anchor="middle">Application</text>
+  <text x="120" y="325" class="mots" text-anchor="middle"><tspan x="120">Sujet, message,</tspan><tspan x="120" dy="28">personas</tspan></text>
+  <text x="420" y="325" class="mots" text-anchor="middle"><tspan x="420">Généré par Claude</tspan><tspan x="420" dy="28">à partir d’un prompt</tspan></text>
+  <text x="780" y="325" class="mots" text-anchor="middle"><tspan x="780">Concepts du cours</tspan><tspan x="780" dy="28">et personas</tspan></text>
+  <text x="1080" y="325" class="mots" text-anchor="middle"><tspan x="1080">La version</tspan><tspan x="1080" dy="28">présentée</tspan></text>
+</svg>

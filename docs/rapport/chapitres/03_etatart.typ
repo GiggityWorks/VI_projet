@@ -1,15 +1,4 @@
-// Figure « eux / nous » : exemple du domaine à gauche, notre visualisation à droite
-#let comparaison(gauche, legende-g, droite, legende-d, legende, ratio: (1fr, 1fr)) = figure(
-  grid(
-    columns: ratio,
-    column-gutter: 1em,
-    row-gutter: 0.5em,
-    align: (center + horizon),
-    image(gauche, width: 100%), image(droite, width: 100%),
-    text(size: 9pt)[#legende-g], text(size: 9pt)[#legende-d],
-  ),
-  caption: legende,
-)
+#import "../style.typ": comparaison
 
 = État de l'art
 
@@ -38,8 +27,8 @@ Les sections suivantes suivent l'ordre de l'application, de l'acte I à l'acte I
 *Notre choix :* un diagramme de Sankey entre 1985 et 2018. C'est la forme adaptée pour un _transfert_ entre catégories : la largeur des flux montre que l'habitat grandit en prenant aux terres agricoles. Une carte aurait été plus précise géographiquement, mais notre public n'a pas besoin de savoir quelle commune est touchée.
 
 #comparaison(
-  "../images/etatart/ext_owid.png", [Our World in Data : répartition mondiale des terres (CC BY)],
-  "../images/etatart/nous_sankey.png", [Notre Sankey : utilisation du sol en Suisse, 1985 → 2018],
+  "images/etatart/ext_owid.png", [Our World in Data : répartition mondiale des terres (CC BY)],
+  "images/etatart/nous_sankey.png", [Notre Sankey : utilisation du sol en Suisse, 1985 → 2018],
   [Une répartition figée face à des transferts entre catégories dans le temps],
 )
 
@@ -68,8 +57,8 @@ Les sections suivantes suivent l'ordre de l'application, de l'acte I à l'acte I
 *Notre choix :* nous avons repris les bandes, calculées pour la Suisse depuis 1871 à partir des séries homogènes de MétéoSuisse. Elles ont deux avantages pour notre public : elles sont comprises sans lecture d'axe, et beaucoup de lecteurs les ont déjà vues. Comme les bandes seules ne donnent aucune valeur, nous avons ajouté une légende qui explique les couleurs (écart à la moyenne de 1871-1900), l'écart exact de chaque année au survol, et un court article avec les chiffres, pour Hans.
 
 #comparaison(
-  "../images/etatart/ext_stripes.png", [_Show Your Stripes_ : le globe, 1850-2025 (Ed Hawkins, CC BY)],
-  "../images/etatart/nous_bandes.png", [Nos bandes : la Suisse, 1871-2025, avec titre et légende],
+  "images/etatart/ext_stripes.png", [_Show Your Stripes_ : le globe, 1850-2025 (Ed Hawkins, CC BY)],
+  "images/etatart/nous_bandes.png", [Nos bandes : la Suisse, 1871-2025, avec titre et légende],
   [Une forme reconnue, reprise et adaptée à la Suisse],
 )
 
@@ -98,8 +87,8 @@ Les sections suivantes suivent l'ordre de l'application, de l'acte I à l'acte I
 *Notre choix :* nous avons combiné la métaphore de l'assiette, que tout le monde comprend, et l'interaction « et si… » des outils de scénario, réduite à un seul curseur. Un point est important pour la crédibilité : notre scénario « frontières fermées » (environ 1 570 kcal) correspond à la production actuelle *sans réorganisation*, ce qui explique l'écart avec le chiffre d'Agroscope. Notre texte précise donc qu'il faudrait réorganiser la production. L'évolution de ce graphique est analysée au chapitre 6.
 
 #comparaison(
-  "../images/etatart/ext_csh.png", [_Food Supply Shock Explorer_ : choix d'un pays et d'un produit, pertes sur une carte du monde (Complexity Science Hub)],
-  "../images/ex2_final.png", [Notre assiette : un seul curseur, la Suisse uniquement],
+  "images/etatart/ext_csh.png", [_Food Supply Shock Explorer_ : choix d'un pays et d'un produit, pertes sur une carte du monde (Complexity Science Hub)],
+  "images/ex2_final.png", [Notre assiette : un seul curseur, la Suisse uniquement],
   [Deux façons de montrer un scénario « et si les importations s'arrêtaient »],
 )
 
@@ -112,8 +101,8 @@ Les sections suivantes suivent l'ordre de l'application, de l'acte I à l'acte I
 *Notre choix :* notre message est « menace → solution → effet ». Nous avons donc choisi un schéma en trois colonnes (menaces, technologies, effets), où seuls les liens actifs sont affichés. Cliquer sur une technologie ouvre une fiche courte avec un chiffre clé et un lien vers une source officielle suisse. Un radar aurait mis en avant la maturité des technologies, une information qui sert peu à un parlementaire.
 
 #comparaison(
-  "../images/etatart/ext_radar.png", [_Technology Radar_ : quadrants par type, anneaux par recommandation (Thoughtworks, vol. 25)],
-  "../images/etatart/nous_technos.png", [Notre schéma : menaces → technologies → effets, et la fiche de la technologie choisie],
+  "images/etatart/ext_radar.png", [_Technology Radar_ : quadrants par type, anneaux par recommandation (Thoughtworks, vol. 25)],
+  "images/etatart/nous_technos.png", [Notre schéma : menaces → technologies → effets, et la fiche de la technologie choisie],
   [Classer par maturité ou relier un problème à sa solution],
   ratio: (2fr, 3fr),
 )
@@ -127,8 +116,8 @@ Les sections suivantes suivent l'ordre de l'application, de l'acte I à l'acte I
 *Notre choix :* nous partageons l'intention d'En-ROADS, qui donne les moyens de décider sans dicter de plan, mais avec beaucoup moins de paramètres : 3 curseurs (climat, intrants importés, investissement technologique), les 3 scénarios de population de l'OFS et 4 scénarios préréglés. Le résultat est une seule courbe, le taux d'auto-approvisionnement net jusqu'en 2055. Un simulateur plus complet aurait été plus juste mais aurait perdu Damien, qui veut une synthèse rapide.
 
 #comparaison(
-  "../images/etatart/ext_enroads.png", [_En-ROADS_ : près de 20 curseurs et plusieurs graphiques jusqu'en 2100 (Climate Interactive, MIT Sloan)],
-  "../images/etatart/nous_simulateur.png", [Notre simulateur : 3 curseurs, 3 scénarios de population, une courbe jusqu'en 2055],
+  "images/etatart/ext_enroads.png", [_En-ROADS_ : près de 20 curseurs et plusieurs graphiques jusqu'en 2100 (Climate Interactive, MIT Sloan)],
+  "images/etatart/nous_simulateur.png", [Notre simulateur : 3 curseurs, 3 scénarios de population, une courbe jusqu'en 2055],
   [Même intention, beaucoup moins de paramètres],
 )
 
@@ -138,7 +127,6 @@ Les sections suivantes suivent l'ordre de l'application, de l'acte I à l'acte I
   table(
     columns: (auto, 1fr, 1fr),
     align: left,
-    stroke: 0.5pt,
     table.header([*Visualisation*], [*Ce qui se fait dans le domaine*], [*Notre choix*]),
     [Population et production], [Graphiques séparés, double axe, indice 100], [Écart en % depuis 1985, un seul axe],
     [Utilisation du sol], [Cartes OFS, blocs proportionnels (OWID)], [Sankey 1985 → 2018],

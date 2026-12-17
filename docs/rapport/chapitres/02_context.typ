@@ -53,4 +53,13 @@ Comme mentionné précédemment, le but de notre projet est de faire prendre con
 
 == Message
 
-La Suisse importe une partie importante de sa consommation depuis l'étranger. Or, dans le contexte climatique et politique actuel, il y a un besoin urgent pour la Suisse de renforcer son autosuffisance alimentaire.
+Notre message tient en une phrase, reprise mot pour mot dans l'accroche de l'application et dans notre présentation orale :
+
+#quote(block: true)[La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance alimentaire.]
+
+La Suisse importe une partie importante de sa consommation. Face au déclin des vocations agricoles, au réchauffement climatique accéléré et aux instabilités géopolitiques, l'inaction n'est plus une option. Le message se décline en quatre piliers, qui ferment l'application :
+
++ *Revaloriser les métiers de l'agriculture* et redonner de l'attractivité au secteur.
++ *Assurer la relève et le soutien* : aides structurelles et financières pour la transition générationnelle et la modernisation des exploitations.
++ *Anticiper les menaces* : chocs climatiques inspirés des pays du Sud, ruptures d'importations liées aux conflits.
++ *Miser sur l'innovation pragmatique* : des technologies qui accroissent la résilience et le rendement sans compromettre l'identité du pays.
