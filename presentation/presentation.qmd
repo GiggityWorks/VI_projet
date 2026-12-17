@@ -1,5 +1,5 @@
 ---
-pagetitle: "Nourrir la Suisse demain"
+pagetitle: "Nourrir la Suisse de demain"
 lang: fr
 format:
   revealjs:
@@ -28,7 +28,8 @@ Projet de visualisation de l'information
 :::
 
 ::: {.grand-titre}
-Nourrir la Suisse demain
+Nourrir la Suisse\
+de demain
 :::
 
 ::: {.sous-titre}
@@ -42,407 +43,323 @@ MA-VI Visualisation de l'information · Prof. David Grunenwald · HES-SO Master,
 :::
 
 ::: {.notes}
-20 minutes en tout. Objectif, public et personas : 4 min. Présentation de l'application : 10 min. Nos choix, évolution du projet et conclusion : 4 min. 2 min de marge.
+20 minutes : présentation (3 min 30), démo (9 min), présentation (6 min 30), 1 min de marge.
 :::
 
 ## Au programme
 
 ```{=html}
-<div class="sommaire">
-  <div class="item"><div class="num">1</div><div class="nom">Contexte</div><div class="quoi">De quoi parle-t-on, et pourquoi maintenant ?</div></div>
-  <div class="item"><div class="num">2</div><div class="nom">Public cible et personas</div><div class="quoi">À qui s’adresse l’application ?</div></div>
-  <div class="item demo"><div class="num">3</div><div class="nom">Présentation</div><div class="quoi">L’application, en direct, acte par acte</div></div>
-  <div class="item"><div class="num">4</div><div class="nom">Nos choix</div><div class="quoi">Pourquoi elle ressemble à ça</div></div>
+<div class="som-vertical">
+  <div class="ligne"><div class="n">1</div><div class="mot">Le sujet</div><div class="cles">contexte · message</div></div>
+  <div class="ligne"><div class="n">2</div><div class="mot">Pour qui</div><div class="cles">Damien · Hans</div></div>
+  <div class="ligne demo"><div class="n">3</div><div class="mot">Démo</div><div class="cles">l’application en direct</div></div>
+  <div class="ligne"><div class="n">4</div><div class="mot">Nos choix</div><div class="cles">règles de design · couleurs · données</div></div>
+  <div class="ligne"><div class="n">5</div><div class="mot">Notre méthode</div><div class="cles">prototypes et critique · l’exemple de l’assiette</div></div>
 </div>
 ```
 
 ::: {.notes}
-Annoncer le plan en une phrase : d'abord le sujet et pour qui nous l'avons fait, ensuite l'application en direct, enfin nos choix.
+Quinze secondes. D'abord le sujet et le public, puis l'application, puis comment on l'a construite.
 :::
 
-## Notre objectif : inscrire la relève et la modernisation à l'agenda politique {.k1 .dense}
+## L'autosuffisance alimentaire en Suisse {.c1}
 
 ::: {.lead}
-La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance alimentaire. Face au déclin des vocations agricoles, au réchauffement climatique accéléré et aux instabilités géopolitiques, l'inaction n'est plus une option.
+La part de ce que nous mangeons que nous produisons nous-mêmes.
 :::
-
-::: {.quatre}
-::: {.bloc}
-[1]{.num-rouge}
-[Revaloriser les métiers de l'agriculture]{.titre-bloc}
-Remettre la profession au centre des priorités nationales et redonner de l'attractivité au secteur.
-:::
-::: {.bloc}
-[2]{.num-rouge}
-[Assurer la relève et le soutien]{.titre-bloc}
-Des aides structurelles et financières pour la transition générationnelle et la modernisation des exploitations.
-:::
-::: {.bloc}
-[3]{.num-rouge}
-[Anticiper les menaces]{.titre-bloc}
-Préparer le pays à des scénarios concrets : chocs climatiques, ruptures d'importations liées aux conflits.
-:::
-::: {.bloc}
-[4]{.num-rouge}
-[Miser sur l'innovation pragmatique]{.titre-bloc}
-S'inspirer des avancées technologiques pour accroître la résilience et le rendement, sans compromettre l'identité du pays.
-:::
-:::
-
-::: {.donc}
-Approche constructive : ne pas imposer une refonte radicale du système, mais ouvrir un espace de décision éclairé.
-:::
-
-::: {.notes}
-Notre message, en une phrase : inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique.
-Ce sont les quatre piliers de notre document de cadrage ; on les retrouve à la fin de l'application.
-:::
-
-## À qui s'adresse l'application ? {.k2 .large}
-
-:::: {.columns}
-::: {.column width="48%"}
-::: {.bloc}
-[Public primaire]{.etiquette}
-
-[Les décideurs politiques]{.titre-bloc}
-
-Les parlementaires fédéraux. Ce sont eux qui peuvent inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique.
-:::
-:::
-::: {.column width="4%"}
-:::
-::: {.column width="48%"}
-::: {.bloc}
-[Public secondaire]{.etiquette}
-
-[Les experts et acteurs du terrain]{.titre-bloc}
-
-Les membres de l'Office fédéral de l'agriculture (OFAG). Ils doivent pouvoir s'appuyer sur notre travail pour faire pression sur les élus.
-:::
-:::
-::::
-
-::: {.donc}
-On vise principalement les parlementaires. Le public secondaire garantit que l'application reste représentative de la situation réelle.
-:::
-
-::: {.notes}
-Nous avons fixé le public avant de dessiner le moindre graphique.
-Les élus sont notre cible principale. L'OFAG sert de garde-fou : si un expert peut tout vérifier, un élu peut s'appuyer dessus.
-:::
-
-## Damien, le parlementaire pressé {.k2}
 
 ```{=html}
-<div class="persona">
-  <div>
-    <div class="avatar">D</div>
+<div class="mots">
+  <div><p class="mot">Population</p><p>qui grandit</p></div>
+  <div><p class="mot">Production</p><p>qui stagne</p></div>
+  <div><p class="mot">Fermiers</p><p>qui vieillissent</p></div>
+  <div><p class="mot">Climat</p><p>qui se réchauffe</p></div>
+  <div><p class="mot">Importations</p><p>dont on dépend</p></div>
+</div>
+```
+
+::: {.notes}
+Une minute. Les cinq mots résument la situation ; les chiffres viendront dans l'application.
+:::
+
+## Notre message {.c1}
+
+::: {.message}
+La résilience future de la Suisse dépend directement de sa capacité à renforcer son autosuffisance alimentaire.
+:::
+
+::: {.notes}
+C'est la phrase d'accroche de l'application, mot pour mot. L'appel à l'action (relève et modernisation à l'agenda politique) vient à la fin.
+:::
+
+## Damien {.c2 .sans-nom}
+
+```{=html}
+<div class="persona3">
+  <div class="gauche">
+    <div class="portrait"><img src="img/damien.svg" alt="Portrait illustré de Damien, en costume devant le Palais fédéral"></div>
     <div class="nom">Damien</div>
-    <div class="role">38 ans · parlementaire fédéral</div>
-    <div class="type">Persona du public primaire</div>
+    <div class="role">38 ans · parlementaire fédéral</div>
+    <div class="cible rouge">Notre public principal</div>
   </div>
-  <div class="grille2">
-    <div class="bloc"><p class="etiquette">Sa vie</p><p>Père de famille, maison avec jardin en périphérie urbaine, proche de la campagne. Golf l’été, ski à Crans-Montana l’hiver.</p></div>
-    <div class="bloc"><p class="etiquette">Son rapport au sujet</p><p>Consomme volontiers local, mais méconnaît les réalités de l’autosuffisance suisse. Sensibilisé au climat par les médias, il reste passif et attend que les solutions viennent d’autrui ou du marché.</p></div>
-    <div class="bloc"><p class="etiquette">Ce qui le bloque</p><p>Les longs discours, les rapports théoriques, les présentations sans valeur ajoutée immédiate. Il se braque face aux propositions perçues comme idéologiques ou trop radicales.</p></div>
-    <div class="bloc"><p class="etiquette">Ce qui le convainc</p><p>Le concret, des synthèses visuelles percutantes, des scénarios chiffrés, des solutions qui préservent le niveau de vie et l’image de la Suisse.</p></div>
+  <div class="droite">
+    <div class="cat"><p class="etiquette">Le sujet</p><p class="chips"><span>Achète local</span><span>Connaît mal l’autosuffisance</span><span>Passif face au climat</span></p></div>
+    <div class="cat"><p class="etiquette">Ce qui le bloque</p><p class="chips"><span>Longs discours</span><span>Rapports théoriques</span><span>Propositions radicales</span></p></div>
+    <div class="cat fort"><p class="etiquette">Ce qui le convainc</p><p class="chips"><span>Du concret</span><span>Du visuel</span><span>Des scénarios chiffrés</span></p></div>
   </div>
 </div>
 ```
 
-::: {.donc}
-Pour lui : une accroche en quatre chiffres, un message par graphique, un simulateur pour tester ses propres choix.
-:::
-
 ::: {.notes}
-Damien représente notre public principal. Il ne lira pas un rapport : il faut le capter en quelques secondes.
-Il se braque si on lui impose une solution : d'où un ton constructif et un simulateur où c'est lui qui décide.
+Damien est pressé : il veut du concret et du visuel, et se braque face à ce qui sonne idéologique.
 :::
 
-## Hans, l'agriculteur de l'OFAG {.k2}
+## Hans {.c2 .sans-nom}
 
 ```{=html}
-<div class="persona">
-  <div>
-    <div class="avatar bleu">H</div>
+<div class="persona3">
+  <div class="gauche">
+    <div class="portrait"><img src="img/hans.svg" alt="Portrait illustré de Hans, agriculteur en chemise edelweiss devant les Alpes"></div>
     <div class="nom">Hans</div>
-    <div class="role">54 ans · agriculteur et membre de l’OFAG</div>
-    <div class="type">Persona du public secondaire</div>
+    <div class="role">54 ans · agriculteur, membre de l’OFAG</div>
+    <div class="cible bleu">Celui qui fera pression</div>
   </div>
-  <div class="grille2">
-    <div class="bloc"><p class="etiquette">Sa vie</p><p>Père de famille. Exploite depuis ses 16 ans le domaine familial hérité de son grand-père. Aucune de ses filles ne souhaite reprendre l’exploitation.</p></div>
-    <div class="bloc"><p class="etiquette">Son rapport au sujet</p><p>Profondément engagé pour la survie et la valorisation des métiers agricoles. Il subit directement les pressions démographiques, économiques et climatiques.</p></div>
-    <div class="bloc"><p class="etiquette">Ce qui le bloque</p><p>Les approximations, les données biaisées, les discours déconnectés de la réalité du terrain.</p></div>
-    <div class="bloc"><p class="etiquette">Ce qui le convainc</p><p>Indifférent aux artifices esthétiques, extrêmement exigeant sur le fond : des arguments cohérents, vérifiables et concrets pour convaincre les parlementaires d’agir.</p></div>
+  <div class="droite">
+    <div class="cat"><p class="etiquette">Le sujet</p><p class="chips"><span>Ferme familiale depuis ses 16 ans</span><span>Aucune de ses filles ne reprend</span></p></div>
+    <div class="cat"><p class="etiquette">Ce qui le bloque</p><p class="chips"><span>Approximations</span><span>Données biaisées</span><span>Discours loin du terrain</span></p></div>
+    <div class="cat fort"><p class="etiquette">Ce qui le convainc</p><p class="chips"><span>Le fond avant la forme</span><span>Des arguments vérifiables</span></p></div>
   </div>
 </div>
 ```
 
-::: {.donc}
-Pour lui : une source sous chaque graphique, les hypothèses affichées, et même les chiffres qui ne nous arrangent pas.
-:::
-
 ::: {.notes}
-Hans vit le problème de la relève : personne ne reprendra sa ferme.
-Il est indifférent à l'esthétique mais très exigeant sur les données : chaque chiffre de l'application renvoie à sa source.
+Hans vit le problème de la relève : personne ne reprendra sa ferme. Il se moque de l'esthétique, mais il vérifie tout. Il s'appuiera sur notre travail pour convaincre les parlementaires.
+Transition : « Voyons ce que ça donne pour eux. »
 :::
 
-## Ce qu'ils attendent de l'application {.k2}
+## Démo : l'application {.divider}
 
-| | Damien, parlementaire | Hans, OFAG et terrain |
-|---|---|---|
-| Forme | Rapide, visuelle, synthétique, interactive | Claire et sobre (le fond prime sur la forme) |
-| Fond | Enjeux macroéconomiques, risques, solutions concrètes | Rigueur des données, réalisme agricole, respect du métier |
-| Objectif | Comprendre l'urgence et visualiser l'impact des décisions | Disposer d'un plaidoyer crédible pour mobiliser la classe politique |
-
-::: {.donc}
-Une seule application pour deux lecteurs : percutante pour Damien, vérifiable pour Hans.
-:::
-
-::: {.notes}
-Ce tableau vient de notre document sur le public. Chaque choix de l'application doit satisfaire les deux colonnes.
-Transition : « Voyons maintenant ce que ça donne. »
-:::
-
-## Présentation de l'application {.divider}
-
-::: {.sous}
-Nourrir la Suisse demain, en direct : Constater · Alerter · Agir · Décider
-:::
+```{=html}
+<div class="fleches quatre-fl demo-fl">
+  <div class="etape"><div class="chevron">Constater</div><p>Population, terres, relève</p></div>
+  <div class="etape"><div class="chevron">Alerter</div><p>Climat, Sicile, importations</p></div>
+  <div class="etape"><div class="chevron">Agir</div><p>Technologies agricoles</p></div>
+  <div class="etape actuelle"><div class="chevron">Décider</div><p>Simulateur et appel à l’action</p></div>
+</div>
+```
 
 ::: {.lien}
 [Ouvrir l'application](../app/index.html){target="_blank"}
 :::
 
 ::: {.notes}
-Environ 10 minutes. C'est l'application qui pose le contexte : donner les chiffres en montrant les graphiques. L'application doit être ouverte dans un onglet avant de commencer (serveur lancé depuis VI_projet : python3 -m http.server 8000, puis http://localhost:8000/app/).
-Accroche (30 s) : le titre, les quatre chiffres (9,1 M d'habitants, 46,1 % d'auto-approvisionnement net, −57 % d'emplois agricoles, +2,8 °C), les quatre actes.
-Acte I (3 min) : la courbe population / production (+40 % d'habitants depuis 1985, production +2,6 %) ; le Sankey (77 760 ha pris par l'habitat) ; dépendance : cliquer « Légumes », la courbe de droite montre son évolution ; âge : 56 % ont 50 ans ou plus ; métier : 70 % du salaire médian, apprentis +13 % depuis 2010 (montré tel quel).
-Acte II (3 min) : bandes de réchauffement (+2,8 °C, environ deux fois la moyenne mondiale) ; cultures : à Berne avec le climat de Bâle, l'orge sort de son optimum, soja, tomate, pêcher et olivier y entrent (pousser le curseur pour aller plus loin) ; Sicile : glisser la poignée avant / après, olives −13,6 % ; assiette : couper les importations, 1 568 kcal sous le seuil de 2 100.
-Acte III (1 min 30) : cliquer « Automatisation » : liens vers la relève, le rendement et l'attractivité ; fiche : −21 h d'astreinte par semaine ; cliquer une menace pour voir les technologies qui y répondent.
-Acte IV (2 min) : « Tendances actuelles » 39 % en 2055, puis « Investir dans la technologie » 45 % ; changer la population (Haut) ; finir sur les quatre piliers.
-Si l'application ne répond pas : relancer le serveur depuis VI_projet (python3 -m http.server 8000).
+Environ 9 minutes. Donner les chiffres en montrant les graphiques. L'application doit être ouverte dans un onglet avant de commencer (serveur lancé depuis VI_projet : python3 -m http.server 8000, puis http://localhost:8000/app/).
+Accroche (30 s) : le titre, les quatre chiffres (9,1 M d'habitants, 46,1 % d'auto-approvisionnement net, −57 % d'emplois agricoles, +2,8 °C), les quatre actes.
+Acte I (2 min 30) : la courbe population / production (+40 % d'habitants depuis 1985, production +2,6 %) ; le Sankey (77 760 ha pris par l'habitat) ; dépendance : cliquer « Légumes », la courbe de droite montre son évolution ; âge : 56 % ont 50 ans ou plus ; métier : 70 % du salaire médian, apprentis +13 % depuis 2010 (montré tel quel).
+Acte II (2 min 30) : bandes de réchauffement (+2,8 °C, environ deux fois la moyenne mondiale) ; cultures : à Berne avec le climat de Bâle, l'orge sort de son optimum, soja, tomate, pêcher et olivier y entrent (pousser le curseur pour aller plus loin) ; Sicile : glisser la poignée avant / après, olives −13,6 % ; assiette : couper les importations, 1 568 kcal sous le seuil de 2 100 (on y reviendra après la démo).
+Acte III (1 min 30) : cliquer « Automatisation » : liens vers la relève, le rendement et l'attractivité ; fiche : −21 h d'astreinte par semaine ; cliquer une menace pour voir les technologies qui y répondent.
+Acte IV (2 min) : « Tendances actuelles » 39 % en 2055, puis « Investir dans la technologie » 45 % ; changer la population (Haut) ; finir sur les quatre piliers.
+Si l'application ne répond pas : relancer le serveur depuis VI_projet (python3 -m http.server 8000).
 :::
 
-## Un récit en quatre actes, du constat à la décision {.k4}
-
-::: {.quatre}
-::: {.bloc}
-[Acte I · Constater]{.etiquette}
-
-[Démographie et topologie]{.titre-bloc}
-
-Population, terres, importations, relève.
-[Poser un constat factuel et alarmant.]{.pourquoi}
-:::
-::: {.bloc}
-[Acte II · Alerter]{.etiquette}
-
-[Menaces potentielles]{.titre-bloc}
-
-Climat, effet miroir en Sicile, rupture des importations.
-[Montrer que ça peut devenir un réel problème.]{.pourquoi}
-:::
-::: {.bloc}
-[Acte III · Agir]{.etiquette}
-
-[Innovation et rendement]{.titre-bloc}
-
-Technologies agricoles : automatisation, détection précoce, agriculture de précision…
-[Présenter des leviers concrets et réalistes.]{.pourquoi}
-:::
-::: {.bloc}
-[Acte IV · Décider]{.etiquette}
-
-[Scénarios futurs]{.titre-bloc}
-
-Simulateur jusqu'en 2055, appel à l'action.
-[Engager le public sans braquer les esprits conservateurs.]{.pourquoi}
-:::
-:::
-
-::: {.donc}
-Capter l'attention, faire sentir l'urgence, rassurer avec des solutions, puis engager : un scrollytelling qu'on lit de haut en bas.
-:::
-
-::: {.notes}
-L'ordre est voulu : un élu pressé doit être accroché dès le premier écran, et ne pas repartir sur une note négative.
-:::
-
-## Une identité visuelle : l'affiche suisse {.k4}
-
-:::: {.columns}
-::: {.column width="47%"}
-[**Rouge : ce qui alerte.** Population, béton, importations, menaces]{.sw style="--c:#e30613"}
-
-[**Bleu : ce que nous produisons.** Production, part suisse, valeurs observées]{.sw style="--c:#0057b8"}
-
-[**Vert : la terre.** Surfaces agricoles, produits végétaux, effets attendus]{.sw style="--c:#009a6e"}
-
-[**Gris : la référence.** Année de comparaison, tendance actuelle]{.sw style="--c:#9e9e9e"}
-
-::: {.petit}
-Style typographique international des années 1950–60 : grille, grandes lettres, aplats. Archivo extra-gras et Inter. Retenu parmi cinq styles testés : il frappe Damien et reste sobre pour Hans.
-:::
-:::
-::: {.column width="4%"}
-:::
-::: {.column width="49%"}
-![](img/hero.png){width="100%" fig-alt="Accroche de l'application : grand titre noir, chiffres rouges, filets noirs"}
-:::
-::::
-
-::: {.source}
-Une couleur garde le même sens d'un graphique à l'autre ; la teinte code une différence de nature, pas de quantité (Bertin, 1967).
-:::
-
-::: {.notes}
-Le rouge suisse colle au sujet et au public. Une couleur garde le même sens partout : le lecteur n'a pas à réapprendre la légende à chaque graphique.
-Notre première version faisait « template » : nous avons testé cinq styles (actuel, journal, rapport, affiche suisse, champs) et gardé l'affiche.
-:::
-
-## Une forme de graphique pour chaque question {.k4}
+## Damien veut aller vite {.c4}
 
 ```{=html}
-<div class="vignettes">
-  <div class="vignette"><img src="img/ciseaux.png" alt=""><p><b>Qui grandit le plus vite ?</b> Courbes en écart depuis 1985 : comparer sur une même base.</p></div>
-  <div class="vignette"><img src="img/sankey.png" alt=""><p><b>Où partent les terres ?</b> Sankey 1985 → 2018 : suivre les flux d’un usage à l’autre.</p></div>
-  <div class="vignette"><img src="img/taa.png" alt=""><p><b>Qu’est-ce qui vient de l’étranger ?</b> Barres triées, puis la courbe du produit choisi.</p></div>
-  <div class="vignette"><img src="img/assiette.png" alt=""><p><b>Que reste-t-il dans l’assiette ?</b> Une part d’un tout, face au seuil humanitaire.</p></div>
-  <div class="vignette"><img src="img/techno.png" alt=""><p><b>Quelle technologie contre quelle menace ?</b> Trois colonnes reliées, puis une fiche.</p></div>
-  <div class="vignette"><img src="img/sim.png" alt=""><p><b>Et dans 30 ans ?</b> Une courbe projetée pour comparer des futurs possibles.</p></div>
+<div class="regles">
+  <div class="regle"><p class="c">Peu de temps</p><p class="fl">→</p><p class="r">Un message par graphique, écrit dans son titre</p></div>
+  <div class="regle"><p class="c">Veut du concret</p><p class="fl">→</p><p class="r">Quatre chiffres clés dès l’accroche</p></div>
+  <div class="regle"><p class="c">Se braque si on lui impose</p><p class="fl">→</p><p class="r">Un simulateur où il choisit lui-même</p></div>
 </div>
 ```
 
 ::: {.notes}
-Nous sommes partis de la question du lecteur, pas des données disponibles.
-Deux exemples : l'assiette (la métaphore parle à Damien, la jauge en kcal donne le chiffre à Hans) ; le schéma des technologies, qui montre d'un coup quelle technologie répond à quelle menace.
+Chaque trait d'un persona devient une règle de design. Damien impose d'aller vite.
 :::
 
-## Des interactions pour explorer sans se perdre {.k4}
-
-::: {.quatre}
-::: {.bloc}
-[Vue d'ensemble, puis détail]{.titre-bloc}
-
-Cliquer une barre ou une technologie affiche son détail.
-[Mantra de Shneiderman]{.pourquoi}
-:::
-::: {.bloc}
-[Curseurs]{.titre-bloc}
-
-Réchauffement, importations, simulateur : l'effet suit le geste.
-[Interaction continue]{.pourquoi}
-:::
-::: {.bloc}
-[Scénarios préréglés]{.titre-bloc}
-
-Quatre points de départ pour l'élu pressé.
-[Interaction par étapes]{.pourquoi}
-:::
-::: {.bloc}
-[Navigation]{.titre-bloc}
-
-Barre des actes et barre de progression.
-[Savoir où l'on est]{.pourquoi}
-:::
-:::
-
-::: {.source}
-Shneiderman (1996) ; Spence (2007) ; Yi et al. (2007) ; cours MA-VI, séances 6 (interaction) et 8 (navigation).
-:::
-
-::: {.notes}
-Chaque graphique montre d'abord tout, puis laisse cliquer pour le détail.
-Les curseurs donnent une réponse immédiate ; les scénarios évitent à Damien de régler trois curseurs.
-Le défilement est long : la barre des actes et la barre de progression évitent de se perdre.
-:::
-
-## Ce qui nous a résisté {.k4}
-
-| Difficulté | Ce que nous avons fait |
-|---|---|
-| Les données nous contredisent parfois : apprentis agricoles en hausse (+13 % depuis 2010), aucun lien entre retard technologique et vulnérabilité | Montré tel quel ; l'analyse comparative a été retirée |
-| Pas encore de données sur l'été 2026 | Sécheresse sicilienne 2023–2024 à la place |
-| Données difficiles d'accès : fichiers OFS à télécharger à la main, images satellites pleines de nuages | Scripts Python ; images sans nuages calculées avec Google Earth Engine |
-| Première version trop longue et « trop template » | Critique de la maquette, un graphique par idée, cinq styles testés |
-| Le futur est incertain | Simulateur illustratif, hypothèses affichées sous le graphique |
-
-::: {.notes}
-Diapo à passer vite si on manque de temps.
-Le point important pour Hans : nous ne cachons pas ce qui nous dessert.
-:::
-
-## Évolution du projet {.k4 .evolution}
+## Hans veut pouvoir vérifier {.c4}
 
 ```{=html}
-<div class="fleches">
-  <div class="etape"><div class="chevron">v1</div><p>Pour l’OFAG : « la Suisse n’a pas perdu sa production, elle a perdu ses fermes »</p></div>
-  <div class="etape"><div class="chevron">Recadrage</div><p>On change de public : les parlementaires.</p></div>
-  <div class="etape"><div class="chevron">v2</div><p>Le récit en quatre actes.</p></div>
-  <div class="etape"><div class="chevron">Critique</div><p>On relit la maquette : clarté pour les élus, rigueur pour les experts.</p></div>
-  <div class="etape actuelle"><div class="chevron">Version actuelle</div><p>Un graphique par idée, style affiche suisse.</p></div>
+<div class="regles bleu">
+  <div class="regle"><p class="c">Vérifie tout</p><p class="fl">→</p><p class="r">Une source et les données sous chaque graphique</p></div>
+  <div class="regle"><p class="c">Se méfie des données biaisées</p><p class="fl">→</p><p class="r">Les hypothèses du simulateur affichées</p></div>
+  <div class="regle"><p class="c">Le fond avant la forme</p><p class="fl">→</p><p class="r">Peu de couleurs, pas de décor</p></div>
 </div>
 ```
 
 ::: {.notes}
-Environ 40 secondes. Le vrai tournant : changer de public, de l'OFAG aux parlementaires, ce qui a imposé le récit en quatre actes.
-Ensuite, critiquer notre propre maquette nous a fait couper : un graphique par idée et un simulateur réduit à trois curseurs.
+Hans impose d'être vérifiable. Les chiffres qui nous contredisent restent (les apprentis agriculteurs sont en hausse).
 :::
 
-## Ce qu'il faut retenir
+## Une couleur, un sens {.c4}
 
-::: {.trois}
-::: {.bloc}
-[Le constat]{.titre-bloc}
+```{=html}
+<div class="couleurs">
+  <div style="--c:#e30613"><span class="pave"></span><p class="nom-c">Rouge</p><p>ce qui alerte</p></div>
+  <div style="--c:#0057b8"><span class="pave"></span><p class="nom-c">Bleu</p><p>ce que nous produisons</p></div>
+  <div style="--c:#009a6e"><span class="pave"></span><p class="nom-c">Vert</p><p>la terre</p></div>
+  <div style="--c:#9e9e9e"><span class="pave"></span><p class="nom-c">Gris</p><p>la référence</p></div>
+</div>
+<p class="polices"><span class="archivo">Archivo</span> pour les titres et les chiffres · <span class="inter">Inter</span> pour le texte · style de l’affiche suisse</p>
+```
 
-Plus d'habitants, pas plus de production : 46 % seulement de nos calories sont suisses.
-:::
-::: {.bloc}
-[Le risque]{.titre-bloc}
-
-La relève manque, le climat accélère, et sans importations l'assiette passe sous le seuil humanitaire.
-:::
-::: {.bloc}
-[Le levier]{.titre-bloc}
-
-Relève et technologie peuvent changer la trajectoire : le simulateur le montre jusqu'en 2055.
-:::
+::: {.notes}
+Une couleur garde le même sens dans tous les graphiques : pas besoin de relire la légende. Le rouge et le bleu restent distincts pour les daltoniens. Style typographique suisse des années 1950–60.
 :::
 
-::: {.donc}
-Inscrire le soutien à la relève agricole et à la modernisation technologique à l'agenda politique.
+## Nos données {.c4}
+
+```{=html}
+<div class="sources">
+  <div class="bloc"><p class="titre-bloc">OFS</p><p>Population, terres, exploitations, âge, apprentis</p></div>
+  <div class="bloc"><p class="titre-bloc">OFAG · Agroscope</p><p>Auto-approvisionnement, technologies</p></div>
+  <div class="bloc"><p class="titre-bloc">FAO</p><p>Calories, températures des cultures</p></div>
+  <div class="bloc"><p class="titre-bloc">MétéoSuisse</p><p>Températures depuis 1871</p></div>
+  <div class="bloc"><p class="titre-bloc">ISTAT · Copernicus</p><p>Sicile : rendements et satellite</p></div>
+</div>
+<div class="traitement">
+  <p class="chips"><span>Préparées avec des scripts Python</span><span>Taux net : sans le fourrage importé</span><span>Les chiffres qui nous contredisent restent</span></p>
+</div>
+```
+
+::: {.notes}
+Que des sources officielles, pour Hans. Le taux net plutôt que le brut, qui compterait comme suisse le lait produit avec du fourrage importé.
+:::
+
+## Prototype, critique, et on recommence {.c5}
+
+```{=html}
+<svg class="cycle" viewBox="0 0 1200 380" role="img" aria-label="Idéation, puis plusieurs tours entre prototype et critique, puis l'application">
+  <defs>
+    <marker id="pointe" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" refX="16" refY="14" orient="auto">
+      <path d="M0,0 L28,14 L0,28 z" fill="#e30613"/>
+    </marker>
+  </defs>
+  <polygon points="0,120 215,120 255,165 215,210 0,210" fill="#000"/>
+  <text x="26" y="175" class="nom-etape">Idéation</text>
+  <rect x="305" y="120" width="230" height="90" fill="#000"/>
+  <text x="420" y="175" class="nom-etape" text-anchor="middle">Prototype</text>
+  <rect x="665" y="120" width="230" height="90" fill="#000"/>
+  <text x="780" y="175" class="nom-etape" text-anchor="middle">Critique</text>
+  <path d="M440,112 C480,30 720,30 760,100" fill="none" stroke="#e30613" stroke-width="9" marker-end="url(#pointe)"/>
+  <path d="M760,218 C720,300 480,300 440,230" fill="none" stroke="#e30613" stroke-width="9" marker-end="url(#pointe)"/>
+  <text x="600" y="30" class="tours" text-anchor="middle">nouveau prompt</text>
+  <polygon points="945,120 1160,120 1200,165 1160,210 945,210 985,165" fill="#e30613"/>
+  <text x="1080" y="175" class="nom-etape" text-anchor="middle">Application</text>
+  <text x="120" y="325" class="mots-etape" text-anchor="middle"><tspan x="120">Sujet, message,</tspan><tspan x="120" dy="28">personas</tspan></text>
+  <text x="420" y="325" class="mots-etape" text-anchor="middle"><tspan x="420">Généré par Claude</tspan><tspan x="420" dy="28">à partir d’un prompt</tspan></text>
+  <text x="780" y="325" class="mots-etape" text-anchor="middle"><tspan x="780">Concepts du cours</tspan><tspan x="780" dy="28">et personas</tspan></text>
+  <text x="1080" y="325" class="mots-etape" text-anchor="middle"><tspan x="1080">La version</tspan><tspan x="1080" dy="28">présentée</tspan></text>
+</svg>
+```
+
+::: {.notes}
+On a d'abord fixé le sujet, le message et les personas par écrit. Ensuite, chaque prototype est généré par Claude, puis critiqué avec les concepts du cours et nos personas ; la critique devient le prompt suivant. Tous les prompts sont en annexe du rapport.
+:::
+
+## Le premier prototype nous a fait changer de sujet {.c5}
+
+```{=html}
+<div class="fleches trois-fl">
+  <div class="etape"><div class="chevron">Idée de départ</div><p>La Suisse perd ses fermes</p></div>
+  <div class="etape"><div class="chevron">Les données</div><p>Moins de fermes, mais autant de terres : elles sont rachetées</p></div>
+  <div class="etape actuelle"><div class="chevron">Notre sujet</div><p>La population grandit, la production stagne</p></div>
+</div>
+```
+
+::: {.notes}
+Sans prototype rapide, on aurait découvert le problème bien plus tard. Ensuite, on a aussi resserré le public : d'abord l'OFAG, puis surtout les parlementaires.
+:::
+
+## L'assiette : ce qui existe déjà {.c5 .assiette data-etape="1 / 4"}
+
+::: {.capture}
+![](img/assiette_csh.png)
+:::
+
+::: {.legende-capture}
+**Food Supply Shock Explorer** (Complexity Science Hub, Vienne) : un pays arrête de produire un aliment, les pertes se propagent sur la carte du monde. Puissant, mais fait pour des experts.
+:::
+
+::: {.notes}
+Pour chaque visualisation, on a regardé comment le domaine transmet un message proche (état de l'art du rapport). Ici, un scénario « et si » mondial, pour spécialistes. L'Union suisse des paysans, elle, traduit la dépendance en une date : le « jour de l'auto-approvisionnement ».
+:::
+
+## L'assiette : notre premier prototype {.c5 .assiette data-etape="2 / 4"}
+
+::: {.capture}
+![](img/assiette_v1.png)
+:::
+
+::: {.notes}
+Une grille de 100 carrés, trois catégories, un curseur et trois boutons, et deux photos : l'abondance et la famine.
+:::
+
+## L'assiette : notre critique {.c5 .assiette data-etape="3 / 4"}
+
+```{=html}
+<div class="critiques">
+  <div class="crit"><p class="mot-c">Photos chocs</p><p>De l’émotion, pas des données : Hans décroche</p></div>
+  <div class="crit"><p class="mot-c">Une grille, pas une assiette</p><p>La métaphore ne sert à rien</p></div>
+  <div class="crit"><p class="mot-c">Trois couleurs</p><p>Vert et orange : mal distingués par les daltoniens</p></div>
+  <div class="crit"><p class="mot-c">Curseur + 3 boutons</p><p>Deux commandes pour une seule variable</p></div>
+  <div class="crit"><p class="mot-c">Des kcal seules</p><p>Trop abstrait pour Damien</p></div>
+</div>
+```
+
+::: {.notes}
+Chaque critique vient d'un concept du cours (data-ink, accessibilité, moindre surprise) ou d'un persona.
+:::
+
+## L'assiette : notre version finale {.c5 .assiette data-etape="4 / 4"}
+
+```{=html}
+<div class="avant-apres">
+  <figure><img src="img/assiette_finale.png" alt="Assiette finale : 46 % produit en Suisse, 54 % dépend des importations"><figcaption>Aujourd’hui</figcaption></figure>
+  <figure><img src="img/assiette_finale_fermee.png" alt="Assiette finale, importations coupées : la part perdue reste en gris"><figcaption>Frontières fermées</figcaption></figure>
+</div>
+<p class="chips grands"><span>Une vraie assiette, deux parts</span><span>La part perdue reste en gris</span><span>Un seul curseur</span><span>kcal traduites en repas</span></p>
+```
+
+::: {.notes}
+La part perdue reste visible en gris (focus + context) : on voit ce qu'il reste et ce qu'on a perdu. 1 568 kcal, soit 2,2 repas, sous le seuil humanitaire de 2 100. Nuance pour Hans : avec une production réorganisée, Agroscope arrive à environ 2 300 kcal ; notre scénario garde la production actuelle.
+:::
+
+## Pour conclure {.conclusion}
+
+::: {.message}
+Inscrire la relève et la modernisation technologique de l'agriculture à l'agenda politique.
 :::
 
 ::: {.merci}
-Merci. Des questions ?
+Merci. Des questions ?
 :::
 
 ::: {.notes}
-Laisser cette diapo affichée pendant les questions.
+Vingt secondes. L'application donne les moyens de décider ; elle ne dicte pas le plan.
 :::
 
-## Sources et références
+## Sources et références {.refs-slide}
 
 ::: {.refs}
 ::: {.titre-refs}
 Données
 :::
 
-OFS. Relevé des structures agricoles ; comptes économiques de l'agriculture ; statistique de la superficie ; bilan démographique et scénarios 2025–2055 ; formation professionnelle initiale ; salaires.
+OFS. Relevé des structures agricoles ; comptes économiques de l'agriculture ; statistique de la superficie ; bilan démographique et scénarios 2025–2055 ; formation professionnelle initiale ; salaires.
 
-Agristat / OFAG (2025). Rapport agricole 2025. Agroscope, Recherche Agronomique Suisse ; OFAG (2024), Stratégie de numérisation.
+Agristat / OFAG (2025). Rapport agricole 2025. Agroscope, Recherche Agronomique Suisse ; OFAG (2024), Stratégie de numérisation.
 
-FAO. FAOSTAT, bilans alimentaires ; EcoCrop. MétéoSuisse, séries homogènes NBCN ; NCCS (2018), scénarios CH2018. ISTAT, Coltivazioni (Sicile).
+FAO. FAOSTAT, bilans alimentaires ; EcoCrop. MétéoSuisse, séries homogènes NBCN ; NCCS (2018), scénarios CH2018. ISTAT, Coltivazioni (Sicile).
 
-Copernicus Sentinel-2 (ESA), Google Earth Engine. Sphere Association (2018), Le manuel Sphère. Photo : Baugeschichtliches Archiv Zürich (1942), Wikimedia Commons.
+Copernicus Sentinel-2 (ESA), Google Earth Engine. Sphere Association (2018), Le manuel Sphère. Photo : Baugeschichtliches Archiv Zürich (1942), Wikimedia Commons.
+
+Complexity Science Hub, *Food Supply Shock Explorer*, vis.csh.ac.at/food-supply-shocks (capture du 17.12.2026). Portraits des personas : illustrations originales.
 
 ::: {.titre-refs}
 Visualisation
 :::
 
-Bertin, J. (1967). *Sémiologie graphique*. Paris : Gauthier-Villars.
+Bertin, J. (1967). *Sémiologie graphique*. Paris : Gauthier-Villars.
 
 Bostock, M., Ogievetsky, V. et Heer, J. (2011). D3: Data-Driven Documents. *IEEE TVCG*, 17(12), 2301–2309.
 
